@@ -1,0 +1,61 @@
+# The estate reviewer's settings: a nightly Claude Code agent that reviews one (repository, theme) cell at a time and
+# files report issues. Everything tunable lives here so the scripts and the workflow hard-code nothing.
+
+budget:
+  max_turns: 50              # per night, across all the cells reviewed that night
+  job_timeout_minutes: 45
+
+models:
+  # Claude Code aliases, so each run gets the latest model of the family.
+  main: opus
+  main_effort: high          # extended thinking for the reviewing agent
+  reader: haiku              # subagent that reads logs and files and reports back
+
+schedule:
+  # UTC. GitHub reads a cron from the workflow file only, so tests/test_config.py fails if
+  # .github/workflows/review.yml disagrees with this.
+  cron: "17 3 * * *"
+
+scoring:
+  # score = days since the cell was last reviewed * min(activity_cap, 1 + activity / activity_divisor), where activity
+  # is commits on the default branch plus pull requests opened or updated in the last activity_window_days.
+  activity_window_days: 14
+  activity_divisor: 10
+  activity_cap: 3
+  # Below this nothing is worth reviewing tonight: an idle cell waits a week, the busiest about two and a half days.
+  min_score: 7
+  regression:
+    # A workflow regressed when the median duration of its last current_runs successful runs is over `threshold`
+    # slower than the median of its other successful runs from the last baseline_days. The cell its category maps to
+    # (themes below) then jumps the queue, unless it was reviewed after the slow runs started.
+    threshold: 0.20
+    baseline_days: 14
+    current_runs: 3
+    min_baseline_runs: 5
+    themes:
+      ci: tests-and-checks
+      release: releases-and-deployment
+
+# Reviewed in this order when nothing else decides. Only enabled themes are picked.
+themes:
+  tests-and-checks:
+    enabled: true
+  releases-and-deployment:
+    enabled: false
+  structure-and-build-tooling:
+    enabled: false
+  runtime-and-observability:
+    enabled: false
+
+# Where state.json, notes/, playbook.md and timings/ live. This repository is public; move the state to a private
+# repository before it can hold notes on private ones (media-stack is private).
+state:
+  repo: nvorkinn/.github
+  branch: reviewer-state
+
+issue_label: estate-review
+
+# Read by scripts/collect_timings.py.
+timings:
+  retention_days: 30
+  job_detail_runs_per_workflow: 20
