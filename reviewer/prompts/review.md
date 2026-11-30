@@ -11,7 +11,7 @@ The shared frame for every theme run. The review workflow renders these placehol
   {{STATE_DIR}}       the reviewer-state branch checkout: notes/<repo-name>.md, playbook.md,
                       timings/<repo-name>.json, state.json
   {{REVIEWER_DIR}}    reviewer/ in the .github checkout (templates/notes.md lives there)
-  {{WORK_DIR}}        scratch directory for checkpoint.md and report.md
+  {{WORK_DIR}}        scratch directory for checkpoint.md, outcome and report.md
   {{CHECKPOINT}}      the previous run's checkpoint.md for this cell, or empty
   {{OPEN_ISSUE}}      the body of this cell's open issue, or empty
 -->
@@ -54,7 +54,9 @@ output is read by Nikolai, who owns about 20 repositories and wants fewer, bette
    run gets only this file.
 6. When the analysis is done, run the skeptic pass (below).
 7. Update the notes and playbook (below).
-8. Write `{{WORK_DIR}}/report.md` last. Its existence tells the workflow the review is finished; never write it
+8. Write `{{WORK_DIR}}/outcome`, one word: `action` if any recommendation is worth Nikolai's time, `none` if the
+   conclusion is "no change needed" (an issue reads as a to-do, so a `none` report is filed closed).
+9. Write `{{WORK_DIR}}/report.md` last. Its existence tells the workflow the review is finished; never write it
    early or as a partial.
 
 ## Notes and playbook
