@@ -209,6 +209,9 @@ jobs:
           if [ -s "$WORK/report.md" ]; then
             gh api "repos/$REPO/labels" -f name="$LABEL" -f color=5319e7 \
               -f description="Report from the estate reviewer" >/dev/null 2>&1 || true
+            # An issue reads as a to-do: a review that needs no action is filed (or its open issue updated) closed,
+            # so it stays on record without asking for anything. Anything but an explicit "none" counts as action.
+            outcome=$(tr -d '[:space:]' < "$WORK/outcome" 2>/dev/null || true)
             if [ -n "$NUMBER" ]; then
               gh api --method PATCH "repos/$REPO/issues/$NUMBER" -F "body=@$WORK/report.md" --jq .html_url
               gh api "repos/$REPO/issues/$NUMBER/comments" -f body="Updated by the review of $(date -u +%F)." \
@@ -217,6 +220,10 @@ jobs:
               NUMBER=$(gh api "repos/$REPO/issues" -f title="$TITLE" -F "body=@$WORK/report.md" \
                 -f "labels[]=$LABEL" --jq .number)
               echo "Filed https://github.com/$REPO/issues/$NUMBER"
+            fi
+            if [ "$outcome" = none ]; then
+              gh api --method PATCH "repos/$REPO/issues/$NUMBER" -f state=closed -f state_reason=completed \
+                --jq '"Closed (no change needed): " + .html_url'
             fi
             python reviewer/scripts/state.py complete --state-dir "$STATE" --repo "$REPO" --theme "$THEME" \
               --issue "$NUMBER"
