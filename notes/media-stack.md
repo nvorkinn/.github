@@ -26,5 +26,5 @@ updates weekly. No GitHub Actions: no `.github/` directory, 0 workflows and 0 ru
 ## Recent findings
 
 - **tests-and-checks** (2026-11-30): no CI; PRs are mergeable at once (open-to-merge median 1.0 min, n=50 own PRs;
-  63.5 min, n=10 Renovate). Follow-up fixes in history were runtime faults a static check wouldn't catch. No change
-  advised; see the tests-and-checks issue.
+  62.7 min, n=10 Renovate, waiting on manual merge). Follow-up fixes in history were runtime faults a static check
+  wouldn't catch. No change advised; see the tests-and-checks issue.
