@@ -110,8 +110,8 @@ def run_category(run, overrides):
 
 
 def find_regressions(timings, overrides, settings, now):
-    """Workflows whose last `current_runs` successful runs are over `threshold` slower (by median) than their other
-    successful runs from the last `baseline_days`. Returns [{"workflow", "path", "category", "ratio", "current_s",
+    """Workflows whose last `current_runs` successful runs are over `threshold` and at least `min_increase_s` seconds
+    slower (by median) than their other successful runs from the last `baseline_days`. Returns [{"workflow", "path", "category", "ratio", "current_s",
     "baseline_s", "slow_since"}], worst first."""
     baseline_start = now - datetime.timedelta(days=settings["baseline_days"])
     by_workflow = {}
@@ -132,7 +132,7 @@ def find_regressions(timings, overrides, settings, now):
         current_s = statistics.median(run["duration_s"] for run in current)
         baseline_s = statistics.median(run["duration_s"] for run in baseline)
         ratio = current_s / baseline_s - 1
-        if ratio > settings["threshold"]:
+        if ratio > settings["threshold"] and current_s - baseline_s >= settings.get("min_increase_s", 0):
             latest = current[-1]
             regressions.append({
                 "workflow": latest.get("workflow"), "path": latest.get("path"),
