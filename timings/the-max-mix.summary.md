@@ -1,12 +1,12 @@
 # CI timings: nvorkinn/the-max-mix
 
-Collected 2026-11-30T11:33:47Z from 15966 runs; default branch `main`. Durations in minutes, wall clock. "Latest" is the median of the last 3 successful runs against the median of the other successful runs in 14 days.
+Collected 2026-11-30T13:06:47Z from 15967 runs; default branch `main`. Durations in minutes, wall clock. "Latest" is the median of the last 3 successful runs against the median of the other successful runs in 14 days.
 
 ## Workflows
 
 | Workflow | Path | Category | Event | Runs | Failed | Skipped/cancelled | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|---|
-| All checks | `.github/workflows/all-checks.yml` | ci | workflow_run | 6712 | 2 | 1618 | 0.1 | 0.2 | +12% |
+| All checks | `.github/workflows/all-checks.yml` | ci | workflow_run | 6713 | 2 | 1619 | 0.1 | 0.2 | +12% |
 | pages build and deployment | `dynamic/pages/pages-build-deployment` | other | dynamic | 1271 | 0 | 140 | 0.5 | 0.6 | +0% |
 | Create Global PR Status | `.github/workflows/create-global-pr-status.yml` | ci | pull_request | 1153 | 0 | 2 | 0.1 | 0.2 | +14% |
 | Lint | `.github/workflows/lint.yml` | ci | pull_request | 1138 | 284 | 2 | 1.4 | 1.8 | -52% |
@@ -138,11 +138,11 @@ Collected 2026-11-30T11:33:47Z from 15966 runs; default branch `main`. Durations
 
 ## Jobs (runs with job detail)
 
-### All checks (workflow_run, 7 successful runs)
+### All checks (workflow_run, 6 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| all-checks / all-checks | 7 | 0.1 | 0.1 | 2 |
+| all-checks / all-checks | 6 | 0.1 | 0.1 | 2 |
 
 ### Ansible (pull_request, 16 successful runs)
 
@@ -287,27 +287,27 @@ Slowest steps of bundle: Install Flutter and flutterpi_tool 0.9 (p90 0.9); Run f
 | plan | 6 | 0.0 | 0.0 | 0 |
 | publish | 6 | 0.0 | 0.0 | 0 |
 
-### Image bundle (pull_request, 9 successful runs)
+### Image bundle (pull_request, 8 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 2 | 1.5 | 1.7 | 0 |
-| plan | 9 | 0.1 | 0.2 | 2 |
-| forget | 9 | 0.0 | 0.0 | 0 |
-| build | 9 | 0.0 | 0.0 | 0 |
-| publish | 9 | 0.0 | 0.0 | 0 |
+| Global PR Status | 1 | 1.4 | 1.4 | 0 |
+| plan | 8 | 0.1 | 0.2 | 2 |
+| forget | 8 | 0.0 | 0.0 | 0 |
+| build | 8 | 0.0 | 0.0 | 0 |
+| publish | 8 | 0.0 | 0.0 | 0 |
 
-### Image bundle (push, 5 successful runs)
+### Image bundle (push, 6 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| build / bundle | 5 | 1.8 | 3.2 | 4 |
-| publish | 5 | 1.1 | 1.2 | 2 |
-| build / artefacts | 5 | 0.3 | 0.4 | 2 |
-| plan | 5 | 0.1 | 0.2 | 2 |
-| forget | 5 | 0.0 | 0.0 | 0 |
+| build / bundle | 6 | 1.8 | 2.0 | 4 |
+| publish | 6 | 1.1 | 1.2 | 2 |
+| build / artefacts | 6 | 0.3 | 0.4 | 2 |
+| plan | 6 | 0.1 | 0.2 | 2 |
+| forget | 6 | 0.0 | 0.0 | 0 |
 
-Slowest steps of build / bundle: Build the bundle 0.9 (p90 0.9); Fetch the signing key from Vaultwarden 0.3 (p90 0.4); Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 0.1 (p90 0.2); Install the build tools 0.1 (p90 0.2); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.1 (p90 0.1).
+Slowest steps of build / bundle: Build the bundle 0.9 (p90 0.9); Fetch the signing key from Vaultwarden 0.3 (p90 0.3); Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 0.2 (p90 0.2); Install the build tools 0.1 (p90 0.2); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.1 (p90 0.1).
 
 Slowest steps of publish: Publish to the channel 0.7 (p90 0.8); Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 0.3 (p90 0.4).
 

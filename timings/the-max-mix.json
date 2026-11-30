@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/the-max-mix",
- "collected_at": "2026-11-30T11:33:47Z",
+ "collected_at": "2026-11-30T13:06:47Z",
  "default_branch": "main",
  "runs": [
   {
@@ -292771,85 +292771,7 @@
    "run_started_at": "2026-11-29T18:56:45Z",
    "updated_at": "2026-11-29T18:57:02Z",
    "duration_s": 17,
-   "category": "release",
-   "jobs": [
-    {
-     "name": "forget",
-     "conclusion": "skipped",
-     "started_at": "2026-11-29T18:56:46Z",
-     "completed_at": "2026-11-29T18:56:46Z",
-     "duration_s": 0,
-     "queue_s": 0,
-     "steps": []
-    },
-    {
-     "name": "plan",
-     "conclusion": "success",
-     "started_at": "2026-11-29T18:56:48Z",
-     "completed_at": "2026-11-29T18:57:01Z",
-     "duration_s": 13,
-     "queue_s": 2,
-     "steps": [
-      {
-       "number": 1,
-       "name": "Set up job",
-       "conclusion": "success",
-       "duration_s": 1
-      },
-      {
-       "number": 2,
-       "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-       "conclusion": "success",
-       "duration_s": 8
-      },
-      {
-       "number": 3,
-       "name": "Work out the channel",
-       "conclusion": "success",
-       "duration_s": 0
-      },
-      {
-       "number": 6,
-       "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-       "conclusion": "success",
-       "duration_s": 0
-      },
-      {
-       "number": 7,
-       "name": "Complete job",
-       "conclusion": "success",
-       "duration_s": 0
-      }
-     ]
-    },
-    {
-     "name": "Global PR Status",
-     "conclusion": "success",
-     "started_at": "2026-11-29T18:56:49Z",
-     "completed_at": "2026-11-29T18:58:32Z",
-     "duration_s": 103,
-     "queue_s": 0,
-     "steps": []
-    },
-    {
-     "name": "build",
-     "conclusion": "skipped",
-     "started_at": "2026-11-29T18:57:01Z",
-     "completed_at": "2026-11-29T18:57:01Z",
-     "duration_s": 0,
-     "queue_s": 0,
-     "steps": []
-    },
-    {
-     "name": "publish",
-     "conclusion": "skipped",
-     "started_at": "2026-11-29T18:57:02Z",
-     "completed_at": "2026-11-29T18:57:01Z",
-     "duration_s": 0,
-     "queue_s": 0,
-     "steps": []
-    }
-   ]
+   "category": "release"
   },
   {
    "id": 46298063410,
@@ -316354,37 +316276,7 @@
    "run_started_at": "2026-11-30T08:37:21Z",
    "updated_at": "2026-11-30T08:37:26Z",
    "duration_s": 5,
-   "category": "ci",
-   "jobs": [
-    {
-     "name": "all-checks / all-checks",
-     "conclusion": "success",
-     "started_at": "2026-11-30T08:37:23Z",
-     "completed_at": "2026-11-30T08:37:26Z",
-     "duration_s": 3,
-     "queue_s": 2,
-     "steps": [
-      {
-       "number": 1,
-       "name": "Set up job",
-       "conclusion": "success",
-       "duration_s": 0
-      },
-      {
-       "number": 2,
-       "name": "Settle the Global PR Status check",
-       "conclusion": "success",
-       "duration_s": 2
-      },
-      {
-       "number": 3,
-       "name": "Complete job",
-       "conclusion": "success",
-       "duration_s": 0
-      }
-     ]
-    }
-   ]
+   "category": "ci"
   },
   {
    "id": 46383317232,
@@ -323177,13 +323069,274 @@
    "head_branch": "main",
    "head_sha": "163633d2e7f65a9e4b623c2bbac77b04794b680b",
    "run_attempt": 1,
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "created_at": "2026-11-30T11:30:38Z",
    "run_started_at": "2026-11-30T11:30:38Z",
-   "updated_at": "2026-11-30T11:33:15Z",
-   "duration_s": null,
-   "category": "release"
+   "updated_at": "2026-11-30T11:34:08Z",
+   "duration_s": 210,
+   "category": "release",
+   "jobs": [
+    {
+     "name": "forget",
+     "conclusion": "skipped",
+     "started_at": "2026-11-30T11:30:39Z",
+     "completed_at": "2026-11-30T11:30:39Z",
+     "duration_s": 0,
+     "queue_s": 0,
+     "steps": []
+    },
+    {
+     "name": "plan",
+     "conclusion": "success",
+     "started_at": "2026-11-30T11:30:41Z",
+     "completed_at": "2026-11-30T11:30:53Z",
+     "duration_s": 12,
+     "queue_s": 2,
+     "steps": [
+      {
+       "number": 1,
+       "name": "Set up job",
+       "conclusion": "success",
+       "duration_s": 1
+      },
+      {
+       "number": 2,
+       "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+       "conclusion": "success",
+       "duration_s": 7
+      },
+      {
+       "number": 3,
+       "name": "Work out the channel",
+       "conclusion": "success",
+       "duration_s": 0
+      },
+      {
+       "number": 6,
+       "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+       "conclusion": "success",
+       "duration_s": 1
+      },
+      {
+       "number": 7,
+       "name": "Complete job",
+       "conclusion": "success",
+       "duration_s": 0
+      }
+     ]
+    },
+    {
+     "name": "build / artefacts",
+     "conclusion": "success",
+     "started_at": "2026-11-30T11:30:55Z",
+     "completed_at": "2026-11-30T11:31:08Z",
+     "duration_s": 13,
+     "queue_s": 2,
+     "steps": [
+      {
+       "number": 1,
+       "name": "Set up job",
+       "conclusion": "success",
+       "duration_s": 1
+      },
+      {
+       "number": 2,
+       "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+       "conclusion": "success",
+       "duration_s": 2
+      },
+      {
+       "number": 3,
+       "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+       "conclusion": "success",
+       "duration_s": 0
+      },
+      {
+       "number": 4,
+       "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+       "conclusion": "success",
+       "duration_s": 3
+      },
+      {
+       "number": 5,
+       "name": "Set the version from the tag",
+       "conclusion": "skipped",
+       "duration_s": 0
+      },
+      {
+       "number": 6,
+       "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+       "conclusion": "skipped",
+       "duration_s": 0
+      },
+      {
+       "number": 7,
+       "name": "Build the web app",
+       "conclusion": "success",
+       "duration_s": 1
+      },
+      {
+       "number": 8,
+       "name": "Pack the web app, the server and what they share",
+       "conclusion": "success",
+       "duration_s": 3
+      },
+      {
+       "number": 9,
+       "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+       "conclusion": "success",
+       "duration_s": 1
+      },
+      {
+       "number": 17,
+       "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+       "conclusion": "success",
+       "duration_s": 0
+      },
+      {
+       "number": 18,
+       "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+       "conclusion": "success",
+       "duration_s": 0
+      },
+      {
+       "number": 19,
+       "name": "Complete job",
+       "conclusion": "success",
+       "duration_s": 0
+      }
+     ]
+    },
+    {
+     "name": "build / bundle",
+     "conclusion": "success",
+     "started_at": "2026-11-30T11:31:13Z",
+     "completed_at": "2026-11-30T11:33:13Z",
+     "duration_s": 120,
+     "queue_s": 5,
+     "steps": [
+      {
+       "number": 1,
+       "name": "Set up job",
+       "conclusion": "success",
+       "duration_s": 2
+      },
+      {
+       "number": 2,
+       "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+       "conclusion": "success",
+       "duration_s": 2
+      },
+      {
+       "number": 3,
+       "name": "Install the build tools",
+       "conclusion": "success",
+       "duration_s": 10
+      },
+      {
+       "number": 4,
+       "name": "Find Raspberry Pi OS",
+       "conclusion": "success",
+       "duration_s": 1
+      },
+      {
+       "number": 5,
+       "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+       "conclusion": "success",
+       "duration_s": 8
+      },
+      {
+       "number": 6,
+       "name": "Build the base layer",
+       "conclusion": "skipped",
+       "duration_s": 0
+      },
+      {
+       "number": 7,
+       "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+       "conclusion": "skipped",
+       "duration_s": 0
+      },
+      {
+       "number": 8,
+       "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+       "conclusion": "success",
+       "duration_s": 2
+      },
+      {
+       "number": 9,
+       "name": "Fetch the signing key from Vaultwarden",
+       "conclusion": "success",
+       "duration_s": 20
+      },
+      {
+       "number": 10,
+       "name": "Build the bundle",
+       "conclusion": "success",
+       "duration_s": 61
+      },
+      {
+       "number": 11,
+       "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+       "conclusion": "success",
+       "duration_s": 12
+      },
+      {
+       "number": 21,
+       "name": "Post Fetch the signing key from Vaultwarden",
+       "conclusion": "success",
+       "duration_s": 0
+      },
+      {
+       "number": 22,
+       "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+       "conclusion": "success",
+       "duration_s": 0
+      },
+      {
+       "number": 23,
+       "name": "Complete job",
+       "conclusion": "success",
+       "duration_s": 0
+      }
+     ]
+    },
+    {
+     "name": "publish",
+     "conclusion": "success",
+     "started_at": "2026-11-30T11:33:15Z",
+     "completed_at": "2026-11-30T11:34:07Z",
+     "duration_s": 52,
+     "queue_s": 2,
+     "steps": [
+      {
+       "number": 1,
+       "name": "Set up job",
+       "conclusion": "success",
+       "duration_s": 2
+      },
+      {
+       "number": 2,
+       "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+       "conclusion": "success",
+       "duration_s": 15
+      },
+      {
+       "number": 3,
+       "name": "Publish to the channel",
+       "conclusion": "success",
+       "duration_s": 34
+      },
+      {
+       "number": 4,
+       "name": "Complete job",
+       "conclusion": "success",
+       "duration_s": 0
+      }
+     ]
+    }
+   ]
   },
   {
    "id": 46409987643,
@@ -323625,6 +323778,34 @@
      "conclusion": "skipped",
      "started_at": "2026-11-30T11:32:11Z",
      "completed_at": "2026-11-30T11:32:11Z",
+     "duration_s": 0,
+     "queue_s": 0,
+     "steps": []
+    }
+   ]
+  },
+  {
+   "id": 46410526781,
+   "workflow_id": 399921966,
+   "workflow": "All checks",
+   "path": ".github/workflows/all-checks.yml",
+   "event": "workflow_run",
+   "head_branch": "main",
+   "head_sha": "163633d2e7f65a9e4b623c2bbac77b04794b680b",
+   "run_attempt": 1,
+   "status": "completed",
+   "conclusion": "skipped",
+   "created_at": "2026-11-30T11:34:12Z",
+   "run_started_at": "2026-11-30T11:34:12Z",
+   "updated_at": "2026-11-30T11:34:13Z",
+   "duration_s": 1,
+   "category": "ci",
+   "jobs": [
+    {
+     "name": "all-checks / all-checks",
+     "conclusion": "skipped",
+     "started_at": "2026-11-30T11:34:12Z",
+     "completed_at": "2026-11-30T11:34:12Z",
      "duration_s": 0,
      "queue_s": 0,
      "steps": []
