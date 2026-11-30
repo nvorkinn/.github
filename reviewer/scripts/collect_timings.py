@@ -22,6 +22,7 @@ The token is read from GH_TOKEN or GITHUB_TOKEN. Dependencies: stdlib + PyYAML.
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import os
 import re
@@ -199,39 +200,51 @@ def classify_workflow(path, name, runs, default_branch, overrides, followed=()):
 FOLLOW_WINDOW = timedelta(minutes=2)
 
 
-def followed_categories(wf_runs, all_runs):
-    """Categories of the runs that ``workflow_run`` runs in ``wf_runs`` followed.
+class FollowIndex:
+    """Finds the run a ``workflow_run`` run followed, in O(log n) per lookup.
 
     The runs list doesn't say which run triggered a workflow_run run, and its
     head_sha is the default branch's when the trigger was a PR run. So take
     the non-workflow_run runs that finished within FOLLOW_WINDOW before it was
     created, prefer one on the same head_sha, else the latest to finish.
+    Candidates are sorted by finish time once; each lookup bisects the window.
+    Build it after the non-follow-up workflows have their categories.
     """
-    candidates = [r for r in all_runs
-                  if r.get("event") != "workflow_run" and r.get("category")
-                  and parse_ts(r.get("updated_at"))]
-    out = set()
-    for run in wf_runs:
+
+    def __init__(self, all_runs):
+        candidates = []
+        for run in all_runs:
+            if run.get("event") == "workflow_run" or not run.get("category"):
+                continue
+            finished = parse_ts(run.get("updated_at"))
+            if finished is not None:
+                candidates.append((finished, run))
+        candidates.sort(key=lambda c: c[0])
+        self.times = [c[0] for c in candidates]
+        self.runs = [c[1] for c in candidates]
+
+    def followed(self, run):
+        """The run ``run`` most likely followed, or None."""
         created = parse_ts(run.get("created_at"))
         if created is None:
-            continue
-        near = [r for r in candidates
-                if created - FOLLOW_WINDOW <= parse_ts(r["updated_at"]) <= created]
-        if near:
-            best = max(near, key=lambda r: (r.get("head_sha") == run.get("head_sha"),
-                                            r["updated_at"], r["id"]))
+            return None
+        lo = bisect.bisect_left(self.times, created - FOLLOW_WINDOW)
+        hi = bisect.bisect_right(self.times, created)
+        if lo >= hi:
+            return None
+        sha = run.get("head_sha")
+        return max(self.runs[lo:hi],
+                   key=lambda r: (r.get("head_sha") == sha, r["updated_at"], r["id"]))
+
+
+def followed_categories(wf_runs, index):
+    """Categories of the runs that the workflow_run runs in ``wf_runs`` followed."""
+    out = set()
+    for run in wf_runs:
+        best = index.followed(run)
+        if best is not None:
             out.add(best["category"])
     return out
-    events = {r.get("event") for r in runs}
-    filename = path.rsplit("/", 1)[-1]
-    if RELEASE_WORDS.search(filename) or RELEASE_WORDS.search(name or "") \
-            or "release" in events:
-        return "release"
-    if events & CI_EVENTS or any(
-            r.get("event") == "push" and r.get("head_branch") == default_branch
-            for r in runs):
-        return "ci"
-    return "other"
 
 
 # --------------------------------------------------------------------------
@@ -393,13 +406,17 @@ def collect_repo(api, entry, existing, retention_days, job_runs_per_workflow, no
         by_path.setdefault(run.get("path") or "", []).append(run)
     # Follow-up (workflow_run-only) workflows go last: they take their cue
     # from the categories of the workflows they follow.
-    def is_follow_up(item):
-        return {r.get("event") for r in item[1]} == {"workflow_run"}
-
-    for path, wf_runs in sorted(by_path.items(), key=lambda i: (is_follow_up(i), i[0])):
+    follow_ups = {path for path, wf_runs in by_path.items()
+                  if {r.get("event") for r in wf_runs} == {"workflow_run"}}
+    index = None
+    for path in sorted(by_path, key=lambda p: (p in follow_ups, p)):
+        wf_runs = by_path[path]
+        followed = ()
+        if path in follow_ups:
+            if index is None:  # every non-follow-up is classified by now
+                index = FollowIndex(runs.values())
+            followed = followed_categories(wf_runs, index)
         name = max(wf_runs, key=run_sort_key).get("workflow")
-        followed = followed_categories(wf_runs, runs.values()) \
-            if is_follow_up((path, wf_runs)) else ()
         category = classify_workflow(path, name, wf_runs, default_branch, overrides,
                                      followed)
         for run in wf_runs:

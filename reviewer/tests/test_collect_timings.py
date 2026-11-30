@@ -1,8 +1,10 @@
 import io
 import json
 import os
+import random
 import sys
 import tempfile
+import time
 import unittest
 import urllib.error
 from datetime import datetime, timedelta, timezone
@@ -255,6 +257,101 @@ class CollectTest(unittest.TestCase):
         run = collect(api)["runs"][0]
         self.assertEqual(run["conclusion"], "skipped")
         self.assertEqual(run["category"], "other")
+
+
+def synthetic_runs(n, seed=1):
+    """A busy repo: PR tests, image builds, schedules and workflow_run follow-ups.
+
+    Follow-ups are created a few seconds after the run they follow. "All
+    checks" runs carry the default branch's sha (the PR-sha-mismatch case);
+    the E2E report runs carry the followed run's sha. Some follow-ups have
+    nothing in the window. Timestamps collide often (one-second resolution).
+    """
+    rng = random.Random(seed)
+    span = 30 * 24 * 3600
+    workflows = [
+        (".github/workflows/tests.yml", "Tests", "pull_request", 1),
+        (".github/workflows/build-image.yml", "Build image", "push", 2),
+        (".github/workflows/nightly.yml", "Nightly", "schedule", 3),
+    ]
+    runs, next_id = [], 1
+    while len(runs) < n:
+        path, name, event, wf_id = rng.choices(workflows, weights=[8, 2, 1])[0]
+        start = NOW - timedelta(seconds=rng.randrange(span))
+        duration = rng.randrange(1, 900)
+        sha = f"sha{rng.randrange(n // 3)}"
+        trigger = {
+            "id": next_id, "workflow_id": wf_id, "name": name, "path": path,
+            "event": event, "head_branch": "main" if event != "pull_request" else "pr",
+            "head_sha": sha, "run_attempt": 1, "status": "completed",
+            "conclusion": "success", "created_at": ts(start), "run_started_at": ts(start),
+            "updated_at": ts(start + timedelta(seconds=duration)),
+        }
+        runs.append(trigger)
+        next_id += 1
+        for f_path, f_name, f_wf, same_sha in (
+                (".github/workflows/all-checks.yml", "All checks", 10, False),
+                (".github/workflows/e2e-report.yml", "E2E reports and screenshots", 11, True)):
+            if rng.random() < 0.55:
+                lag = rng.randrange(0, 200)  # sometimes outside the 2-minute window
+                created = start + timedelta(seconds=duration + lag)
+                runs.append({
+                    "id": next_id, "workflow_id": f_wf, "name": f_name, "path": f_path,
+                    "event": "workflow_run", "head_branch": "main",
+                    "head_sha": sha if same_sha else "main-head", "run_attempt": 1,
+                    "status": "completed", "conclusion": "skipped",
+                    "created_at": ts(created), "run_started_at": ts(created),
+                    "updated_at": ts(created + timedelta(seconds=5)),
+                })
+                next_id += 1
+    return runs[:n]
+
+
+def brute_force_followed(run, candidates):
+    """Reference: the original O(n) scan per follow-up run (pre-index logic).
+
+    ``candidates`` is [(finished_at, run)] for the categorised non-workflow_run
+    runs, parsed once so the reference itself stays quick.
+    """
+    created = ct.parse_ts(run["created_at"])
+    near = [r for finished, r in candidates
+            if created - ct.FOLLOW_WINDOW <= finished <= created]
+    if not near:
+        return None
+    return max(near, key=lambda r: (r.get("head_sha") == run.get("head_sha"),
+                                    r["updated_at"], r["id"]))
+
+
+class FollowIndexTest(unittest.TestCase):
+    def test_matches_brute_force(self):
+        runs = [ct.shape_run(r) for r in synthetic_runs(3000)]
+        for r in runs:
+            if r["event"] != "workflow_run":
+                r["category"] = "ci" if r["event"] == "pull_request" else "release"
+        index = ct.FollowIndex(runs)
+        follow_ups = [r for r in runs if r["event"] == "workflow_run"]
+        self.assertGreater(len(follow_ups), 1000)
+        candidates = [(ct.parse_ts(r["updated_at"]), r) for r in runs
+                      if r["event"] != "workflow_run"]
+        misses = 0
+        for run in follow_ups:
+            expected = brute_force_followed(run, candidates)
+            got = index.followed(run)
+            self.assertIs(got, expected, run["id"])
+            misses += expected is None
+        self.assertGreater(misses, 0)  # the window-miss case is covered
+
+    def test_twenty_thousand_runs_classify_fast(self):
+        runs = synthetic_runs(20000)
+        api = FakeAPI(runs)
+        started = time.monotonic()
+        doc = collect(api, job_runs=0)
+        elapsed = time.monotonic() - started
+        self.assertEqual(len(doc["runs"]), 20000)
+        cats = {r["path"]: r["category"] for r in doc["runs"]}
+        self.assertEqual(cats[".github/workflows/all-checks.yml"], "ci")
+        self.assertEqual(cats[".github/workflows/e2e-report.yml"], "ci")
+        self.assertLess(elapsed, 5.0)
 
 
 class MainTest(unittest.TestCase):
