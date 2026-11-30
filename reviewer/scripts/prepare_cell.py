@@ -106,7 +106,8 @@ def main(argv=None):
         handle.write(reader_agent(read_prompt(os.path.join(args.reviewer_dir, "agents", "reader.md")) + "\n",
                                   models["reader"]))
 
-    # Write only where the prompt says: the work and state directories. Bash only for jq over the timings file.
+    # Pre-approved tools. The Action's auto permission mode can approve more (e.g. read-only gh calls); the GitHub token
+    # it gets is read-only, so nothing can be written to GitHub either way.
     claude_args = [
         "--model", models["main"],
         "--effort", models["main_effort"],
@@ -114,7 +115,7 @@ def main(argv=None):
         "--add-dir", args.state_dir,
         "--add-dir", args.work_dir,
         "--add-dir", args.reviewer_dir,
-        "--allowedTools", "Read,Grep,Glob,Write,Edit,Task,Bash(jq *)",
+        "--allowedTools", "Read,Grep,Glob,Write,Edit,Task,Bash(jq *),Bash(gh api *),Bash(gh run *),Bash(gh pr *)",
         "--disallowedTools", "WebFetch,WebSearch",
     ]
     line = shlex.join(claude_args)
