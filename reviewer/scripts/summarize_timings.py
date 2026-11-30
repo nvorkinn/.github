@@ -80,7 +80,9 @@ def summarise(data, regression, retention_days=21):
              f"Collected {data.get('collected_at')}; default branch `{data.get('default_branch')}`. Durations in "
              f"minutes, wall clock. Runs and failures count the last {retention_days} days; median and p90 come from "
              f"the sampled recent runs. \"Latest\" is the median of the last {regression['current_runs']} successful "
-             f"runs against the {regression['baseline_days']}-day baseline before them.", "",
+             f"runs against the {regression['baseline_days']}-day baseline before them. Contexts: `pull_request` (also "
+             f"merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, "
+             f"workflow_run).", "",
              "## Workflows", "",
              "| Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |",
              "|---|---|---|---|---|---|---|---|---|"]
