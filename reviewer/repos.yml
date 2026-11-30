@@ -3,4 +3,6 @@
 #   release workflows when collect_timings classifies them wrongly.
 repos:
   - repo: nvorkinn/the-max-mix
+    ci_workflows:
+      - .github/workflows/e2e-publish.yml   # E2E reports and screenshots: a post-check job, not a release
   - repo: nvorkinn/media-stack
