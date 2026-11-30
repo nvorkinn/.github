@@ -3,7 +3,13 @@
 
 budget:
   max_turns: 50              # per night, across all the cells reviewed that night
-  job_timeout_minutes: 45
+  job_timeout_minutes: 45    # for the whole night, timings included
+  # review.yml reviews up to three cells a night. Another starts only if the last one finished with at least
+  # min_turns_per_cell turns and min_minutes_per_cell minutes left; finish_margin_minutes is kept back from each review
+  # to file its issue or checkpoint and commit the state.
+  min_turns_per_cell: 10
+  min_minutes_per_cell: 10
+  finish_margin_minutes: 5
 
 models:
   # Claude Code aliases, so each run gets the latest model of the family.
