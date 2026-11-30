@@ -1,0 +1,221 @@
+name: Estate review cell
+
+# Reusable, called only by review.yml: picks one (repository, theme) cell, reviews it with the Claude Code Action and
+# files or updates that cell's issue on the target repository. A review cut short by the turn or time budget leaves a
+# checkpoint in state.json instead, and the next night resumes it. Also commits the agent's notes and playbook edits.
+on:
+  workflow_call:
+    inputs:
+      turns:
+        description: Turns left tonight.
+        type: number
+        required: true
+      deadline:
+        description: Unix time the night's budget runs out.
+        type: number
+        required: true
+      timeout:
+        description: The night's job timeout in minutes, a cap for this job.
+        type: number
+        required: true
+      exclude:
+        description: Cells already reviewed tonight, space-separated OWNER/NAME:THEME.
+        type: string
+        required: false
+        default: ""
+    outputs:
+      next:
+        description: Whether another cell fits in what is left of the budget.
+        value: ${{ jobs.review.outputs.next }}
+      turns_left:
+        value: ${{ jobs.review.outputs.turns_left }}
+      exclude:
+        value: ${{ jobs.review.outputs.exclude }}
+
+permissions:
+  contents: write  # the state branch
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout }}
+    outputs:
+      next: ${{ steps.finish.outputs.next || 'false' }}
+      turns_left: ${{ steps.finish.outputs.turns_left || '0' }}
+      exclude: ${{ steps.finish.outputs.exclude || inputs.exclude }}
+    defaults:
+      run:
+        working-directory: ../estate
+    steps:
+      # The target repository goes at the workspace root, where the Claude Code Action runs, so the reviewer's own
+      # files, the state and the work directory sit beside the workspace instead.
+      - uses: actions/checkout@v6
+        with:
+          path: estate
+      - name: Move the reviewer out of the workspace
+        working-directory: .
+        run: |
+          parent=$(cd .. && pwd)
+          mv estate "$parent/estate"
+          { echo "ESTATE=$parent/estate"; echo "STATE=$parent/state"; echo "WORK=$parent/work"; } >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r reviewer/requirements.txt
+
+      - name: Check the budget
+        id: budget
+        env:
+          TURNS: ${{ inputs.turns }}
+          DEADLINE: ${{ inputs.deadline }}
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import os, time, yaml
+          budget = yaml.safe_load(open("reviewer/config.yml"))["budget"]
+          turns = int(os.environ["TURNS"])
+          minutes = (int(os.environ["DEADLINE"]) - time.time()) / 60 - budget["finish_margin_minutes"]
+          go = turns >= budget["min_turns_per_cell"] and minutes >= budget["min_minutes_per_cell"]
+          print(f"go={'true' if go else 'false'}")
+          print(f"claude_minutes={max(1, int(minutes))}")
+          print(f"min_turns={budget['min_turns_per_cell']}")
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+      - uses: actions/create-github-app-token@v2
+        id: app
+        if: steps.budget.outputs.go == 'true'
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - name: Check out the state branch
+        if: steps.budget.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: reviewer/scripts/state_branch.sh checkout "$STATE"
+
+      - name: Pick the cell
+        id: pick
+        if: steps.budget.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          EXCLUDE: ${{ inputs.exclude }}
+        run: |
+          args=()
+          for cell in $EXCLUDE; do args+=(--exclude "$cell"); done
+          python reviewer/scripts/pick_target.py --config reviewer/config.yml --repos reviewer/repos.yml \
+            --state-dir "$STATE" "${args[@]}"
+
+      - uses: actions/checkout@v6
+        if: steps.pick.outputs.repo != ''
+        with:
+          repository: ${{ steps.pick.outputs.repo }}
+          token: ${{ steps.app.outputs.token }}
+          persist-credentials: false
+
+      - name: Find the cell's open issue
+        id: issue
+        if: steps.pick.outputs.repo != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          REPO: ${{ steps.pick.outputs.repo }}
+          THEME: ${{ steps.pick.outputs.theme }}
+        run: |
+          mkdir -p "$WORK"
+          label=$(python -c 'import yaml; print(yaml.safe_load(open("reviewer/config.yml"))["issue_label"])')
+          title="Estate review: $THEME"
+          number=$(python -c 'import json, sys; c = json.load(open(sys.argv[1]))["cells"].get(sys.argv[2], {}); print(c.get("issue") or "")' \
+            "$STATE/state.json" "${REPO#*/}/$THEME" 2>/dev/null || true)
+          if [ -n "$number" ] && [ "$(gh api "repos/$REPO/issues/$number" --jq .state)" != open ]; then
+            number=""
+          fi
+          if [ -z "$number" ]; then
+            number=$(gh api "repos/$REPO/issues?labels=$label&state=open&per_page=100" \
+              --jq "map(select(.title == \"$title\" and (.pull_request | not))) | first | .number // empty")
+          fi
+          if [ -n "$number" ]; then
+            gh api "repos/$REPO/issues/$number" --jq .body > "$WORK/open-issue.md"
+          else
+            : > "$WORK/open-issue.md"
+          fi
+          { echo "number=$number"; echo "label=$label"; echo "title=$title"; } >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the prompt
+        id: prepare
+        if: steps.pick.outputs.repo != ''
+        env:
+          REPO: ${{ steps.pick.outputs.repo }}
+          THEME: ${{ steps.pick.outputs.theme }}
+          TURNS: ${{ inputs.turns }}
+        run: |
+          python reviewer/scripts/prepare_cell.py --config reviewer/config.yml --reviewer-dir "$ESTATE/reviewer" \
+            --state-dir "$STATE" --work-dir "$WORK" --target-dir "$GITHUB_WORKSPACE" \
+            --repo "$REPO" --theme "$THEME" --turns "$TURNS" --open-issue-file "$WORK/open-issue.md"
+          delimiter="PROMPT_$(openssl rand -hex 8)"
+          { echo "prompt<<$delimiter"; cat "$WORK/prompt.md"; echo "$delimiter"; } >> "$GITHUB_OUTPUT"
+
+      - name: Review
+        id: claude
+        if: steps.pick.outputs.repo != ''
+        # Hitting the turn limit or the timeout fails this step; the finish step below turns that into a checkpoint.
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(steps.budget.outputs.claude_minutes) }}
+        uses: anthropics/claude-code-action@v1
+        with:
+          prompt: ${{ steps.prepare.outputs.prompt }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ steps.app.outputs.token }}
+          claude_args: ${{ steps.prepare.outputs.claude_args }}
+
+      - name: File the report or record a checkpoint
+        id: finish
+        if: always() && steps.pick.outputs.repo != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          STATE_TOKEN: ${{ github.token }}
+          REPO: ${{ steps.pick.outputs.repo }}
+          THEME: ${{ steps.pick.outputs.theme }}
+          TURNS: ${{ inputs.turns }}
+          MIN_TURNS: ${{ steps.budget.outputs.min_turns }}
+          EXCLUDE: ${{ inputs.exclude }}
+          NUMBER: ${{ steps.issue.outputs.number }}
+          LABEL: ${{ steps.issue.outputs.label }}
+          TITLE: ${{ steps.issue.outputs.title }}
+        run: |
+          # Turns used; a run killed by the timeout writes no execution file, so it counts as the whole allowance.
+          used=$(jq '[.[] | select(.type == "result") | .num_turns] | last // empty' \
+            "$RUNNER_TEMP/claude-execution-output.json" 2>/dev/null || true)
+          used=${used:-$TURNS}
+          left=$(( TURNS > used ? TURNS - used : 0 ))
+          echo "Used $used of $TURNS turns; $left left."
+
+          if [ -s "$WORK/report.md" ]; then
+            gh api "repos/$REPO/labels" -f name="$LABEL" -f color=5319e7 \
+              -f description="Report from the estate reviewer" >/dev/null 2>&1 || true
+            if [ -n "$NUMBER" ]; then
+              gh api --method PATCH "repos/$REPO/issues/$NUMBER" -F "body=@$WORK/report.md" --jq .html_url
+              gh api "repos/$REPO/issues/$NUMBER/comments" -f body="Updated by the review of $(date -u +%F)." \
+                --jq .html_url
+            else
+              NUMBER=$(gh api "repos/$REPO/issues" -f title="$TITLE" -F "body=@$WORK/report.md" \
+                -f "labels[]=$LABEL" --jq .number)
+              echo "Filed https://github.com/$REPO/issues/$NUMBER"
+            fi
+            python reviewer/scripts/state.py complete --state-dir "$STATE" --repo "$REPO" --theme "$THEME" \
+              --issue "$NUMBER"
+            message="Review $REPO $THEME"
+          else
+            [ -s "$WORK/checkpoint.md" ] || echo "Cut off before writing a checkpoint; start the review over." \
+              > "$WORK/checkpoint.md"
+            python reviewer/scripts/state.py checkpoint --state-dir "$STATE" --repo "$REPO" --theme "$THEME" \
+              --summary-file "$WORK/checkpoint.md"
+            message="Checkpoint $REPO $THEME"
+            echo "::warning::The review of $REPO $THEME didn't finish; it resumes next run."
+          fi
+          GH_TOKEN=$STATE_TOKEN reviewer/scripts/state_branch.sh commit "$STATE" "$message"
+
+          next=false
+          [ -s "$WORK/report.md" ] && [ "$left" -ge "$MIN_TURNS" ] && next=true
+          { echo "turns_left=$left"; echo "next=$next"; echo "exclude=${EXCLUDE:+$EXCLUDE }$REPO:$THEME"; } \
+            >> "$GITHUB_OUTPUT"

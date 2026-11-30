@@ -3,7 +3,13 @@
 
 budget:
   max_turns: 50              # per night, across all the cells reviewed that night
-  job_timeout_minutes: 45
+  job_timeout_minutes: 45    # for the whole night, timings included
+  # review.yml reviews up to three cells a night. Another starts only if the last one finished with at least
+  # min_turns_per_cell turns and min_minutes_per_cell minutes left; finish_margin_minutes is kept back from each review
+  # to file its issue or checkpoint and commit the state.
+  min_turns_per_cell: 10
+  min_minutes_per_cell: 10
+  finish_margin_minutes: 5
 
 models:
   # Claude Code aliases, so each run gets the latest model of the family.
@@ -49,8 +55,8 @@ themes:
   runtime-and-observability:
     enabled: false
 
-# Where state.json, notes/, playbook.md and timings/ live. This repository is public; move the state to a private
-# repository before it can hold notes on private ones (media-stack is private).
+# Where state.json, notes/, playbook.md and timings/ live. This repository is public, and notes and timings on
+# private repositories are fine here.
 state:
   repo: nvorkinn/.github
   branch: reviewer-state
@@ -59,5 +65,5 @@ issue_label: estate-review
 
 # Read by scripts/collect_timings.py.
 timings:
-  retention_days: 30
+  retention_days: 21         # the regression baseline (14 days) plus a margin
   job_detail_runs_per_workflow: 20

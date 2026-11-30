@@ -1,0 +1,100 @@
+name: Estate review
+
+# The estate reviewer's nightly run (reviewer/). Collects CI timings for every repository in reviewer/repos.yml, then
+# reviews up to three (repository, theme) cells in turn, each picked by reviewer/scripts/pick_target.py, while the
+# night's turn and time budget from reviewer/config.yml lasts. State (state.json, notes, playbook, timings) is committed
+# to the state branch named in config.yml, never to main.
+on:
+  schedule:
+    - cron: "17 3 * * *"  # Must match schedule.cron in reviewer/config.yml (reviewer/tests/test_config.py checks).
+  workflow_dispatch:
+
+concurrency:
+  group: estate-review
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # the state branch
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      max_turns: ${{ steps.budget.outputs.max_turns }}
+      deadline: ${{ steps.budget.outputs.deadline }}
+      timeout: ${{ steps.budget.outputs.timeout }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r reviewer/requirements.txt
+
+      - name: Read the budget
+        id: budget
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import time, yaml
+          budget = yaml.safe_load(open("reviewer/config.yml"))["budget"]
+          print(f"max_turns={budget['max_turns']}")
+          print(f"timeout={budget['job_timeout_minutes']}")
+          print(f"deadline={int(time.time()) + 60 * budget['job_timeout_minutes']}")
+          EOF
+
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - name: Check out the state branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: reviewer/scripts/state_branch.sh checkout "$RUNNER_TEMP/state"
+
+      - name: Collect timings
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          python reviewer/scripts/collect_timings.py --config reviewer/config.yml --repos reviewer/repos.yml \
+            --out-dir "$RUNNER_TEMP/state/timings"
+          python reviewer/scripts/summarize_timings.py --config reviewer/config.yml "$RUNNER_TEMP"/state/timings/*.json
+
+      - name: Commit the state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: reviewer/scripts/state_branch.sh commit "$RUNNER_TEMP/state" "Timings for $(date -u +%F)"
+
+  cell-1:
+    needs: setup
+    uses: ./.github/workflows/review-cell.yml
+    secrets: inherit
+    with:
+      turns: ${{ fromJSON(needs.setup.outputs.max_turns) }}
+      deadline: ${{ fromJSON(needs.setup.outputs.deadline) }}
+      timeout: ${{ fromJSON(needs.setup.outputs.timeout) }}
+      exclude: ""
+
+  cell-2:
+    needs: [ setup, cell-1 ]
+    if: needs.cell-1.outputs.next == 'true'
+    uses: ./.github/workflows/review-cell.yml
+    secrets: inherit
+    with:
+      turns: ${{ fromJSON(needs.cell-1.outputs.turns_left) }}
+      deadline: ${{ fromJSON(needs.setup.outputs.deadline) }}
+      timeout: ${{ fromJSON(needs.setup.outputs.timeout) }}
+      exclude: ${{ needs.cell-1.outputs.exclude }}
+
+  cell-3:
+    needs: [ setup, cell-2 ]
+    if: needs.cell-2.outputs.next == 'true'
+    uses: ./.github/workflows/review-cell.yml
+    secrets: inherit
+    with:
+      turns: ${{ fromJSON(needs.cell-2.outputs.turns_left) }}
+      deadline: ${{ fromJSON(needs.setup.outputs.deadline) }}
+      timeout: ${{ fromJSON(needs.setup.outputs.timeout) }}
+      exclude: ${{ needs.cell-2.outputs.exclude }}
