@@ -1,0 +1,17 @@
+# Estate playbook
+
+Patterns that worked in one repo and should spread, and ideas rejected estate-wide. Keep it short; replace stale
+entries rather than adding.
+
+## Patterns
+
+- **One required check: Global PR Status.** Repos call the reusable `create-global-pr-status.yml` (opens the check
+  on each PR) and `all-checks.yml` (completes it once every other workflow and check on the commit has passed) from
+  nvorkinn/.github. Branch protection requires only that check, so path-filtered workflows can skip without blocking
+  PRs. Corollaries: path filters and job skipping are safe in repos that use it; every workflow that runs on PRs must
+  be listed in the caller's `workflow_run` trigger, or the check can settle before it finishes. Reference:
+  nvorkinn/the-max-mix.
+- **Post-check work off the required path.** Reports and screenshot uploads run in a separate workflow triggered by
+  `workflow_run` after the tests finish (the-max-mix `e2e-publish.yml`), so they never delay the required check.
+- **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency
+  audits, stale spelling words) run on a schedule and notify the owner instead of blocking PRs.
