@@ -1,0 +1,23 @@
+name: Reviewer tests
+
+# Unit tests for the estate reviewer's scripts (reviewer/).
+on:
+  pull_request:
+    paths: [ "reviewer/**", ".github/workflows/reviewer-tests.yml" ]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install requirements
+        run: pip install -r reviewer/requirements.txt
+      - name: Run the tests
+        run: python -m unittest discover -s reviewer/tests -v
