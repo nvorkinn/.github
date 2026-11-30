@@ -53,8 +53,11 @@ def trend(runs, regression):
     baseline = [r["duration_s"] for r in ok[:-len(current)] if parse_time(r["created_at"]) >= cutoff]
     if len(baseline) < regression["min_baseline_runs"]:
         return "too few runs"
-    change = median([r["duration_s"] for r in current]) / median(baseline) - 1
-    flag = " (regression)" if change > regression["threshold"] else ""
+    latest, base = median([r["duration_s"] for r in current]), median(baseline)
+    change = latest / base - 1
+    # The same rule as pick_target: slower by both the ratio and an absolute floor.
+    regressed = change > regression["threshold"] and latest - base >= regression.get("min_increase_s", 0)
+    flag = " (regression)" if regressed else ""
     return f"{change:+.0%}{flag}"
 
 

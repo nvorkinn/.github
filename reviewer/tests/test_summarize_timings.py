@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 import summarize_timings  # noqa: E402
 
-REGRESSION = {"threshold": 0.2, "baseline_days": 14, "current_runs": 3, "min_baseline_runs": 5}
+REGRESSION = {"threshold": 0.2, "min_increase_s": 60, "baseline_days": 14, "current_runs": 3, "min_baseline_runs": 5}
 
 
 def run(day, duration, conclusion="success", jobs=None):
@@ -26,6 +26,12 @@ class SummariseTest(unittest.TestCase):
                       "+100% (regression) |", text)
         self.assertIn("Slowest steps of e2e: Install browsers 2.0", text)
         self.assertNotIn("Set up job", text)
+
+    def test_short_workflows_need_the_absolute_floor(self):
+        runs = [run(day, 6) for day in range(10, 20)] + [run(day, 9) for day in (20, 21, 22)]
+        text = summarize_timings.summarise({"repo": "nvorkinn/x", "runs": runs}, REGRESSION)
+        self.assertIn("+50% |", text)
+        self.assertNotIn("(regression)", text)
 
     def test_too_few_runs_and_empty(self):
         text = summarize_timings.summarise({"repo": "nvorkinn/x", "runs": [run(10, 60)]}, REGRESSION)
