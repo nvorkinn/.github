@@ -60,6 +60,7 @@ jobs:
         run: |
           python reviewer/scripts/collect_timings.py --config reviewer/config.yml --repos reviewer/repos.yml \
             --out-dir "$RUNNER_TEMP/state/timings"
+          python reviewer/scripts/summarize_timings.py --config reviewer/config.yml "$RUNNER_TEMP"/state/timings/*.json
 
       - name: Commit the state
         env:
