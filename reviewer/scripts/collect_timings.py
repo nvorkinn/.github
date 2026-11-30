@@ -290,7 +290,7 @@ def load_existing(path):
 
 def collect_repo(api, entry, existing, retention_days, job_runs_per_workflow, now):
     """Return the new timings document for one repo entry."""
-    repo = entry["name"]
+    repo = entry["repo"]
     overrides = {
         "ci": set(entry.get("ci_workflows") or ()),
         "release": set(entry.get("release_workflows") or ()),
@@ -383,7 +383,7 @@ def load_repos(path):
         data = yaml.safe_load(fh) or []
     if isinstance(data, dict):
         data = data.get("repos") or []
-    return [{"name": e} if isinstance(e, str) else e for e in data]
+    return [{"repo": e} if isinstance(e, str) else e for e in data]
 
 
 def main(argv=None, api=None, now=None):
@@ -401,7 +401,7 @@ def main(argv=None, api=None, now=None):
 
     entries = load_repos(args.repos)
     if args.repo:
-        entries = [e for e in entries if e["name"] == args.repo]
+        entries = [e for e in entries if e["repo"] == args.repo]
         if not entries:
             parser.error(f"{args.repo} is not in {args.repos}")
 
@@ -412,7 +412,7 @@ def main(argv=None, api=None, now=None):
 
     failures = 0
     for entry in entries:
-        repo = entry["name"]
+        repo = entry["repo"]
         out_path = os.path.join(args.out_dir, repo.split("/", 1)[-1] + ".json")
         calls_before, started = api.calls, time.monotonic()
         try:

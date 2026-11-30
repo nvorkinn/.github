@@ -82,7 +82,7 @@ class FakeAPI:
 
 
 def collect(api, existing=None, entry=None, retention=30, job_runs=20, now=NOW):
-    return ct.collect_repo(api, entry or {"name": REPO}, existing, retention, job_runs, now)
+    return ct.collect_repo(api, entry or {"repo": REPO}, existing, retention, job_runs, now)
 
 
 class ClassifyTest(unittest.TestCase):
@@ -239,8 +239,8 @@ class MainTest(unittest.TestCase):
             with open(cfg, "w") as fh:
                 fh.write("timings:\n  retention_days: 30\n  job_detail_runs_per_workflow: 1\n")
             with open(repos, "w") as fh:
-                fh.write(f"- name: {REPO}\n  ci_workflows: [.github/workflows/deploy.yml]\n"
-                         "- name: nvorkinn/other\n")
+                fh.write(f"repos:\n  - repo: {REPO}\n    ci_workflows: [.github/workflows/deploy.yml]\n"
+                         "  - repo: nvorkinn/other\n")
             runs = [make_run(1, 3), make_run(2, 2, path=".github/workflows/deploy.yml",
                                              name="Deploy")]
             argv = ["--config", cfg, "--repos", repos, "--out-dir", out, "--repo", REPO]
