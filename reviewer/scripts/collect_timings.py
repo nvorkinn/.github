@@ -153,18 +153,26 @@ RELEASE_WORDS = re.compile(
 CI_EVENTS = {"pull_request", "pull_request_target", "merge_group"}
 
 
-def classify_workflow(path, name, runs, default_branch, overrides):
+# Workflows triggered by workflow_run only count as release on these words.
+STRONG_RELEASE_WORDS = re.compile(r"(?<![a-z])(release|deploy|publish)", re.IGNORECASE)
+
+
+def classify_workflow(path, name, runs, default_branch, overrides, followed=()):
     """Return 'ci', 'release' or 'other' for one workflow.
 
     1. repos.yml ``ci_workflows`` / ``release_workflows`` win.
     2. Dynamic workflows (Dependabot, Pages, Copilot: path ``dynamic/...``)
        are 'other'.
-    3. A release/deploy/image word in the file path or name, or any run
-       triggered by a ``release`` event, makes it 'release'.
-    4. Any run on a PR/merge-queue event, or a push to the default branch,
+    3. Follow-up workflows (every run triggered by ``workflow_run``, e.g.
+       reports or "All checks" gates) are 'release' only if their path or name
+       says release/deploy/publish; otherwise 'ci' if a workflow they follow
+       is CI, else 'other'. ``followed`` holds the categories of the runs they
+       followed (see ``followed_categories``).
+    4. A release/deploy/image word in the file name or workflow name, or any
+       run triggered by a ``release`` event, makes it 'release'.
+    5. Any run on a PR/merge-queue event, or a push to the default branch,
        makes it 'ci'.
-    5. Everything else (schedule-only, workflow_dispatch, workflow_run gates)
-       is 'other'.
+    6. Everything else (schedule-only, workflow_dispatch) is 'other'.
     """
     if path in overrides.get("ci", ()):
         return "ci"
@@ -172,6 +180,48 @@ def classify_workflow(path, name, runs, default_branch, overrides):
         return "release"
     if path.startswith("dynamic/"):
         return "other"
+    events = {r.get("event") for r in runs}
+    filename = path.rsplit("/", 1)[-1]
+    if events == {"workflow_run"}:
+        if STRONG_RELEASE_WORDS.search(filename) or STRONG_RELEASE_WORDS.search(name or ""):
+            return "release"
+        return "ci" if "ci" in followed else "other"
+    if RELEASE_WORDS.search(filename) or RELEASE_WORDS.search(name or "") \
+            or "release" in events:
+        return "release"
+    if events & CI_EVENTS or any(
+            r.get("event") == "push" and r.get("head_branch") == default_branch
+            for r in runs):
+        return "ci"
+    return "other"
+
+
+FOLLOW_WINDOW = timedelta(minutes=2)
+
+
+def followed_categories(wf_runs, all_runs):
+    """Categories of the runs that ``workflow_run`` runs in ``wf_runs`` followed.
+
+    The runs list doesn't say which run triggered a workflow_run run, and its
+    head_sha is the default branch's when the trigger was a PR run. So take
+    the non-workflow_run runs that finished within FOLLOW_WINDOW before it was
+    created, prefer one on the same head_sha, else the latest to finish.
+    """
+    candidates = [r for r in all_runs
+                  if r.get("event") != "workflow_run" and r.get("category")
+                  and parse_ts(r.get("updated_at"))]
+    out = set()
+    for run in wf_runs:
+        created = parse_ts(run.get("created_at"))
+        if created is None:
+            continue
+        near = [r for r in candidates
+                if created - FOLLOW_WINDOW <= parse_ts(r["updated_at"]) <= created]
+        if near:
+            best = max(near, key=lambda r: (r.get("head_sha") == run.get("head_sha"),
+                                            r["updated_at"], r["id"]))
+            out.add(best["category"])
+    return out
     events = {r.get("event") for r in runs}
     filename = path.rsplit("/", 1)[-1]
     if RELEASE_WORDS.search(filename) or RELEASE_WORDS.search(name or "") \
@@ -341,9 +391,17 @@ def collect_repo(api, entry, existing, retention_days, job_runs_per_workflow, no
     by_path = {}
     for run in runs.values():
         by_path.setdefault(run.get("path") or "", []).append(run)
-    for path, wf_runs in by_path.items():
+    # Follow-up (workflow_run-only) workflows go last: they take their cue
+    # from the categories of the workflows they follow.
+    def is_follow_up(item):
+        return {r.get("event") for r in item[1]} == {"workflow_run"}
+
+    for path, wf_runs in sorted(by_path.items(), key=lambda i: (is_follow_up(i), i[0])):
         name = max(wf_runs, key=run_sort_key).get("workflow")
-        category = classify_workflow(path, name, wf_runs, default_branch, overrides)
+        followed = followed_categories(wf_runs, runs.values()) \
+            if is_follow_up((path, wf_runs)) else ()
+        category = classify_workflow(path, name, wf_runs, default_branch, overrides,
+                                     followed)
         for run in wf_runs:
             run["category"] = category
 

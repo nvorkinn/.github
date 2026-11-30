@@ -38,7 +38,7 @@ def run(days_ago, duration, path=".github/workflows/tests.yml", category="ci", c
             "conclusion": conclusion, "created_at": ago(days_ago), "duration_s": duration, "category": category}
 
 
-def slowed(path=".github/workflows/tests.yml", category="ci", fast=100, slow=150, slow_days=(1, 0.5, 0.1)):
+def slowed(path=".github/workflows/tests.yml", category="ci", fast=200, slow=300, slow_days=(1, 0.5, 0.1)):
     return [run(days, fast, path, category) for days in range(2, 10)] + \
            [run(days, slow, path, category) for days in slow_days]
 
@@ -109,7 +109,7 @@ class PickTest(unittest.TestCase):
         self.assertNotEqual(result.get("reason"), "regression")
 
     def test_small_slowdown_failures_and_thin_baseline_are_not_regressions(self):
-        self.write_timings(MEDIA, slowed(slow=115))
+        self.write_timings(MEDIA, slowed(slow=230))
         self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3)))["reason"], "regression")
         runs = slowed()
         for entry in runs[-3:]:
@@ -117,8 +117,16 @@ class PickTest(unittest.TestCase):
         self.write_timings(MEDIA, runs)
         self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3)))["reason"], "regression")
         # Baseline runs older than baseline_days don't count.
-        self.write_timings(MEDIA, [run(days, 100) for days in range(15, 25)] + [run(d, 150) for d in (1, 0.5, 0.1)])
+        self.write_timings(MEDIA, [run(days, 200) for days in range(15, 25)] + [run(d, 300) for d in (1, 0.5, 0.1)])
         self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3)))["reason"], "regression")
+
+    def test_short_workflow_needs_min_increase(self):
+        # +50% but only 3 s slower: under min_increase_s.
+        self.write_timings(MEDIA, slowed(fast=6, slow=9))
+        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3))
+        self.assertNotEqual(self.pick(current)["reason"], "regression")
+        self.config["scoring"]["regression"]["min_increase_s"] = 3
+        self.assertEqual(self.pick(current)["reason"], "regression")
 
     def test_release_regression_needs_its_theme_enabled(self):
         self.write_timings(MEDIA, slowed(path=".github/workflows/deploy.yml", category="release"))
