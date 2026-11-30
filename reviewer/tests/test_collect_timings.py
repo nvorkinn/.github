@@ -86,8 +86,8 @@ def collect(api, existing=None, entry=None, retention=30, job_runs=20, now=NOW):
 
 
 class ClassifyTest(unittest.TestCase):
-    def cls(self, path, name, runs, overrides=None):
-        return ct.classify_workflow(path, name, runs, "main", overrides or {})
+    def cls(self, path, name, runs, overrides=None, followed=()):
+        return ct.classify_workflow(path, name, runs, "main", overrides or {}, followed)
 
     def test_pull_request_is_ci(self):
         self.assertEqual(self.cls(".github/workflows/tests.yml", "Tests",
@@ -129,6 +129,17 @@ class ClassifyTest(unittest.TestCase):
                                   {"ci": {path}}), "ci")
         self.assertEqual(self.cls(".github/workflows/t.yml", "T", [{"event": "pull_request"}],
                                   {"release": {".github/workflows/t.yml"}}), "release")
+
+
+    def test_follow_up_workflows(self):
+        follow = [{"event": "workflow_run"}]
+        # Image/screenshot-ish words don't make a follow-up a release.
+        self.assertEqual(self.cls(".github/workflows/e2e-images.yml", "E2E reports and screenshots",
+                                  follow, followed={"ci"}), "ci")
+        self.assertEqual(self.cls(".github/workflows/e2e-images.yml", "E2E reports",
+                                  follow, followed={"other"}), "other")
+        self.assertEqual(self.cls(".github/workflows/after.yml", "Deploy docs",
+                                  follow, followed={"ci"}), "release")
 
 
 class ShapeTest(unittest.TestCase):
@@ -221,6 +232,22 @@ class CollectTest(unittest.TestCase):
         api2 = FakeAPI([make_run(2, 24)])
         second = collect(api2, existing=first)
         self.assertEqual([r["id"] for r in second["runs"]], [2])
+
+    def test_workflow_run_follow_up_inherits_ci(self):
+        tests = make_run(1, 3, duration=600)
+        report = make_run(2, 3, path=".github/workflows/e2e-report.yml",
+                          name="E2E reports and screenshots", event="workflow_run")
+        # A PR-triggered follow-up runs on the default branch's head_sha.
+        report["head_sha"] = "default-branch-sha"
+        report["created_at"] = tests["updated_at"]
+        nightly = make_run(3, 5, path=".github/workflows/nightly.yml", name="Nightly",
+                           event="schedule")
+        orphan = make_run(4, 4, path=".github/workflows/notify.yml", name="Notify image",
+                          event="workflow_run")
+        orphan["head_sha"] = nightly["head_sha"]
+        doc = collect(FakeAPI([tests, report, nightly, orphan]))
+        cats = {r["id"]: r["category"] for r in doc["runs"]}
+        self.assertEqual(cats, {1: "ci", 2: "ci", 3: "other", 4: "other"})
 
     def test_skipped_runs_are_kept(self):
         api = FakeAPI([make_run(1, 2, name="All checks", path=".github/workflows/all-checks.yml",
