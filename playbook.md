@@ -15,3 +15,9 @@ entries rather than adding.
   `workflow_run` after the tests finish (the-max-mix `e2e-publish.yml`), so they never delay the required check.
 - **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency
   audits, stale spelling words) run on a schedule and notify the owner instead of blocking PRs.
+
+## Reviewer methods
+
+- **Finding flakes.** The timings file keeps only a run's latest attempt: Tests successes with `run_attempt > 1`, and
+  single default-branch failures between successes, are the flake signal. `gh run view <id> --log-failed` names the
+  test; `gh api repos/<r>/commits?path=<test>` shows whether it was fixed since.

@@ -23,13 +23,17 @@ CI (`.github/workflows/`):
   change or weekly.
 - Releases: `release.yml` on `v*` tags deploys the web app over Tailscale and publishes the signed bundle; `image.yml`
   publishes the `dev` bundle on every push to main. `flash-image.yml` is manual.
-- Weekly, not PR checks: `audit.yml`, `stale-words.yml`.
+- Weekly, not PR checks: `audit.yml`, `stale-words.yml`. `ansible.yml` is gone (last run 2026-11-24); its runs still sit
+  in the timings window.
+- Repo is public: hosted-runner minutes are free, so cost here means concurrency, not money.
 
 ## Decisions
 
 - e2e runs without traces; tracing every test took a third or more of the run (`e2e.yml`). Dispatch `e2e.yml` for a
   traced report.
 - Tests runs `test:coverage` instead of `npm test`, so unit tests don't run twice.
+- Playwright runs without retries (`e2e/playwright.config.ts`): a flaky test fails the job instead of hiding. Don't
+  propose retries; fix the test.
 
 ## Rejected ideas
 
@@ -37,4 +41,7 @@ None recorded yet.
 
 ## Recent findings
 
-None yet.
+- tests-and-checks, 2026-11-30: PR push to last required workflow green p50 ~87 s (8 shas since the Lint planner
+  landed 2026-11-29). CodeQL js-ts (~83 s) is now the critical path, Tests ~61 s, Lint ~45 s. Main Tests failures
+  27/433, mostly single e2e flakes; sign-in and soloist flakes fixed 11-27, `status.spec.ts` "shared … cooldown"
+  still flaking (main 11-24, 11-28). Image bundle PR builds (p50 216 s) not drilled yet. See the tests-and-checks issue.
