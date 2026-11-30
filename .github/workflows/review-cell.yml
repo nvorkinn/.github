@@ -139,7 +139,7 @@ jobs:
           else
             : > "$WORK/open-issue.md"
           fi
-          { echo "number=$number"; echo "label=$label"; echo "title=$title"; } >> "$GITHUB_OUTPUT"
+          { echo "number=$number"; echo "label=$label"; echo "title=$title"; echo "name=${REPO#*/}"; } >> "$GITHUB_OUTPUT"
 
       - name: Prepare the prompt
         id: prepare
@@ -155,6 +155,22 @@ jobs:
           delimiter="PROMPT_$(openssl rand -hex 8)"
           { echo "prompt<<$delimiter"; cat "$WORK/prompt.md"; echo "$delimiter"; } >> "$GITHUB_OUTPUT"
 
+      # The Action runs Claude in auto permission mode, which lets it run commands beyond --allowedTools (it uses gh to
+      # read CI logs and PR history), and sets up git and gh with this token. A read-only token for the target alone
+      # makes "report only" hold whatever the agent runs.
+      - uses: actions/create-github-app-token@v2
+        id: read
+        if: steps.pick.outputs.repo != ''
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.issue.outputs.name }}
+          permission-contents: read
+          permission-actions: read
+          permission-issues: read
+          permission-pull-requests: read
+
       - name: Review
         id: claude
         if: steps.pick.outputs.repo != ''
@@ -165,7 +181,7 @@ jobs:
         with:
           prompt: ${{ steps.prepare.outputs.prompt }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ steps.app.outputs.token }}
+          github_token: ${{ steps.read.outputs.token }}
           claude_args: ${{ steps.prepare.outputs.claude_args }}
 
       - name: File the report or record a checkpoint
