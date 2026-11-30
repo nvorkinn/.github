@@ -1,6 +1,8 @@
 # Repositories the estate reviewer covers. Optional per-repository overrides:
 #   ci_workflows / release_workflows: workflow file paths (e.g. .github/workflows/deploy.yml) to count as CI or as
 #   release workflows when collect_timings classifies them wrongly.
+#   ignore_workflows: workflow paths (fnmatch patterns) collect_timings skips, on top of config.yml's
+#   timings.ignore_workflows.
 repos:
   - repo: nvorkinn/the-max-mix
     ci_workflows:

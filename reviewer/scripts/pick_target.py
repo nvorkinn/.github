@@ -100,45 +100,55 @@ class GitHub:
         return commits + pulls
 
 
-def run_category(run, overrides):
-    path = run.get("path")
+def workflow_category(path, workflow, overrides):
     if path in (overrides.get("ci_workflows") or []):
         return "ci"
     if path in (overrides.get("release_workflows") or []):
         return "release"
-    return run.get("category")
+    return workflow.get("category")
+
+
+def weighted_median(pairs):
+    """Median of values given as (value, count) pairs; counts are runs per day, so expanding them is cheap."""
+    values = [value for value, count in pairs for _ in range(count)]
+    return statistics.median(values) if values else None
+
+
+def context_regression(context, settings, now):
+    """Measures one workflow context (an entry of timings `contexts`): the median of its last `current_runs` successful
+    sampled runs against the baseline, the successful runs of the `baseline_days` before the first of them, taken from
+    the daily medians (weighted by successes). Returns {"current_s", "baseline_s", "ratio", "regressed", "slow_since"},
+    or None when there are too few runs to say."""
+    ok = sorted((run for run in context.get("recent") or []
+                 if run.get("conclusion") == "success" and run.get("duration_s")), key=lambda run: run["created_at"])
+    current = ok[-settings["current_runs"]:]
+    if not current or len(current) < settings["current_runs"]:
+        return None
+    first_day = current[0]["created_at"][:10]
+    baseline_start = format_time(now - datetime.timedelta(days=settings["baseline_days"]))[:10]
+    days = [stats for day, stats in (context.get("daily") or {}).items()
+            if baseline_start <= day < first_day and stats.get("median_s") is not None]
+    if sum(stats.get("successes") or 0 for stats in days) < settings["min_baseline_runs"]:
+        return None
+    current_s = statistics.median(run["duration_s"] for run in current)
+    baseline_s = weighted_median((stats["median_s"], stats.get("successes") or 0) for stats in days)
+    ratio = current_s / baseline_s - 1
+    regressed = ratio > settings["threshold"] and current_s - baseline_s >= settings.get("min_increase_s", 0)
+    return {"current_s": current_s, "baseline_s": baseline_s, "ratio": ratio, "regressed": regressed,
+            "slow_since": current[0]["created_at"]}
 
 
 def find_regressions(timings, overrides, settings, now):
-    """Workflows whose last `current_runs` successful runs are over `threshold` and at least `min_increase_s` seconds
-    slower (by median) than their other successful runs from the last `baseline_days`. Returns [{"workflow", "path", "category", "ratio", "current_s",
-    "baseline_s", "slow_since"}], worst first."""
-    baseline_start = now - datetime.timedelta(days=settings["baseline_days"])
-    by_workflow = {}
-    for run in (timings or {}).get("runs") or []:
-        if run.get("status") != "completed" or run.get("conclusion") != "success" or not run.get("duration_s"):
-            continue
-        key = run.get("path") or run.get("workflow_id") or run.get("workflow")
-        by_workflow.setdefault(key, []).append(run)
-
+    """Workflow contexts whose last `current_runs` successful runs are over `threshold` and at least `min_increase_s`
+    seconds slower (by median) than their baseline (see context_regression). Returns [{"workflow", "path", "context",
+    "category", "ratio", "current_s", "baseline_s", "slow_since"}], worst first."""
     regressions = []
-    for runs in by_workflow.values():
-        runs.sort(key=lambda run: run["created_at"])
-        current = runs[-settings["current_runs"]:]
-        baseline = [run for run in runs[:-settings["current_runs"]]
-                    if parse_time(run["created_at"]) >= baseline_start]
-        if len(current) < settings["current_runs"] or len(baseline) < settings["min_baseline_runs"]:
-            continue
-        current_s = statistics.median(run["duration_s"] for run in current)
-        baseline_s = statistics.median(run["duration_s"] for run in baseline)
-        ratio = current_s / baseline_s - 1
-        if ratio > settings["threshold"] and current_s - baseline_s >= settings.get("min_increase_s", 0):
-            latest = current[-1]
-            regressions.append({
-                "workflow": latest.get("workflow"), "path": latest.get("path"),
-                "category": run_category(latest, overrides), "ratio": ratio,
-                "current_s": current_s, "baseline_s": baseline_s, "slow_since": current[0]["created_at"],
-            })
+    for path, workflow in sorted(((timings or {}).get("workflows") or {}).items()):
+        for name, context in sorted((workflow.get("contexts") or {}).items()):
+            measured = context_regression(context, settings, now)
+            if measured and measured.pop("regressed"):
+                regressions.append({"workflow": workflow.get("name"), "path": path, "context": name,
+                                    "category": workflow_category(path, workflow, overrides), **measured})
     regressions.sort(key=lambda regression: regression["ratio"], reverse=True)
     return regressions
 
@@ -178,7 +188,7 @@ def pick(config, repos, state, state_dir, excluded=(), activity=None, now=None):
     if found:
         ratio, repo, theme, regression = max(found, key=lambda item: item[0])
         return result(repo, theme, "regression", round(ratio, 3),
-                      f"{regression['workflow']} ({regression['path']}): median {regression['current_s']:.0f}s over "
+                      f"{regression['workflow']} ({regression['path']}, {regression['context']}): median {regression['current_s']:.0f}s over "
                       f"its last {regression_settings['current_runs']} successful runs vs {regression['baseline_s']:.0f}s"
                       f" over the previous {regression_settings['baseline_days']} days (+{ratio:.0%})")
 

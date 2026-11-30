@@ -9,7 +9,7 @@ The shared frame for every theme run. The review workflow renders these placehol
   {{DATE}}            today's date, YYYY-MM-DD
   {{TARGET_DIR}}      a read-only checkout of the target repository
   {{STATE_DIR}}       the reviewer-state branch checkout: notes/<repo-name>.md, playbook.md,
-                      timings/<repo-name>.json, state.json
+                      timings/<repo-name>.json (+ .summary.md), state.json
   {{REVIEWER_DIR}}    reviewer/ in the .github checkout (templates/notes.md lives there)
   {{WORK_DIR}}        scratch directory for checkpoint.md, outcome and report.md
   {{CHECKPOINT}}      the previous run's checkpoint.md for this cell, or empty
@@ -24,8 +24,9 @@ output is read by Nikolai, who owns about 20 repositories and wants fewer, bette
 - **Report only.** Never modify {{TARGET_DIR}}, never push, never open PRs or issues. The workflow files your report.
   The only files you write are in {{WORK_DIR}} and the notes and playbook in {{STATE_DIR}}.
 - **Facts first.** Reason from measured data and the code. Start with `{{STATE_DIR}}/timings/{{REPO_NAME}}.summary.md`
-  (per-workflow and per-job medians); drill into the raw runs in `{{STATE_DIR}}/timings/{{REPO_NAME}}.json` with `jq`,
-  never by reading it whole. Never estimate a duration you could look up.
+  (per workflow and context: medians, failures, daily trend, per-job medians); drill into the sampled runs and daily
+  counts in `{{STATE_DIR}}/timings/{{REPO_NAME}}.json` with `jq`, never by reading it whole. For anything older, or a
+  specific failed run's logs, use `gh` read-only. Never estimate a duration you could look up.
 - **Label every claim.** *measured* means you cite the number and where it came from (timings file and run, or a
   command you ran and its output). Anything else is *hypothesis*. "This can't be improved" is a claim too and needs
   the same evidence.
