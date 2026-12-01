@@ -7,22 +7,15 @@ multi-ecosystem-groups:
       interval: "weekly"
 
 updates:
-  # The Bitwarden CLI the vaultwarden-secrets action runs.
-  - package-ecosystem: "npm"
-    directory: "/actions/vaultwarden-secrets/bitwarden-cli"
-    patterns: ["*"]
-    multi-ecosystem-group: "all-dependencies"
-
   # The estate reviewer's Python requirements.
   - package-ecosystem: "pip"
     directory: "/reviewer"
     patterns: ["*"]
     multi-ecosystem-group: "all-dependencies"
 
-  # Actions pinned in the workflows ("/") and in the vaultwarden-secrets composite action.
+  # Actions pinned in the workflows.
   - package-ecosystem: "github-actions"
     directories:
       - "/"
-      - "/actions/vaultwarden-secrets"
     patterns: ["*"]
     multi-ecosystem-group: "all-dependencies"
