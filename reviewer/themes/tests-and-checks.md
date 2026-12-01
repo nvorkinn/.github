@@ -4,10 +4,12 @@ checks.
 
 ## Find the critical path
 
-The timings file holds recent workflow runs; each run has jobs, each job has steps, with `duration_s` (wall-clock),
-`queue_s` (waiting for a runner) and `category` (`ci`, `release` or `other`). Look at its actual keys first. Then:
+The timings file samples each workflow's recent runs, split by context (`pull_request`, `push` to the default branch,
+`other`), with per-day counts and medians for the last weeks; the latest successful runs have jobs, each job has steps,
+with `duration_s` (wall-clock) and `queue_s` (waiting for a runner). Each workflow has a `category` (`ci`, `release`
+or `other`). Look at its actual keys first. Then:
 
-1. Take the `ci` runs. Separate pull request runs from pushes to the default branch; they often run different jobs.
+1. Take the `ci` workflows. Compare the `pull_request` and `push` contexts; they often run different jobs.
 2. Per workflow, take the median and spread of wall-clock time. Compare the latest runs against the repo's own
    baseline (the median over the window). A regression is a measured change from that baseline, not a feeling.
 3. Find the critical path: the chain of jobs (follow `needs:` in the workflow files) that ends last, up to the

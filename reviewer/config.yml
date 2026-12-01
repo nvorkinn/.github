@@ -63,7 +63,17 @@ state:
 
 issue_label: estate-review
 
-# Read by scripts/collect_timings.py.
+# Read by scripts/collect_timings.py, which samples each workflow's CI rather than keeping every run: per workflow and
+# context (pull_request, push to the default branch, other) its latest runs and per-day counts. Older history is the
+# state branch's own git history of the timings files.
 timings:
-  retention_days: 21         # the regression baseline (14 days) plus a margin
-  job_detail_runs_per_workflow: 20
+  retention_days: 21         # days of daily counts and medians: the regression baseline (14 days) plus a margin
+  sample_runs: 40            # latest completed runs kept per workflow and context
+  job_detail_runs: 20        # of those, the latest successful ones that keep job and step timings
+  # fnmatch patterns on workflow paths that are never fetched: estate-wide orchestration and bot noise. A repository
+  # adds its own with ignore_workflows in repos.yml.
+  ignore_workflows:
+    - .github/workflows/all-checks.yml
+    - .github/workflows/create-global-pr-status.yml
+    - dynamic/pages/pages-build-deployment
+    - dynamic/dependabot/*

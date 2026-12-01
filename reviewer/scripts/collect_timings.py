@@ -1,30 +1,43 @@
 #!/usr/bin/env python3
-"""Collect GitHub Actions timing data for the Estate Reviewer.
+"""Samples GitHub Actions timings for the estate reviewer.
 
-Facts first, agent second: this script measures, the agent only reads the
-result. For every repo in repos.yml it writes ``<out-dir>/<repo-name>.json``
-holding the workflow runs created in the last ``timings.retention_days`` days,
-with job and step timings for the most recent
-``timings.job_detail_runs_per_workflow`` completed runs of each workflow.
+    collect_timings.py --config reviewer/config.yml --repos reviewer/repos.yml --out-dir STATE/timings [--repo OWNER/NAME]
 
-The collection is incremental: the existing file is loaded, only runs that are
-new (or were not completed last time) are fetched, jobs are fetched only for
-runs that lack them, and expired runs are dropped. Output is deterministic
-(sorted runs, fixed key order) so nightly commits produce small diffs.
+Facts first, agent second: this script measures, the agent reads. It doesn't keep every run, only what a review
+needs: the current shape of each workflow's CI and whether it changed. History beyond that is the state branch's own
+git history of these files, committed nightly. For every repository it writes `<out-dir>/<repo-name>.json`:
 
-Usage:
-    collect_timings.py --config reviewer/config.yml --repos reviewer/repos.yml \
-        --out-dir <state-dir>/timings [--repo nvorkinn/x]
+    {"repo", "collected_at", "default_branch",
+     "workflows": {"<path>": {"id", "name", "category",
+                              "contexts": {"pull_request" | "push" | "other": {"recent": [...], "daily": {...}}}}}}
 
-The token is read from GH_TOKEN or GITHUB_TOKEN. Dependencies: stdlib + PyYAML.
+Contexts: `pull_request` (also pull_request_target and merge_group), `push` (to the default branch), `other`
+(schedules, dispatches, tags, other branches, workflow_run).
+
+- `recent`: the last `timings.sample_runs` completed runs, newest first ({id, event, conclusion, run_attempt,
+  created_at, duration_s, head_sha}). The latest `timings.job_detail_runs` successful ones also carry `jobs`
+  ({name, conclusion, started_at, completed_at, duration_s, queue_s, steps: [{number, name, conclusion,
+  duration_s}]}). A run's `duration_s` is wall clock from run_started_at to updated_at of its latest attempt.
+- `daily`: per UTC day of the last `timings.retention_days`, {runs, successes, failures, reruns, median_s}: completed
+  runs created that day, failures (failure, timed_out, startup_failure), reruns (run_attempt > 1) and the median
+  duration of the successful ones.
+
+Each night only the days that can still change are listed again (from the day of the previous collection, normally
+yesterday, to now); older days and samples are carried forward from the existing file. A run still in progress at
+collection time and created before that window is never counted. Workflows matching `timings.ignore_workflows` (config)
+or `ignore_workflows` (repos.yml), as fnmatch patterns on the path, are not fetched at all; disabled workflows neither.
+
+Category (`ci`, `release`, `other`) is decided per workflow in `classify_workflow`; repos.yml `ci_workflows` and
+`release_workflows` override it. The token is read from GH_TOKEN or GITHUB_TOKEN. Dependencies: stdlib + PyYAML.
 """
 
-from __future__ import annotations
-
 import argparse
+import base64
+import fnmatch
 import json
 import os
 import re
+import statistics
 import sys
 import time
 import urllib.error
@@ -36,9 +49,10 @@ import yaml
 
 API_ROOT = "https://api.github.com"
 PER_PAGE = 100
-# When listing runs incrementally, re-read this far back past the newest run we
-# already have, to catch runs created just before the last collection finished.
-INCREMENTAL_OVERLAP = timedelta(hours=1)
+SEARCH_CAP = 1000  # filtered run listings return at most this many results
+CONTEXTS = ("pull_request", "push", "other")
+PR_EVENTS = {"pull_request", "pull_request_target", "merge_group"}
+FAILED = {"failure", "timed_out", "startup_failure"}
 
 
 # --------------------------------------------------------------------------
@@ -48,8 +62,7 @@ INCREMENTAL_OVERLAP = timedelta(hours=1)
 class GitHubAPI:
     """Minimal GitHub REST client: GET JSON, count calls, respect rate limits."""
 
-    def __init__(self, token, root=API_ROOT, sleep=time.sleep, max_retries=5,
-                 min_remaining=50, max_wait_s=900):
+    def __init__(self, token, root=API_ROOT, sleep=time.sleep, max_retries=5, min_remaining=50, max_wait_s=900):
         self.token = token
         self.root = root
         self.sleep = sleep
@@ -62,18 +75,14 @@ class GitHubAPI:
         url = f"{self.root}/{path.lstrip('/')}"
         if params:
             url += "?" + urllib.parse.urlencode(params)
-        headers = {
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "estate-reviewer-collect-timings",
-        }
+        headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+                   "User-Agent": "estate-reviewer-collect-timings"}
         if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
         for attempt in range(self.max_retries + 1):
             self.calls += 1
-            req = urllib.request.Request(url, headers=headers)
             try:
-                with urllib.request.urlopen(req, timeout=60) as resp:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as resp:
                     body = json.load(resp)
                     self._pace(resp.headers)
                     return body
@@ -92,8 +101,7 @@ class GitHubAPI:
 
     def _pace(self, headers):
         """Sleep until reset when the primary rate limit is nearly spent."""
-        remaining = headers.get("X-RateLimit-Remaining")
-        reset = headers.get("X-RateLimit-Reset")
+        remaining, reset = headers.get("X-RateLimit-Remaining"), headers.get("X-RateLimit-Reset")
         if remaining is not None and reset and int(remaining) < self.min_remaining:
             wait = min(max(int(reset) - time.time(), 0) + 1, self.max_wait_s)
             log(f"  rate limit low ({remaining} left); sleeping {wait:.0f}s")
@@ -109,9 +117,7 @@ class GitHubAPI:
             if err.headers.get("X-RateLimit-Remaining") == "0":
                 reset = int(err.headers.get("X-RateLimit-Reset", "0"))
                 return min(max(reset - time.time(), 0) + 1, self.max_wait_s)
-            if err.code == 429:
-                return 60
-            return None  # a real permission error
+            return 60 if err.code == 429 else None  # a 403 without rate-limit headers is a real permission error
         if err.code >= 500:
             return 2 ** attempt
         return None
@@ -142,36 +148,44 @@ def seconds_between(start, end):
     return max(int((b - a).total_seconds()), 0)
 
 
+def day_start(dt):
+    return dt.replace(hour=0, minute=0, second=0, microsecond=0)
+
+
+def context_of(run, default_branch):
+    event = run.get("event")
+    if event in PR_EVENTS:
+        return "pull_request"
+    if event == "push" and run.get("head_branch") == default_branch:
+        return "push"
+    return "other"
+
+
+def ignored(path, patterns):
+    return any(fnmatch.fnmatchcase(path, pattern) for pattern in patterns)
+
+
 # --------------------------------------------------------------------------
 # Classification: the one place the ci/release/other heuristic lives.
 # --------------------------------------------------------------------------
 
 # Matched at the start of a word, so "stage" is not "tag" and "images" is "image".
 RELEASE_WORDS = re.compile(
-    r"(?<![a-z])(release|deploy|publish|image|pi-gen|docker|container|tag|ship|cd(?![a-z]))",
-    re.IGNORECASE)
-CI_EVENTS = {"pull_request", "pull_request_target", "merge_group"}
-
-
-# Workflows triggered by workflow_run only count as release on these words.
+    r"(?<![a-z])(release|deploy|publish|image|pi-gen|docker|container|tag|ship|cd(?![a-z]))", re.IGNORECASE)
+# Follow-up (workflow_run) workflows only count as release on these words.
 STRONG_RELEASE_WORDS = re.compile(r"(?<![a-z])(release|deploy|publish)", re.IGNORECASE)
 
 
-def classify_workflow(path, name, runs, default_branch, overrides, followed=()):
+def classify_workflow(path, name, events, has_default_push, overrides, followed=()):
     """Return 'ci', 'release' or 'other' for one workflow.
 
     1. repos.yml ``ci_workflows`` / ``release_workflows`` win.
-    2. Dynamic workflows (Dependabot, Pages, Copilot: path ``dynamic/...``)
-       are 'other'.
-    3. Follow-up workflows (every run triggered by ``workflow_run``, e.g.
-       reports or "All checks" gates) are 'release' only if their path or name
-       says release/deploy/publish; otherwise 'ci' if a workflow they follow
-       is CI, else 'other'. ``followed`` holds the categories of the runs they
-       followed (see ``followed_categories``).
-    4. A release/deploy/image word in the file name or workflow name, or any
-       run triggered by a ``release`` event, makes it 'release'.
-    5. Any run on a PR/merge-queue event, or a push to the default branch,
-       makes it 'ci'.
+    2. Dynamic workflows (``dynamic/...``) are 'other'.
+    3. Follow-up workflows (every run triggered by ``workflow_run``) are 'release' only if their path or name says
+       release/deploy/publish; otherwise 'ci' if a workflow they follow is CI, else 'other'. ``followed`` holds the
+       categories of the workflows named in their ``on.workflow_run.workflows``.
+    4. A release/deploy/image word in the file name or workflow name, or a ``release`` event, makes it 'release'.
+    5. A PR/merge-queue event or a push to the default branch makes it 'ci'.
     6. Everything else (schedule-only, workflow_dispatch) is 'other'.
     """
     if path in overrides.get("ci", ()):
@@ -180,58 +194,29 @@ def classify_workflow(path, name, runs, default_branch, overrides, followed=()):
         return "release"
     if path.startswith("dynamic/"):
         return "other"
-    events = {r.get("event") for r in runs}
     filename = path.rsplit("/", 1)[-1]
     if events == {"workflow_run"}:
         if STRONG_RELEASE_WORDS.search(filename) or STRONG_RELEASE_WORDS.search(name or ""):
             return "release"
         return "ci" if "ci" in followed else "other"
-    if RELEASE_WORDS.search(filename) or RELEASE_WORDS.search(name or "") \
-            or "release" in events:
+    if RELEASE_WORDS.search(filename) or RELEASE_WORDS.search(name or "") or "release" in events:
         return "release"
-    if events & CI_EVENTS or any(
-            r.get("event") == "push" and r.get("head_branch") == default_branch
-            for r in runs):
+    if events & PR_EVENTS or has_default_push:
         return "ci"
     return "other"
 
 
-FOLLOW_WINDOW = timedelta(minutes=2)
-
-
-def followed_categories(wf_runs, all_runs):
-    """Categories of the runs that ``workflow_run`` runs in ``wf_runs`` followed.
-
-    The runs list doesn't say which run triggered a workflow_run run, and its
-    head_sha is the default branch's when the trigger was a PR run. So take
-    the non-workflow_run runs that finished within FOLLOW_WINDOW before it was
-    created, prefer one on the same head_sha, else the latest to finish.
-    """
-    candidates = [r for r in all_runs
-                  if r.get("event") != "workflow_run" and r.get("category")
-                  and parse_ts(r.get("updated_at"))]
-    out = set()
-    for run in wf_runs:
-        created = parse_ts(run.get("created_at"))
-        if created is None:
-            continue
-        near = [r for r in candidates
-                if created - FOLLOW_WINDOW <= parse_ts(r["updated_at"]) <= created]
-        if near:
-            best = max(near, key=lambda r: (r.get("head_sha") == run.get("head_sha"),
-                                            r["updated_at"], r["id"]))
-            out.add(best["category"])
-    return out
-    events = {r.get("event") for r in runs}
-    filename = path.rsplit("/", 1)[-1]
-    if RELEASE_WORDS.search(filename) or RELEASE_WORDS.search(name or "") \
-            or "release" in events:
-        return "release"
-    if events & CI_EVENTS or any(
-            r.get("event") == "push" and r.get("head_branch") == default_branch
-            for r in runs):
-        return "ci"
-    return "other"
+def followed_workflow_names(api, repo, path, ref):
+    """The workflow names in a workflow file's ``on.workflow_run.workflows``, or [] if unreadable."""
+    try:
+        data = api.get(f"repos/{repo}/contents/{urllib.parse.quote(path)}", {"ref": ref})
+        doc = yaml.safe_load(base64.b64decode(data.get("content") or "").decode("utf-8")) or {}
+    except (urllib.error.HTTPError, ValueError, yaml.YAMLError):
+        return []
+    triggers = doc.get("on", doc.get(True)) if isinstance(doc, dict) else None  # YAML 1.1 reads `on` as true
+    workflow_run = triggers.get("workflow_run") if isinstance(triggers, dict) else None
+    names = (workflow_run or {}).get("workflows") if isinstance(workflow_run, dict) else None
+    return [names] if isinstance(names, str) else list(names or [])
 
 
 # --------------------------------------------------------------------------
@@ -239,26 +224,14 @@ def followed_categories(wf_runs, all_runs):
 # --------------------------------------------------------------------------
 
 def shape_run(raw):
-    completed = raw.get("status") == "completed"
     return {
         "id": raw["id"],
-        "workflow_id": raw.get("workflow_id"),
-        "workflow": raw.get("name"),
-        "path": raw.get("path"),
         "event": raw.get("event"),
-        "head_branch": raw.get("head_branch"),
-        "head_sha": raw.get("head_sha"),
-        "run_attempt": raw.get("run_attempt"),
-        "status": raw.get("status"),
         "conclusion": raw.get("conclusion"),
+        "run_attempt": raw.get("run_attempt"),
         "created_at": raw.get("created_at"),
-        "run_started_at": raw.get("run_started_at"),
-        "updated_at": raw.get("updated_at"),
-        # Wall clock of the latest attempt: run_started_at (reset on re-run)
-        # to updated_at. Includes queueing between jobs; null until completed.
-        "duration_s": seconds_between(raw.get("run_started_at"), raw.get("updated_at"))
-        if completed else None,
-        "category": None,  # filled in by classify_workflow
+        "duration_s": seconds_between(raw.get("run_started_at"), raw.get("updated_at")),
+        "head_sha": raw.get("head_sha"),
     }
 
 
@@ -269,54 +242,67 @@ def shape_job(raw):
         "started_at": raw.get("started_at"),
         "completed_at": raw.get("completed_at"),
         "duration_s": seconds_between(raw.get("started_at"), raw.get("completed_at")),
-        # Time from the job being created to a runner picking it up.
-        "queue_s": seconds_between(raw.get("created_at"), raw.get("started_at")),
-        "steps": [
-            {
-                "number": s.get("number"),
-                "name": s.get("name"),
-                "conclusion": s.get("conclusion"),
-                "duration_s": seconds_between(s.get("started_at"), s.get("completed_at")),
-            }
-            for s in sorted(raw.get("steps") or [], key=lambda s: s.get("number") or 0)
-        ],
+        "queue_s": seconds_between(raw.get("created_at"), raw.get("started_at")),  # waiting for a runner
+        "steps": [{"number": s.get("number"), "name": s.get("name"), "conclusion": s.get("conclusion"),
+                   "duration_s": seconds_between(s.get("started_at"), s.get("completed_at"))}
+                  for s in sorted(raw.get("steps") or [], key=lambda s: s.get("number") or 0)],
     }
 
 
-def run_sort_key(run):
+def newest_first(run):
     return (run.get("created_at") or "", run["id"])
+
+
+def daily_stats(runs):
+    ok = sorted(r["duration_s"] for r in runs if r.get("conclusion") == "success" and r.get("duration_s") is not None)
+    median = statistics.median(ok) if ok else None
+    return {
+        "runs": len(runs),
+        "successes": sum(r.get("conclusion") == "success" for r in runs),
+        "failures": sum(r.get("conclusion") in FAILED for r in runs),
+        "reruns": sum((r.get("run_attempt") or 1) > 1 for r in runs),
+        "median_s": None if median is None else int(round(median)),
+    }
 
 
 # --------------------------------------------------------------------------
 # Collection
 # --------------------------------------------------------------------------
 
-def list_runs_since(api, repo, since):
-    """Page through runs (newest first) until they are older than ``since``.
-
-    The unfiltered listing is used instead of ``created=>=...`` because
-    filtered queries are capped at 1000 results, which busy repos exceed.
-    """
-    out = []
-    page = 1
+def list_runs_created(api, repo, workflow_id, start, end):
+    """All runs of a workflow created in [start, end], splitting the range when it holds more than the listing cap."""
+    path = f"repos/{repo}/actions/workflows/{workflow_id}/runs"
+    created = f"{fmt_ts(start)}..{fmt_ts(end)}"
+    runs, page = [], 1
     while True:
-        data = api.get(f"repos/{repo}/actions/runs",
-                       {"per_page": PER_PAGE, "page": page,
-                        "exclude_pull_requests": "true"})
+        data = api.get(path, {"created": created, "per_page": PER_PAGE, "page": page,
+                              "exclude_pull_requests": "true"})
+        total = data.get("total_count", 0)
+        if total > SEARCH_CAP and end - start > timedelta(seconds=1):
+            middle = start + (end - start) / 2
+            middle = middle.replace(microsecond=0)
+            return (list_runs_created(api, repo, workflow_id, start, middle)
+                    + list_runs_created(api, repo, workflow_id, middle + timedelta(seconds=1), end))
         batch = data.get("workflow_runs") or []
-        for raw in batch:
-            created = parse_ts(raw.get("created_at"))
-            if created is not None and created >= since:
-                out.append(raw)
-        oldest = parse_ts(batch[-1].get("created_at")) if batch else None
-        if len(batch) < PER_PAGE or oldest is None or oldest < since:
-            return out
+        runs.extend(batch)
+        if len(batch) < PER_PAGE or len(runs) >= min(total, SEARCH_CAP):
+            return runs
         page += 1
 
 
+def list_recent_completed(api, repo, workflow_id, context, default_branch, count):
+    """The latest `count` completed runs of one context, for workflows quiet enough that the window held too few."""
+    params = {"status": "completed", "per_page": count, "exclude_pull_requests": "true"}
+    if context == "push":
+        params.update(event="push", branch=default_branch)
+    else:
+        params.update(event="pull_request")
+    data = api.get(f"repos/{repo}/actions/workflows/{workflow_id}/runs", params)
+    return [r for r in data.get("workflow_runs") or [] if context_of(r, default_branch) == context]
+
+
 def fetch_jobs(api, repo, run_id):
-    jobs = []
-    page = 1
+    jobs, page = [], 1
     while True:
         data = api.get(f"repos/{repo}/actions/runs/{run_id}/jobs",
                        {"per_page": PER_PAGE, "page": page, "filter": "latest"})
@@ -330,6 +316,17 @@ def fetch_jobs(api, repo, run_id):
     return shaped
 
 
+def list_workflows(api, repo):
+    workflows, page = [], 1
+    while True:
+        data = api.get(f"repos/{repo}/actions/workflows", {"per_page": PER_PAGE, "page": page})
+        batch = data.get("workflows") or []
+        workflows.extend(batch)
+        if len(batch) < PER_PAGE or len(workflows) >= data.get("total_count", 0):
+            return workflows
+        page += 1
+
+
 def load_existing(path):
     try:
         with open(path, encoding="utf-8") as fh:
@@ -338,94 +335,101 @@ def load_existing(path):
         return None
 
 
-def collect_repo(api, entry, existing, retention_days, job_runs_per_workflow, now):
-    """Return the new timings document for one repo entry."""
+def collect_repo(api, entry, existing, settings, now):
+    """Return the new timings document for one repos.yml entry. ``settings`` is config.yml's ``timings``."""
     repo = entry["repo"]
-    overrides = {
-        "ci": set(entry.get("ci_workflows") or ()),
-        "release": set(entry.get("release_workflows") or ()),
-    }
-    cutoff = now - timedelta(days=retention_days)
+    retention_days = int(settings.get("retention_days", 21))
+    sample_runs = int(settings.get("sample_runs", 40))
+    job_runs = int(settings.get("job_detail_runs", 20))
+    patterns = list(settings.get("ignore_workflows") or []) + list(entry.get("ignore_workflows") or [])
+    overrides = {"ci": set(entry.get("ci_workflows") or ()), "release": set(entry.get("release_workflows") or ())}
+
+    retention_start = day_start(now) - timedelta(days=retention_days - 1)
+    old_workflows = (existing or {}).get("workflows") or {}
+    previous = parse_ts((existing or {}).get("collected_at"))
+    # Days from the previous collection's (it may have been partial) onwards can still change; normally yesterday.
+    refresh_start = retention_start
+    if previous is not None:
+        refresh_start = max(retention_start, min(day_start(now) - timedelta(days=1), day_start(previous)))
 
     default_branch = api.get(f"repos/{repo}").get("default_branch")
+    out = {}
+    follow_ups = {}
+    for wf in sorted(list_workflows(api, repo), key=lambda w: w.get("path") or ""):
+        path = wf.get("path") or ""
+        if ignored(path, patterns) or (wf.get("state") or "").startswith("disabled"):
+            continue
+        old = old_workflows.get(path) or {}
+        old_contexts = old.get("contexts") or {}
+        start = refresh_start if old else retention_start
+        listed = [r for r in list_runs_created(api, repo, wf["id"], start, now) if r.get("status") == "completed"]
 
-    runs = {}
-    if existing:
-        for run in existing.get("runs", []):
-            created = parse_ts(run.get("created_at"))
-            if created is not None and created >= cutoff:
-                runs[run["id"]] = run
+        by_context = {c: [] for c in CONTEXTS}
+        for raw in listed:
+            by_context[context_of(raw, default_branch)].append(raw)
+        if not old:  # first time we see this workflow: top up quiet contexts beyond the window
+            for context in ("pull_request", "push"):
+                if 0 < len(by_context[context]) < sample_runs:
+                    seen = {r["id"] for r in by_context[context]}
+                    by_context[context] += [r for r in list_recent_completed(
+                        api, repo, wf["id"], context, default_branch, sample_runs) if r["id"] not in seen]
 
-    # Incremental window: from just before the newest run we know about.
-    since = cutoff
-    if runs:
-        newest = max(parse_ts(r["created_at"]) for r in runs.values())
-        since = max(cutoff, newest - INCREMENTAL_OVERLAP)
+        contexts = {}
+        events = set()
+        for context in CONTEXTS:
+            old_ctx = old_contexts.get(context) or {}
+            shaped = [shape_run(raw) for raw in by_context[context]]
+            recent = {r["id"]: r for r in old_ctx.get("recent") or []}
+            for run in shaped:
+                prev = recent.get(run["id"])
+                if prev and "jobs" in prev and prev.get("run_attempt") == run["run_attempt"]:
+                    run = dict(run, jobs=prev["jobs"])
+                recent[run["id"]] = run
+            recent = sorted(recent.values(), key=newest_first, reverse=True)[:sample_runs]
 
-    def merge(raw):
-        new = shape_run(raw)
-        old = runs.get(new["id"])
-        # Keep jobs only if the run is unchanged (same attempt, same update).
-        if old and "jobs" in old and old.get("run_attempt") == new["run_attempt"] \
-                and old.get("updated_at") == new["updated_at"] \
-                and old.get("status") == "completed":
-            new["jobs"] = old["jobs"]
-        runs[new["id"]] = new
+            # Timestamps are fixed-format UTC strings, so they compare as text.
+            first_day, start_text = fmt_ts(retention_start)[:10], fmt_ts(start)
+            daily = {day: stats for day, stats in (old_ctx.get("daily") or {}).items()
+                     if first_day <= day < start_text[:10]}
+            per_day = {}
+            for run in shaped:
+                if (run.get("created_at") or "") >= start_text:
+                    per_day.setdefault(run["created_at"][:10], []).append(run)
+            for day, runs in per_day.items():
+                daily[day] = daily_stats(runs)
+            if not recent and not daily:
+                continue
+            contexts[context] = {"recent": recent, "daily": dict(sorted(daily.items()))}
+            events.update(r.get("event") for r in recent)
+        events.update(r.get("event") for r in listed)
+        if not contexts:
+            continue
+        out[path] = {"id": wf["id"], "name": wf.get("name"), "category": None, "contexts": contexts}
+        if events == {"workflow_run"}:
+            follow_ups[path] = events
+        else:
+            out[path]["category"] = classify_workflow(path, wf.get("name"), events, "push" in contexts, overrides)
 
-    seen = set()
-    for raw in list_runs_since(api, repo, since):
-        merge(raw)
-        seen.add(raw["id"])
+    by_name = {wf["name"]: wf["category"] for wf in out.values() if wf["category"]}
+    for path, events in follow_ups.items():
+        followed = set()
+        if path not in overrides["ci"] and path not in overrides["release"]:
+            followed = {by_name.get(name) for name in followed_workflow_names(api, repo, path, default_branch)}
+        out[path]["category"] = classify_workflow(path, out[path]["name"], events, False, overrides, followed)
 
-    # Runs that were still in progress last time and fell outside the window.
-    for run_id in sorted(rid for rid, r in runs.items()
-                         if r.get("status") != "completed" and rid not in seen):
-        try:
-            merge(api.get(f"repos/{repo}/actions/runs/{run_id}"))
-        except urllib.error.HTTPError as err:
-            if err.code != 404:
-                raise
-            del runs[run_id]  # deleted run
+    # Job detail for the latest `job_runs` successful runs of each context; fetched once, stripped when they age out.
+    for wf in out.values():
+        for ctx in wf["contexts"].values():
+            ok = [r for r in ctx["recent"] if r.get("conclusion") == "success"][:job_runs]
+            keep = {r["id"] for r in ok}
+            for run in ctx["recent"]:
+                if run["id"] in keep:
+                    if "jobs" not in run:
+                        run["jobs"] = fetch_jobs(api, repo, run["id"])
+                else:
+                    run.pop("jobs", None)
 
-    # Classify per workflow (path), using all runs we hold.
-    by_path = {}
-    for run in runs.values():
-        by_path.setdefault(run.get("path") or "", []).append(run)
-    # Follow-up (workflow_run-only) workflows go last: they take their cue
-    # from the categories of the workflows they follow.
-    def is_follow_up(item):
-        return {r.get("event") for r in item[1]} == {"workflow_run"}
-
-    for path, wf_runs in sorted(by_path.items(), key=lambda i: (is_follow_up(i), i[0])):
-        name = max(wf_runs, key=run_sort_key).get("workflow")
-        followed = followed_categories(wf_runs, runs.values()) \
-            if is_follow_up((path, wf_runs)) else ()
-        category = classify_workflow(path, name, wf_runs, default_branch, overrides,
-                                     followed)
-        for run in wf_runs:
-            run["category"] = category
-
-    # Jobs for the newest N completed runs per workflow; strip the rest.
-    by_workflow = {}
-    for run in runs.values():
-        by_workflow.setdefault(run.get("workflow_id"), []).append(run)
-    for wf_runs in by_workflow.values():
-        completed = sorted((r for r in wf_runs if r.get("status") == "completed"),
-                           key=run_sort_key, reverse=True)
-        keep = {r["id"] for r in completed[:job_runs_per_workflow]}
-        for run in wf_runs:
-            if run["id"] in keep:
-                if "jobs" not in run:
-                    run["jobs"] = fetch_jobs(api, repo, run["id"])
-            else:
-                run.pop("jobs", None)
-
-    return {
-        "repo": repo,
-        "collected_at": fmt_ts(now),
-        "default_branch": default_branch,
-        "runs": sorted(runs.values(), key=run_sort_key),
-    }
+    return {"repo": repo, "collected_at": fmt_ts(now), "default_branch": default_branch, "workflows": out}
 
 
 def write_json(path, doc):
@@ -449,14 +453,11 @@ def main(argv=None, api=None, now=None):
     parser.add_argument("--config", required=True)
     parser.add_argument("--repos", required=True)
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--repo", help="only collect this repo (nvorkinn/x)")
+    parser.add_argument("--repo", help="only collect this repo (owner/name)")
     args = parser.parse_args(argv)
 
     with open(args.config, encoding="utf-8") as fh:
-        timings_cfg = (yaml.safe_load(fh) or {}).get("timings") or {}
-    retention_days = int(timings_cfg.get("retention_days", 30))
-    job_runs = int(timings_cfg.get("job_detail_runs_per_workflow", 20))
-
+        settings = (yaml.safe_load(fh) or {}).get("timings") or {}
     entries = load_repos(args.repos)
     if args.repo:
         entries = [e for e in entries if e["repo"] == args.repo]
@@ -474,17 +475,16 @@ def main(argv=None, api=None, now=None):
         out_path = os.path.join(args.out_dir, repo.split("/", 1)[-1] + ".json")
         calls_before, started = api.calls, time.monotonic()
         try:
-            doc = collect_repo(api, entry, load_existing(out_path),
-                               retention_days, job_runs, now)
+            doc = collect_repo(api, entry, load_existing(out_path), settings, now)
         except Exception as err:  # keep going; one bad repo shouldn't stop the night
             failures += 1
             log(f"{repo}: FAILED: {err}")
             continue
         write_json(out_path, doc)
-        with_jobs = sum(1 for r in doc["runs"] if "jobs" in r)
-        log(f"{repo}: {len(doc['runs'])} runs ({with_jobs} with jobs), "
-            f"{api.calls - calls_before} API calls, "
-            f"{time.monotonic() - started:.1f}s, {os.path.getsize(out_path)} bytes")
+        samples = sum(len(c["recent"]) for w in doc["workflows"].values() for c in w["contexts"].values())
+        log(f"{repo}: {len(doc['workflows'])} workflows, {samples} sampled runs, "
+            f"{api.calls - calls_before} API calls, {time.monotonic() - started:.1f}s, "
+            f"{os.path.getsize(out_path)} bytes")
     return 1 if failures else 0
 
 
