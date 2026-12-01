@@ -49,7 +49,7 @@ jobs:
     steps:
       # The target repository goes at the workspace root, where the Claude Code Action runs, so the reviewer's own
       # files, the state and the work directory sit beside the workspace instead.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           path: estate
       - name: Move the reviewer out of the workspace
@@ -58,7 +58,7 @@ jobs:
           parent=$(cd .. && pwd)
           mv estate "$parent/estate"
           { echo "ESTATE=$parent/estate"; echo "STATE=$parent/state"; echo "WORK=$parent/work"; } >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install -r reviewer/requirements.txt
@@ -81,7 +81,7 @@ jobs:
           EOF
           cat "$GITHUB_OUTPUT"
 
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         if: steps.budget.outputs.go == 'true'
         with:
@@ -107,7 +107,7 @@ jobs:
           python reviewer/scripts/pick_target.py --config reviewer/config.yml --repos reviewer/repos.yml \
             --state-dir "$STATE" "${args[@]}"
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         if: steps.pick.outputs.repo != ''
         with:
           repository: ${{ steps.pick.outputs.repo }}
@@ -158,7 +158,7 @@ jobs:
       # The Action runs Claude in auto permission mode, which lets it run commands beyond --allowedTools (it uses gh to
       # read CI logs and PR history), and sets up git and gh with this token. A read-only token for the target alone
       # makes "report only" hold whatever the agent runs.
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: read
         if: steps.pick.outputs.repo != ''
         with:
