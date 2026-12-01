@@ -1,0 +1,74 @@
+name: Fetch secrets from OpenBao
+description: >-
+  Logs in to OpenBao with the job's GitHub OIDC token (JWT auth, as the given role) and writes one <name>.env file per
+  file of the repository's secrets map, for the deploy to stage. Each secret is a key of a KV v2 secret, named in the map
+  as <path>#<key>. The job fails, before anything is deployed, if a path, key or value is missing, empty or unreadable.
+  Needs only curl and jq on the runner.
+
+# Use it from a job of the consumer repository, after actions/checkout (for the map). The job needs the id-token
+# permission, which means listing the others it needs too:
+#
+#   permissions:
+#     contents: read
+#     id-token: write
+#   steps:
+#     - uses: nvorkinn/.github/actions/openbao-secrets@<commit>
+#       with:
+#         map: secrets-map.json
+#         target: prod
+#         role: countdown-server-prod
+#
+# With `export-env: true` the values go to the rest of the job's environment instead (Terraform and the like), and no
+# file is left. The map is {"<target>": {"<file>.env": {"<VARIABLE>": "<path>#<key>"}}}, the path being relative to the
+# mount: "TFL_APP_KEY": "countdown/prod/tfl#app_key" is the key app_key of secret/countdown/prod/tfl. The files are in
+# the `dir` output; delete them once the deploy has used them. The OpenBao token is revoked when the step ends.
+inputs:
+  map:
+    description: Path of the secrets map, relative to the workspace.
+    required: true
+  target:
+    description: The key of the map to fetch, dev or prod.
+    required: true
+  role:
+    description: >-
+      The OpenBao JWT role to log in as, e.g. countdown-server-prod. Its bound claims decide which repositories,
+      branches or environments may use it, and its policies which paths it may read.
+    required: true
+  dir:
+    description: A new directory for the env files.
+    default: ${{ runner.temp }}/secrets
+  export-env:
+    description: >-
+      "true" exports every value to the rest of the job's steps as an environment variable (masked) and leaves no
+      files, for tools that read their credentials from the environment. Otherwise the files are left in `dir`.
+    default: "false"
+  server:
+    description: The OpenBao server.
+    default: https://openbao.vorkinn.org
+  mount:
+    description: Where the KV v2 secrets engine is mounted.
+    default: secret
+  audience:
+    description: The audience of the job's OIDC token, which must be in the role's bound_audiences.
+    default: https://openbao.vorkinn.org
+outputs:
+  dir:
+    description: The directory the env files were written to (absent when export-env is true).
+    value: ${{ inputs.dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch the secrets
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        MAP: ${{ inputs.map }}
+        TARGET: ${{ inputs.target }}
+        ROLE: ${{ inputs.role }}
+        OUT_DIR: ${{ inputs.dir }}
+        EXPORT_ENV: ${{ inputs.export-env }}
+        OPENBAO_ADDR: ${{ inputs.server }}
+        MOUNT: ${{ inputs.mount }}
+        AUDIENCE: ${{ inputs.audience }}
+      run: bash "$ACTION_PATH/fetch-secrets.sh"
