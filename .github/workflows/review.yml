@@ -25,8 +25,8 @@ jobs:
       deadline: ${{ steps.budget.outputs.deadline }}
       timeout: ${{ steps.budget.outputs.timeout }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install -r reviewer/requirements.txt
@@ -42,7 +42,7 @@ jobs:
           print(f"deadline={int(time.time()) + 60 * budget['job_timeout_minutes']}")
           EOF
 
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         with:
           app-id: ${{ secrets.APP_ID }}
