@@ -21,6 +21,9 @@ entries rather than adding.
 - **Finding flakes.** The timings file keeps only a run's latest attempt: Tests successes with `run_attempt > 1`, and
   single default-branch failures between successes, are the flake signal. `gh run view <id> --log-failed` names the
   test; `gh api repos/<r>/commits?path=<test>` shows whether it was fixed since.
+- **Failures that aren't the code.** Grep failed logs (`gh run view --log-failed`) for `curl: (` before calling a red
+  run a flake or a real failure. GitHub release downloads have failed with non-standard codes (618), which plain
+  `curl --retry` doesn't retry; `--retry-all-errors` does.
 - **Repos with no CI.** Missing CI is not a finding by itself. List the follow-up fix PRs (merged soon after
   another and touching the same files) and ask which ones a static check would have failed; propose a check only if
   several would have. Pull-deployed Compose stacks (Doco-CD) usually fail at runtime, which a static check can't see.

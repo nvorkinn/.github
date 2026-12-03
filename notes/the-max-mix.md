@@ -11,14 +11,16 @@ update image (RAUC bundle built by `image/build.sh`, not pi-gen). `vendor/countd
 
 CI (`.github/workflows/`):
 
-- PR checks: `tests.yml` (unit tests with coverage, plus `e2e.yml` in 4 Playwright shards balanced by
-  `e2e/shard-timings.json` via `scripts/e2e-shard.ts`), `lint.yml` (a `plan` job picks the checks the changed files
-  need on PRs; pushes to main run all), `codeql.yml`, and `image.yml` (unsigned check bundle on PRs only when `image/`
-  changes). All gated by the Global PR Status pattern (see playbook).
+- PR checks: `tests.yml` (`tests`: unit tests with coverage; `visual`: component screenshots in Chrome; `e2e.yml` in 2
+  Playwright shards balanced by `e2e/shard-timings.json` via `scripts/e2e-shard.ts`), `lint.yml` (`Lint`: every cheap
+  check as its own step; `Type-aware lint`: ESLint and tsc), and `image.yml` (unsigned check bundle on PRs only when
+  `image/` changes). All gated by the Global PR Status pattern (see playbook). A new PR commit cancels the previous
+  Tests, Lint and Image runs. `e2e/README.md` holds the test map that decides unit vs visual vs e2e.
+- CodeQL runs weekly and on pushes to main, not on PRs (since 2026-12-01, #800).
 - `baseline-only.yml`: lets Tests and Lint skip everything but e2e when a push changes only screenshot baselines.
 - `e2e-publish.yml`: merges shard reports and posts screenshot diffs to `gh-pages` after Tests, off the required path.
 - node_modules is cached keyed on `.nvmrc` and `package-lock.json`, shared by Tests, Lint and Stale words; Release
-  only restores it.
+  only restores it. `.eslintcache` is saved by main pushes and restored by PRs, keyed on lockfile and tsconfig.
 - Bundles (`bundle.yml`) build on `ubuntu-24.04-arm` with a cached Raspberry Pi OS base layer, rebuilt when its inputs
   change or weekly.
 - Releases: `release.yml` on `v*` tags deploys the web app over Tailscale and publishes the signed bundle; `image.yml`
@@ -32,16 +34,18 @@ CI (`.github/workflows/`):
 - e2e runs without traces; tracing every test took a third or more of the run (`e2e.yml`). Dispatch `e2e.yml` for a
   traced report.
 - Tests runs `test:coverage` instead of `npm test`, so unit tests don't run twice.
+- ESLint cache key has no fallback across lockfile or tsconfig changes (`lint.yml` comment: type-aware rules depend on
+  what the key hashes). PRs that change the lockfile lint from scratch (~55-85 s).
 - Playwright runs without retries (`e2e/playwright.config.ts`): a flaky test fails the job instead of hiding. Don't
   propose retries; fix the test.
 
 ## Rejected ideas
 
-None recorded yet.
+- CodeQL `paths-ignore` for test files (2026-11-30): moot since CodeQL left PRs.
 
 ## Recent findings
 
-- tests-and-checks, 2026-11-30: PR push to last required workflow green p50 ~87 s (8 shas since the Lint planner
-  landed 2026-11-29). CodeQL js-ts (~83 s) is now the critical path, Tests ~61 s, Lint ~45 s. Main Tests failures
-  27/433, mostly single e2e flakes; sign-in and soloist flakes fixed 11-27, `status.spec.ts` "shared … cooldown"
-  still flaking (main 11-24, 11-28). Image bundle PR builds (p50 216 s) not drilled yet. See the tests-and-checks issue.
+- tests-and-checks, 2026-12-03: after the 2026-12-01 restructure, PR push to last required workflow p50 75 s (n=19, one
+  day); Tests `tests` job (unit + coverage) finishes last on most commits, Lint on lockfile-changing PRs. The cooldown
+  e2e flake is gone (moved to a unit test); main Tests 0/57 failures since 11-28. Main Lint reds are mostly curl
+  downloads of lint tools (HTTP 618/503). See the tests-and-checks issue.
