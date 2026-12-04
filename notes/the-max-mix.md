@@ -23,8 +23,15 @@ CI (`.github/workflows/`):
   only restores it. `.eslintcache` is saved by main pushes and restored by PRs, keyed on lockfile and tsconfig.
 - Bundles (`bundle.yml`) build on `ubuntu-24.04-arm` with a cached Raspberry Pi OS base layer, rebuilt when its inputs
   change or weekly.
-- Releases: `release.yml` on `v*` tags deploys the web app over Tailscale and publishes the signed bundle; `image.yml`
-  publishes the `dev` bundle on every push to main. `flash-image.yml` is manual.
+- Releases: `v*` tags are pushed by hand (version = tag name; package.json stays 0.0.0). `release.yml` deploys the web
+  app to nikolai-server over Tailscale (rsync + symlink swap, ~34 s after the tag) and in parallel builds the signed
+  bundle (`bundle.yml`, ref baked into the bundle, so a dev bundle can't be promoted unchanged), then publishes the
+  GitHub release (~3.4 min). Stable Pis poll `releases/latest` every 6 h, dev Pis the `dev` pre-release every 2 min;
+  every channel reboots into an update at once (since 2026-11-28, 29b48045). Pis serve their own copy of the app.
+  Rollback: dispatch `release.yml` with an older tag (reuses that release's bundle; Pis accept any version != current).
+  `image.yml` publishes the `dev` bundle on every push to main. `flash-image.yml` is manual.
+- Release's "+385% regression" flag (2026-12-04) is the signed bundle joining the release on 2026-11-24, not a slowdown.
+- Signing key and Tailscale both use GitHub OIDC (OpenBao since 2026-12-01; key fetch 20 s -> 2 s).
 - Weekly, not PR checks: `audit.yml`, `stale-words.yml`. `ansible.yml` is gone (last run 2026-11-24); its runs still sit
   in the timings window.
 - Repo is public: hosted-runner minutes are free, so cost here means concurrency, not money.
@@ -42,6 +49,10 @@ CI (`.github/workflows/`):
 ## Rejected ideas
 
 - CodeQL `paths-ignore` for test files (2026-11-30): moot since CodeQL left PRs.
+- Promote the `dev` bundle to a release instead of rebuilding (2026-12-04): the tag is baked into the bundle
+  (`image/build.sh` release.env, manifest version), and saving ~2.5 min of CI is small next to the 6 h stable poll.
+- Tag automatically on merge (2026-12-04): the hand-made tag is the gate to production (SECURITY.md, README); measured
+  merge-to-tag lag is ~3 min (n=8).
 
 ## Recent findings
 
@@ -49,3 +60,7 @@ CI (`.github/workflows/`):
   day); Tests `tests` job (unit + coverage) finishes last on most commits, Lint on lockfile-changing PRs. The cooldown
   e2e flake is gone (moved to a unit test); main Tests 0/57 failures since 11-28. Main Lint reds are mostly curl
   downloads of lint tools (HTTP 618/503). See the tests-and-checks issue.
+- releases-and-deployment, 2026-12-04: tag -> release published p50 ~3.4 min (n=20), web live ~34 s after the tag; time
+  to stable Pis is set by their 6 h poll, not CI. Only failures: `image.yml` moving the `dev` tag (3/140 main runs,
+  HTTP 403/422, cause hidden by discarded stderr). Docs still say stable Pis wait for 04:30. See the
+  releases-and-deployment issue.

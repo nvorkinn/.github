@@ -24,6 +24,10 @@ entries rather than adding.
 - **Failures that aren't the code.** Grep failed logs (`gh run view --log-failed`) for `curl: (` before calling a red
   run a flake or a real failure. GitHub release downloads have failed with non-standard codes (618), which plain
   `curl --retry` doesn't retry; `--retry-all-errors` does.
+- **Regression flags.** The timings "Latest" column compares against a 14-day baseline, so a step deliberately added to a
+  workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
+- **Hidden first errors.** `cmd > /dev/null 2>&1 || fallback` logs only the fallback's error. Don't classify such a
+  failure from that message; say the cause is unknown.
 - **Repos with no CI.** Missing CI is not a finding by itself. List the follow-up fix PRs (merged soon after
   another and touching the same files) and ask which ones a static check would have failed; propose a check only if
   several would have. Compose stacks deployed to a test server usually fail at runtime, which a static check can't
