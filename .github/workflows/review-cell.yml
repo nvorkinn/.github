@@ -60,7 +60,7 @@ jobs:
           { echo "ESTATE=$parent/estate"; echo "STATE=$parent/state"; echo "WORK=$parent/work"; } >> "$GITHUB_ENV"
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - run: pip install -r reviewer/requirements.txt
 
       - name: Check the budget
