@@ -2,12 +2,13 @@
 # files report issues. Everything tunable lives here so the scripts and the workflow hard-code nothing.
 
 budget:
-  max_turns: 50              # per night, across all the cells reviewed that night
+  max_turns: 80              # per night, across all the cells reviewed that night: room for about two reviews
   job_timeout_minutes: 45    # for the whole night, timings included
   # review.yml reviews up to three cells a night. Another starts only if the last one finished with at least
   # min_turns_per_cell turns and min_minutes_per_cell minutes left; finish_margin_minutes is kept back from each review
-  # to file its issue or checkpoint and commit the state.
-  min_turns_per_cell: 10
+  # to file its issue or checkpoint and commit the state. A review takes about 35 turns, so one started with fewer than
+  # min_turns_per_cell only ends in a checkpoint.
+  min_turns_per_cell: 30
   min_minutes_per_cell: 10
   finish_margin_minutes: 5
 
