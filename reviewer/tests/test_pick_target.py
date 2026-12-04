@@ -105,6 +105,9 @@ class PickTest(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.dir = self.directory.name
         self.config = copy.deepcopy(CONFIG)
+        # The tests enable other themes themselves, whatever the live config enables.
+        for name, theme in self.config["themes"].items():
+            theme["enabled"] = name == TESTS
         self.activity_calls = []
 
     def tearDown(self):

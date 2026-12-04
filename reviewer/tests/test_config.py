@@ -28,6 +28,11 @@ class ConfigTest(unittest.TestCase):
         for theme in self.config["scoring"]["regression"]["themes"].values():
             self.assertIn(theme, self.config["themes"])
 
+    def test_every_theme_has_a_prompt(self):
+        for theme in self.config["themes"]:
+            path = os.path.join(ROOT, "reviewer", "themes", f"{theme}.md")
+            self.assertTrue(os.path.isfile(path), f"{theme} has no prompt at reviewer/themes/{theme}.md")
+
     def test_repos_are_owner_slash_name(self):
         repos = pick_target.load_repos(REPOS)
         self.assertTrue(repos)
