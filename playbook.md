@@ -26,4 +26,5 @@ entries rather than adding.
   `curl --retry` doesn't retry; `--retry-all-errors` does.
 - **Repos with no CI.** Missing CI is not a finding by itself. List the follow-up fix PRs (merged soon after
   another and touching the same files) and ask which ones a static check would have failed; propose a check only if
-  several would have. Pull-deployed Compose stacks (Doco-CD) usually fail at runtime, which a static check can't see.
+  several would have. Compose stacks deployed to a test server usually fail at runtime, which a static check can't
+  see; to test a lint check, run the estate's pinned linter on the pre-fix commit.

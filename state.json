@@ -2,17 +2,12 @@
   "cells": {
     "media-stack/tests-and-checks": {
       "issue": 62,
-      "last_reviewed": "2026-11-30T13:14:17Z"
+      "last_reviewed": "2026-12-04T04:33:10Z"
     },
     "the-max-mix/tests-and-checks": {
       "issue": 781,
       "last_reviewed": "2026-12-03T02:33:58Z"
     }
   },
-  "checkpoint": {
-    "repo": "nvorkinn/media-stack",
-    "since": "2026-12-03T02:36:26Z",
-    "summary": "# Checkpoint media-stack tests-and-checks 2026-12-03\nDone: read playbook/notes/summary; gh: workflows, runs, PRs, deploy.yml, deploy.sh, README, failed log.\nFacts (measured):\n- New since 2026-11-30: #63 (Deploy workflow on self-hosted runners, OpenBao secrets), #64 (fix prune grep exit 1, 3 min later), #65 removed Doco-CD.\n- Only workflow: deploy.yml (release; push main/v* tags, dispatch; no pull_request). 4 runs: 46702176876 fail (#63 prune grep under pipefail, after stack was up), then 3 success. Summary: push median 0.2 min, tag 1.1 min.\n- PRs #63/#64/#65 open->merge 2.6/0.75/0.6 min. No PR checks. Rulesets: [] ; classic protection 403.\n- Secrets now: settings/<server>.env in repo + secrets-map.json names -> compose config glue now smaller (jq over secrets-map).\n- Estate lint.yml with actionlint in the-max-mix, countdown, countdown-server, github-dashboard. media-stack has .github/actionlint.yaml but no lint workflow.\nNext: read estate lint.yml; run shellcheck/actionlint locally on deploy files to see if #64 fault would be caught; draft; skeptic.\n\n## More measured (step 2)\n- Sampled runs (timings JSON): push 46705397112 13s, 46702451242 15s (job 9/10s, queue 2s, Deploy step 2s); tag 46702656309 67s (Deploy step 52s, queue 3s). Self-hosted runs-on -> 0 hosted minutes.\n- Failed run 46702176876: stack came up (ps output in log), then exit 1 from prune grep. Next good deploy 17:22:50, 84 s later.\n- shellcheck 0.11.0 (estate pin) on pre-#64 deploy.sh (b77eff6): rc=0. Fault line is inside bash -c string; extracted it gives only SC2010.\n- compose config with dummy values for secrets-map names (deploy.sh's jq) + settings/<s>.env: rc=0 both servers. Glue now ~3 lines.\n- docker compose up with missing ${K:?}: error at interpolation, 0 containers created.\n## Draft\nNo change needed (measured). Not advised: compose-config PR check (cost dropped, benefit still 0 since 11-30); estate Lint workflow (wouldn't catch #64); Renovate automerge (unchanged).\nSkeptic outcomes: no-change kept; timing sample too small -> descriptive only; compose check kept as not advised with updated cost; lint kept not advised; missed item none (52s tag deploy = release theme).\nNext: notes, playbook, outcome, report.",
-    "theme": "tests-and-checks"
-  }
+  "checkpoint": null
 }
