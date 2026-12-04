@@ -10,3 +10,13 @@ repos:
     ignore_workflows:
       - .github/workflows/pr-screenshots-cleanup.yml   # housekeeping when a PR closes, not a check
   - repo: nvorkinn/media-stack
+  - repo: nvorkinn/countdown
+    release_workflows:
+      - .github/workflows/promote.yml   # the production deploy, started by hand
+    ignore_workflows:
+      - .github/workflows/bump-countdown-api.yml   # opens the submodule bump PR, not a check
+  - repo: nvorkinn/countdown-server
+    release_workflows:
+      - .github/workflows/promote.yml   # the production deploy, started by hand
+    ignore_workflows:
+      - .github/workflows/bump-countdown-api.yml   # opens the submodule bump PR, not a check
