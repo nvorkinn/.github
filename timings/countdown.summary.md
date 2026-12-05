@@ -1,17 +1,17 @@
 # CI timings: nvorkinn/countdown
 
-Collected 2026-12-05T12:37:31Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-05T14:30:33Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 179 | 0 | 1.1 | 1.3 | -9% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 112 | 4 | 0.2 | 0.3 | +0% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 112 | 19 | 1.3 | 2.0 | +41% |
-| GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 101 | 0 | 0.5 | 0.7 | +23% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 66 | 0 | 0.2 | 0.3 | +7% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 66 | 1 | 1.3 | 1.8 | +14% |
+| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 183 | 0 | 1.2 | 1.3 | +13% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 114 | 4 | 0.2 | 0.3 | +0% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 114 | 19 | 1.3 | 2.0 | +0% |
+| GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 103 | 0 | 0.5 | 0.7 | +19% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 68 | 0 | 0.2 | 0.3 | +7% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 68 | 1 | 1.3 | 1.8 | +6% |
 | Release | `.github/workflows/release.yml` | release | other | 38 | 1 | 2.3 | 2.8 | -7% |
 | Promote | `.github/workflows/promote.yml` | release | other | 4 | 0 | 1.8 | 55.2 | too few runs |
 
@@ -26,7 +26,7 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
   - median: 0.2 0.2 0.2 . 0.2 . 0.2 0.3 0.2 0.4 . 0.2 0.2 0.2 0.2 0.3 0.2 . 0.2 0.2 0.2
   - failed: 0 3 0 . 0 . 1 0 0 0 . 0 0 0 0 0 0 . 0 0 0
 - Tests (pull_request)
-  - median: 1.1 1.1 1.1 . 1.6 . 1.1 1.1 1.2 - . 1.3 1.1 1.2 1.0 1.2 1.2 . 1.2 1.6 1.7
+  - median: 1.1 1.1 1.1 . 1.6 . 1.1 1.1 1.2 - . 1.3 1.1 1.2 1.0 1.2 1.2 . 1.2 1.6 1.5
   - failed: 1 0 3 . 1 . 0 2 0 4 . 1 0 0 2 0 1 . 0 2 2
 - GitHub Advanced Security (other)
   - median: 0.5 0.5 0.6 . 0.5 . 0.5 0.5 0.6 0.6 . 0.5 0.4 0.5 0.6 0.5 0.5 . 0.5 0.5 0.6
@@ -35,7 +35,7 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
   - median: 0.2 0.2 0.3 . 0.3 . 0.3 0.2 0.2 . . 2.2 0.3 0.2 0.2 0.2 0.3 . 0.3 0.2 0.2
   - failed: 0 0 0 . 0 . 0 0 0 . . 0 0 0 0 0 0 . 0 0 0
 - Tests (push)
-  - median: 1.2 1.1 1.2 . 1.8 . 1.2 1.4 1.6 . . 1.1 1.1 1.2 1.1 1.2 1.2 . 1.3 1.7 1.4
+  - median: 1.2 1.1 1.2 . 1.8 . 1.2 1.4 1.6 . . 1.1 1.1 1.2 1.1 1.2 1.2 . 1.3 1.7 1.3
   - failed: 0 1 0 . 0 . 0 0 0 . . 0 0 0 0 0 0 . 0 0 0
 - Release (other)
   - median: 2.9 2.3 2.3 . 2.4 . 2.5 2.3 2.5 2.2 . 1.2 . 2.3 2.5 2.4 2.5 . 2.3 2.1 2.5
@@ -50,30 +50,30 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 12 | 1.9 | 2.1 | 0 |
+| Global PR Status | 12 | 1.4 | 2.0 | 0 |
 | Analyze (python) | 20 | 1.1 | 1.2 | 2 |
 | Analyze (actions) | 20 | 0.6 | 0.8 | 2 |
 
 Slowest steps of Analyze (python): Perform CodeQL Analysis 0.8 (p90 0.9); Initialize CodeQL 0.2 (p90 0.2).
 
-Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.4); Initialize CodeQL 0.1 (p90 0.2).
+Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.3 (p90 0.4); Initialize CodeQL 0.1 (p90 0.2).
 
 ### Lint (pull_request, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| hadolint | 20 | 0.1 | 0.2 | 2 |
 | zizmor | 20 | 0.1 | 0.2 | 2 |
-| shellcheck | 20 | 0.1 | 0.2 | 2 |
+| hadolint | 20 | 0.1 | 0.2 | 2 |
 | actionlint | 20 | 0.1 | 0.2 | 2 |
+| shellcheck | 20 | 0.1 | 0.2 | 2 |
 
 ### Tests (pull_request, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| snapshots | 20 | 1.6 | 1.9 | 2 |
-| test | 20 | 1.1 | 1.2 | 2 |
-| renderer-image | 20 | 1.0 | 1.1 | 2 |
+| snapshots | 20 | 1.5 | 1.9 | 2 |
+| test | 20 | 1.0 | 1.2 | 2 |
+| renderer-image | 20 | 0.9 | 1.1 | 2 |
 | providers-image | 20 | 0.9 | 1.0 | 2 |
 | deptry | 20 | 0.2 | 0.2 | 2 |
 | pre-commit | 20 | 0.2 | 0.3 | 2 |
@@ -82,7 +82,7 @@ Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.4); Initi
 
 Slowest steps of snapshots: Build image 0.9 (p90 1.2); Run snapshot tests 0.4 (p90 0.4); Set up Docker Buildx 0.1 (p90 0.2).
 
-Slowest steps of test: Run tests 0.6 (p90 0.7); Install system dependencies 0.1 (p90 0.3).
+Slowest steps of test: Run tests 0.6 (p90 0.8); Install system dependencies 0.2 (p90 0.3).
 
 Slowest steps of renderer-image: Build image 0.4 (p90 0.5); Smoke-test the render pool 0.2 (p90 0.2); Scan image 0.2 (p90 0.2).
 
