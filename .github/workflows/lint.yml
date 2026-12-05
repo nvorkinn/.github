@@ -10,8 +10,9 @@ name: Lint
 #   git ls-files '*.sh' | xargs shellcheck --severity=style
 #   git ls-files '*.sh' | xargs shfmt --diff
 #   ruff check && ruff format --check
+#   git ls-files -z '*.yml' '*.yaml' | xargs -0 yamllint --strict
 #
-# Settings: .github/zizmor.yml, .shellcheckrc, .editorconfig (shfmt) and pyproject.toml (ruff).
+# Settings: .github/zizmor.yml, .shellcheckrc, .editorconfig (shfmt), pyproject.toml (ruff) and .yamllint.yml.
 on:
   pull_request:
 
@@ -64,3 +65,7 @@ jobs:
       - name: ruff format (Python formatting)
         if: success() || failure()
         run: ruff format --check --diff
+
+      - name: yamllint (YAML style and syntax)
+        if: success() || failure()
+        run: git ls-files -z '*.yml' '*.yaml' | xargs -0 yamllint --strict --format=github

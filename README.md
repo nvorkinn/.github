@@ -24,8 +24,8 @@ Shared by nvorkinn's repositories:
 - Using anything here from another repository: refer to a release, never `main`. Workflows and the action are pinned
   to the release's commit SHA with the tag as a comment (`@<sha> # vX.Y.Z`), the Renovate preset to the tag. Renovate
   proposes the next release in each repository.
-- Linting: `.github/workflows/lint.yml` runs actionlint, zizmor (pedantic), shellcheck, shfmt and ruff on every pull
-  request, at versions pinned in `.github/lint-requirements.txt`; the workflow's header has the commands to run them
-  locally. Actions are pinned to commit SHAs, and every workflow starts from `permissions: {}`.
+- Linting: `.github/workflows/lint.yml` runs actionlint, zizmor (pedantic), shellcheck, shfmt, ruff and yamllint on
+  every pull request, at versions pinned in `.github/lint-requirements.txt`; the workflow's header has the commands to
+  run them locally. Actions are pinned to commit SHAs, and every workflow starts from `permissions: {}`.
 - `.claude/CLAUDE.md`: the global Claude Code instructions, used across these repositories. `~/.claude/CLAUDE.md` is a
   symlink to this file, so edits here apply globally.

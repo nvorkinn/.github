@@ -171,7 +171,9 @@ jobs:
           mkdir -p "$WORK"
           label=$(python -c 'import yaml; print(yaml.safe_load(open("reviewer/config.yml"))["issue_label"])')
           title="Estate review: $THEME"
-          number=$(python -c 'import json, sys; c = json.load(open(sys.argv[1]))["cells"].get(sys.argv[2], {}); print(c.get("issue") or "")' \
+          number=$(python -c 'import json, sys
+          c = json.load(open(sys.argv[1]))["cells"].get(sys.argv[2], {})
+          print(c.get("issue") or "")' \
             "$STATE/state.json" "${REPO#*/}/$THEME" 2>/dev/null || true)
           if [ -n "$number" ] && [ "$(gh api "repos/$REPO/issues/$number" --jq .state)" != open ]; then
             number=""
