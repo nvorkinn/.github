@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/countdown",
- "collected_at": "2026-12-05T15:29:59Z",
+ "collected_at": "2026-12-05T15:40:24Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/lint.yml": {
@@ -4456,6 +4456,213 @@
     "push": {
      "recent": [
       {
+       "id": 47536721780,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-05T15:31:46Z",
+       "duration_s": 17,
+       "head_sha": "5592864e348991fbbfc42af8c8b7debf9169b0ad",
+       "jobs": [
+        {
+         "name": "actionlint",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:49Z",
+         "completed_at": "2026-12-05T15:31:55Z",
+         "duration_s": 6,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actionlint",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "hadolint",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:49Z",
+         "completed_at": "2026-12-05T15:31:59Z",
+         "duration_s": 10,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run hadolint",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "shellcheck",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:49Z",
+         "completed_at": "2026-12-05T15:32:02Z",
+         "duration_s": 13,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Run shellcheck",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "zizmor",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:49Z",
+         "completed_at": "2026-12-05T15:31:59Z",
+         "duration_s": 10,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run zizmor",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 7,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": 47536516983,
        "event": "push",
        "conclusion": "success",
@@ -8395,205 +8602,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T10:37:44Z",
        "duration_s": 12,
-       "head_sha": "f5744863d3d6395c37489292f4f8c33e8d51188c",
-       "jobs": [
-        {
-         "name": "actionlint",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:37:52Z",
-         "duration_s": 6,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actionlint",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "hadolint",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:37:55Z",
-         "duration_s": 9,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run hadolint",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "shellcheck",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:37:53Z",
-         "duration_s": 7,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run shellcheck",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "zizmor",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:37:54Z",
-         "duration_s": 8,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run zizmor",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 7,
-           "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "f5744863d3d6395c37489292f4f8c33e8d51188c"
       },
       {
        "id": 46628181035,
@@ -8765,15 +8774,6 @@
        "created_at": "2026-11-22T15:17:31Z",
        "duration_s": 12,
        "head_sha": "2afbb9d32476564574d2563aa36a859eb1de669d"
-      },
-      {
-       "id": 45025078095,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-22T12:59:14Z",
-       "duration_s": 11,
-       "head_sha": "92bea2b1e8a5f600014738b7b4a730be06ccb278"
       }
      ],
      "daily": {
@@ -8883,8 +8883,8 @@
        "median_s": 12
       },
       "2026-12-05": {
-       "runs": 9,
-       "successes": 9,
+       "runs": 10,
+       "successes": 10,
        "failures": 0,
        "reruns": 0,
        "median_s": 14
@@ -25145,6 +25145,601 @@
        ]
       },
       {
+       "id": 47536384558,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 2,
+       "created_at": "2026-12-05T15:28:19Z",
+       "duration_s": 79,
+       "head_sha": "9ca5f50c565dc316e82ff8ab299716fa71523289",
+       "jobs": [
+        {
+         "name": "snapshots",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:28:21Z",
+         "completed_at": "2026-12-05T15:29:09Z",
+         "duration_s": 48,
+         "queue_s": 0,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up Docker Buildx",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 5,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 12
+          },
+          {
+           "number": 6,
+           "name": "Run snapshot tests",
+           "conclusion": "success",
+           "duration_s": 24
+          },
+          {
+           "number": 7,
+           "name": "Upload snapshot failure artifacts",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Build image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 13,
+           "name": "Post Set up Docker Buildx",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 14,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 15,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "ty",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:28:21Z",
+         "completed_at": "2026-12-05T15:28:31Z",
+         "duration_s": 10,
+         "queue_s": 0,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run ty",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "deptry",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:28:22Z",
+         "completed_at": "2026-12-05T15:28:31Z",
+         "duration_s": 9,
+         "queue_s": 0,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run deptry",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:28:22Z",
+         "completed_at": "2026-12-05T15:28:33Z",
+         "duration_s": 11,
+         "queue_s": 0,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run Ruff",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Check Ruff formatting",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "pre-commit",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:28:22Z",
+         "completed_at": "2026-12-05T15:28:34Z",
+         "duration_s": 12,
+         "queue_s": 0,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Cache pre-commit environments",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Run pre-commit",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Post Cache pre-commit environments",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "providers-image",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:28:22Z",
+         "completed_at": "2026-12-05T15:29:10Z",
+         "duration_s": 48,
+         "queue_s": 0,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Build wheels and requirements",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 17
+          },
+          {
+           "number": 7,
+           "name": "Scan image",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 8,
+           "name": "Smoke-test the image",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 14,
+           "name": "Post Scan image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "renderer-image",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:28:22Z",
+         "completed_at": "2026-12-05T15:29:18Z",
+         "duration_s": 56,
+         "queue_s": 0,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Build wheels and requirements",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 23
+          },
+          {
+           "number": 7,
+           "name": "Scan image",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 8,
+           "name": "Check the image's default entrypoint",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Smoke-test the render pool",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 16,
+           "name": "Post Scan image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "test",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:30:11Z",
+         "completed_at": "2026-12-05T15:31:26Z",
+         "duration_s": 75,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Install system dependencies",
+           "conclusion": "success",
+           "duration_s": 15
+          },
+          {
+           "number": 6,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run tests",
+           "conclusion": "success",
+           "duration_s": 45
+          },
+          {
+           "number": 8,
+           "name": "Upload coverage to Codecov",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 9,
+           "name": "Add coverage summary",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": 47527550421,
        "event": "pull_request",
        "conclusion": "success",
@@ -35897,593 +36492,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-04T02:04:06Z",
        "duration_s": 64,
-       "head_sha": "226744a36d8071b44de6270ede0afaca6e0585ea",
-       "jobs": [
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:04:08Z",
-         "completed_at": "2026-12-04T02:04:18Z",
-         "duration_s": 10,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Run Ruff",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Check Ruff formatting",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "pre-commit",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:04:08Z",
-         "completed_at": "2026-12-04T02:04:18Z",
-         "duration_s": 10,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Cache pre-commit environments",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run pre-commit",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Post Cache pre-commit environments",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "providers-image",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:04:08Z",
-         "completed_at": "2026-12-04T02:04:56Z",
-         "duration_s": 48,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Build wheels and requirements",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 18
-          },
-          {
-           "number": 7,
-           "name": "Scan image",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 8,
-           "name": "Smoke-test the image",
-           "conclusion": "success",
-           "duration_s": 13
-          },
-          {
-           "number": 14,
-           "name": "Post Scan image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 15,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "renderer-image",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:04:08Z",
-         "completed_at": "2026-12-04T02:05:09Z",
-         "duration_s": 61,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Build wheels and requirements",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 26
-          },
-          {
-           "number": 7,
-           "name": "Scan image",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 8,
-           "name": "Check the image's default entrypoint",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Smoke-test the render pool",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 16,
-           "name": "Post Scan image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "snapshots",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:04:08Z",
-         "completed_at": "2026-12-04T02:05:10Z",
-         "duration_s": 62,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up Docker Buildx",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 5,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 6,
-           "name": "Run snapshot tests",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 7,
-           "name": "Upload snapshot failure artifacts",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Build image",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 13,
-           "name": "Post Set up Docker Buildx",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 14,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:04:08Z",
-         "completed_at": "2026-12-04T02:04:55Z",
-         "duration_s": 47,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Install system dependencies",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 6,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run tests",
-           "conclusion": "success",
-           "duration_s": 28
-          },
-          {
-           "number": 8,
-           "name": "Upload coverage to Codecov",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 9,
-           "name": "Add coverage summary",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 17,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "ty",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:04:08Z",
-         "completed_at": "2026-12-04T02:04:18Z",
-         "duration_s": 10,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Run ty",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "deptry",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:04:09Z",
-         "completed_at": "2026-12-04T02:04:22Z",
-         "duration_s": 13,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run deptry",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "226744a36d8071b44de6270ede0afaca6e0585ea"
       },
       {
        "id": 47248317029,
@@ -36619,15 +36628,6 @@
        "created_at": "2026-11-29T09:29:14Z",
        "duration_s": 92,
        "head_sha": "cfd5ee76b285c8eab8e8e8d82bcfe73e24a4d86a"
-      },
-      {
-       "id": 46247338810,
-       "event": "pull_request",
-       "conclusion": "failure",
-       "run_attempt": 1,
-       "created_at": "2026-11-29T09:25:30Z",
-       "duration_s": 68,
-       "head_sha": "c33c2ca447121dc738e9a21078fdeb00dbfc18f4"
       }
      ],
      "daily": {
@@ -36744,16 +36744,1206 @@
        "median_s": 93
       },
       "2026-12-05": {
-       "runs": 13,
-       "successes": 11,
+       "runs": 14,
+       "successes": 12,
        "failures": 2,
-       "reruns": 0,
+       "reruns": 1,
        "median_s": 79
       }
      }
     },
     "push": {
      "recent": [
+      {
+       "id": 47536721682,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-05T15:31:46Z",
+       "duration_s": 77,
+       "head_sha": "5592864e348991fbbfc42af8c8b7debf9169b0ad",
+       "jobs": [
+        {
+         "name": "deptry",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:48Z",
+         "completed_at": "2026-12-05T15:31:57Z",
+         "duration_s": 9,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Run deptry",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "pre-commit",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:48Z",
+         "completed_at": "2026-12-05T15:31:58Z",
+         "duration_s": 10,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Cache pre-commit environments",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Run pre-commit",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Cache pre-commit environments",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "providers-image",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:48Z",
+         "completed_at": "2026-12-05T15:32:39Z",
+         "duration_s": 51,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Build wheels and requirements",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 7,
+           "name": "Scan image",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 8,
+           "name": "Smoke-test the image",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 14,
+           "name": "Post Scan image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "snapshots",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:48Z",
+         "completed_at": "2026-12-05T15:32:45Z",
+         "duration_s": 57,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up Docker Buildx",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 5,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 18
+          },
+          {
+           "number": 6,
+           "name": "Run snapshot tests",
+           "conclusion": "success",
+           "duration_s": 21
+          },
+          {
+           "number": 7,
+           "name": "Upload snapshot failure artifacts",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Build image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 13,
+           "name": "Post Set up Docker Buildx",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 14,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "test",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:48Z",
+         "completed_at": "2026-12-05T15:33:03Z",
+         "duration_s": 75,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Install system dependencies",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 6,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run tests",
+           "conclusion": "success",
+           "duration_s": 44
+          },
+          {
+           "number": 8,
+           "name": "Upload coverage to Codecov",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 9,
+           "name": "Add coverage summary",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "ty",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:48Z",
+         "completed_at": "2026-12-05T15:32:00Z",
+         "duration_s": 12,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run ty",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:49Z",
+         "completed_at": "2026-12-05T15:32:00Z",
+         "duration_s": 11,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Run Ruff",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Check Ruff formatting",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "renderer-image",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:49Z",
+         "completed_at": "2026-12-05T15:32:58Z",
+         "duration_s": 69,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Build wheels and requirements",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 29
+          },
+          {
+           "number": 7,
+           "name": "Scan image",
+           "conclusion": "success",
+           "duration_s": 12
+          },
+          {
+           "number": 8,
+           "name": "Check the image's default entrypoint",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Smoke-test the render pool",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 16,
+           "name": "Post Scan image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 47536517030,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-05T15:29:49Z",
+       "duration_s": 72,
+       "head_sha": "e3f5bcc810fb39ce847cd3e2788fc2ecfd9e0e70",
+       "jobs": [
+        {
+         "name": "deptry",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:51Z",
+         "completed_at": "2026-12-05T15:30:03Z",
+         "duration_s": 12,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run deptry",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:51Z",
+         "completed_at": "2026-12-05T15:30:02Z",
+         "duration_s": 11,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run Ruff",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Check Ruff formatting",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "pre-commit",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:51Z",
+         "completed_at": "2026-12-05T15:30:03Z",
+         "duration_s": 12,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Cache pre-commit environments",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Run pre-commit",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Post Cache pre-commit environments",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "providers-image",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:51Z",
+         "completed_at": "2026-12-05T15:30:36Z",
+         "duration_s": 45,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Build wheels and requirements",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 17
+          },
+          {
+           "number": 7,
+           "name": "Scan image",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 8,
+           "name": "Smoke-test the image",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 14,
+           "name": "Post Scan image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "renderer-image",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:51Z",
+         "completed_at": "2026-12-05T15:30:45Z",
+         "duration_s": 54,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Build wheels and requirements",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 25
+          },
+          {
+           "number": 7,
+           "name": "Scan image",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 8,
+           "name": "Check the image's default entrypoint",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Smoke-test the render pool",
+           "conclusion": "success",
+           "duration_s": 12
+          },
+          {
+           "number": 16,
+           "name": "Post Scan image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "snapshots",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:51Z",
+         "completed_at": "2026-12-05T15:31:01Z",
+         "duration_s": 70,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Set up Docker Buildx",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 5,
+           "name": "Build image",
+           "conclusion": "success",
+           "duration_s": 28
+          },
+          {
+           "number": 6,
+           "name": "Run snapshot tests",
+           "conclusion": "success",
+           "duration_s": 23
+          },
+          {
+           "number": 7,
+           "name": "Upload snapshot failure artifacts",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Build image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 13,
+           "name": "Post Set up Docker Buildx",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 14,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 1
+          }
+         ]
+        },
+        {
+         "name": "test",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:51Z",
+         "completed_at": "2026-12-05T15:30:54Z",
+         "duration_s": 63,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Install system dependencies",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 6,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run tests",
+           "conclusion": "success",
+           "duration_s": 32
+          },
+          {
+           "number": 8,
+           "name": "Upload coverage to Codecov",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 9,
+           "name": "Add coverage summary",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "ty",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:52Z",
+         "completed_at": "2026-12-05T15:30:10Z",
+         "duration_s": 18,
+         "queue_s": 3,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 3,
+           "name": "Check out the API contract submodule",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Set up uv",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run ty",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Post Set up uv",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 47527683445,
        "event": "push",
@@ -47471,593 +48661,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T10:37:44Z",
        "duration_s": 63,
-       "head_sha": "f5744863d3d6395c37489292f4f8c33e8d51188c",
-       "jobs": [
-        {
-         "name": "deptry",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:37:55Z",
-         "duration_s": 9,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run deptry",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:37:58Z",
-         "duration_s": 12,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Run Ruff",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Check Ruff formatting",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "pre-commit",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:37:58Z",
-         "duration_s": 12,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Cache pre-commit environments",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run pre-commit",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Post Cache pre-commit environments",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "providers-image",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:38:30Z",
-         "duration_s": 44,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Build wheels and requirements",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 16
-          },
-          {
-           "number": 7,
-           "name": "Scan image",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 8,
-           "name": "Smoke-test the image",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 14,
-           "name": "Post Scan image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "renderer-image",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:38:38Z",
-         "duration_s": 52,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Build wheels and requirements",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 20
-          },
-          {
-           "number": 7,
-           "name": "Scan image",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 8,
-           "name": "Check the image's default entrypoint",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Smoke-test the render pool",
-           "conclusion": "success",
-           "duration_s": 13
-          },
-          {
-           "number": 16,
-           "name": "Post Scan image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "snapshots",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:38:45Z",
-         "duration_s": 59,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up Docker Buildx",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 5,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 20
-          },
-          {
-           "number": 6,
-           "name": "Run snapshot tests",
-           "conclusion": "success",
-           "duration_s": 24
-          },
-          {
-           "number": 7,
-           "name": "Upload snapshot failure artifacts",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Build image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Post Set up Docker Buildx",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 14,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:38:46Z",
-         "duration_s": 60,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Install system dependencies",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 6,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run tests",
-           "conclusion": "success",
-           "duration_s": 41
-          },
-          {
-           "number": 8,
-           "name": "Upload coverage to Codecov",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 9,
-           "name": "Add coverage summary",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 17,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "ty",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:37:46Z",
-         "completed_at": "2026-12-01T10:37:59Z",
-         "duration_s": 13,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Run ty",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "f5744863d3d6395c37489292f4f8c33e8d51188c"
       },
       {
        "id": 46628180919,
@@ -48066,593 +48670,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T10:35:56Z",
        "duration_s": 65,
-       "head_sha": "263331a7ab6c7ac0621913c0c0c885e2c10a254a",
-       "jobs": [
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:35:58Z",
-         "completed_at": "2026-12-01T10:36:07Z",
-         "duration_s": 9,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Run Ruff",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Check Ruff formatting",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "ty",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:35:58Z",
-         "completed_at": "2026-12-01T10:36:07Z",
-         "duration_s": 9,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run ty",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "deptry",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:35:59Z",
-         "completed_at": "2026-12-01T10:36:12Z",
-         "duration_s": 13,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run deptry",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 12,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "pre-commit",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:35:59Z",
-         "completed_at": "2026-12-01T10:36:10Z",
-         "duration_s": 11,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Cache pre-commit environments",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run pre-commit",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Post Cache pre-commit environments",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "providers-image",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:35:59Z",
-         "completed_at": "2026-12-01T10:37:00Z",
-         "duration_s": 61,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Build wheels and requirements",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 19
-          },
-          {
-           "number": 7,
-           "name": "Scan image",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 8,
-           "name": "Smoke-test the image",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 14,
-           "name": "Post Scan image",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 15,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 16,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "renderer-image",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:35:59Z",
-         "completed_at": "2026-12-01T10:37:00Z",
-         "duration_s": 61,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Build wheels and requirements",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 7,
-           "name": "Scan image",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 8,
-           "name": "Check the image's default entrypoint",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Smoke-test the render pool",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 16,
-           "name": "Post Scan image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 17,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "snapshots",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:35:59Z",
-         "completed_at": "2026-12-01T10:36:53Z",
-         "duration_s": 54,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up Docker Buildx",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 5,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 17
-          },
-          {
-           "number": 6,
-           "name": "Run snapshot tests",
-           "conclusion": "success",
-           "duration_s": 18
-          },
-          {
-           "number": 7,
-           "name": "Upload snapshot failure artifacts",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Build image",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 13,
-           "name": "Post Set up Docker Buildx",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 14,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test",
-         "conclusion": "success",
-         "started_at": "2026-12-01T10:35:59Z",
-         "completed_at": "2026-12-01T10:36:55Z",
-         "duration_s": 56,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Check out the API contract submodule",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Set up uv",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Install system dependencies",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 6,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run tests",
-           "conclusion": "success",
-           "duration_s": 34
-          },
-          {
-           "number": 8,
-           "name": "Upload coverage to Codecov",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 9,
-           "name": "Add coverage summary",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Post Set up uv",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "263331a7ab6c7ac0621913c0c0c885e2c10a254a"
       },
       {
        "id": 46459106615,
@@ -48815,24 +48833,6 @@
        "created_at": "2026-11-22T15:17:31Z",
        "duration_s": 106,
        "head_sha": "2afbb9d32476564574d2563aa36a859eb1de669d"
-      },
-      {
-       "id": 45025078050,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-22T12:59:14Z",
-       "duration_s": 86,
-       "head_sha": "92bea2b1e8a5f600014738b7b4a730be06ccb278"
-      },
-      {
-       "id": 44964439910,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-21T23:59:47Z",
-       "duration_s": 69,
-       "head_sha": "073ee8ae4c2b4e24aa78d527662ca0f61e8c9fca"
       }
      ],
      "daily": {
@@ -48942,11 +48942,11 @@
        "median_s": 101
       },
       "2026-12-05": {
-       "runs": 8,
-       "successes": 8,
+       "runs": 10,
+       "successes": 10,
        "failures": 0,
        "reruns": 0,
-       "median_s": 80
+       "median_s": 78
       }
      }
     }
@@ -52572,6 +52572,308 @@
     "other": {
      "recent": [
       {
+       "id": 47536722610,
+       "event": "dynamic",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-05T15:31:47Z",
+       "duration_s": 64,
+       "head_sha": "5592864e348991fbbfc42af8c8b7debf9169b0ad",
+       "jobs": [
+        {
+         "name": "Analyze (actions)",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:50Z",
+         "completed_at": "2026-12-05T15:32:33Z",
+         "duration_s": 43,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 5,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 26
+          },
+          {
+           "number": 7,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Post Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 1
+          }
+         ]
+        },
+        {
+         "name": "Analyze (python)",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:31:50Z",
+         "completed_at": "2026-12-05T15:32:50Z",
+         "duration_s": 60,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 5,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 45
+          },
+          {
+           "number": 7,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Post Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 47536516902,
+       "event": "dynamic",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-05T15:29:49Z",
+       "duration_s": 61,
+       "head_sha": "e3f5bcc810fb39ce847cd3e2788fc2ecfd9e0e70",
+       "jobs": [
+        {
+         "name": "Analyze (actions)",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:52Z",
+         "completed_at": "2026-12-05T15:30:29Z",
+         "duration_s": 37,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 5,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 23
+          },
+          {
+           "number": 7,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Post Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Analyze (python)",
+         "conclusion": "success",
+         "started_at": "2026-12-05T15:29:52Z",
+         "completed_at": "2026-12-05T15:30:49Z",
+         "duration_s": 57,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 5,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 44
+          },
+          {
+           "number": 7,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Post Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": 47536387338,
        "event": "dynamic",
        "conclusion": "success",
@@ -55395,149 +55697,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-05T00:36:59Z",
        "duration_s": 62,
-       "head_sha": "f3238bff6c3763ec7057074b58b810c997c3e1da",
-       "jobs": [
-        {
-         "name": "Analyze (actions)",
-         "conclusion": "success",
-         "started_at": "2026-12-05T00:37:02Z",
-         "completed_at": "2026-12-05T00:37:36Z",
-         "duration_s": 34,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 5,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 21
-          },
-          {
-           "number": 7,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Analyze (python)",
-         "conclusion": "success",
-         "started_at": "2026-12-05T00:37:02Z",
-         "completed_at": "2026-12-05T00:38:00Z",
-         "duration_s": 58,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 45
-          },
-          {
-           "number": 7,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "f3238bff6c3763ec7057074b58b810c997c3e1da"
       },
       {
        "id": 47455465039,
@@ -55546,158 +55706,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-05T00:35:22Z",
        "duration_s": 74,
-       "head_sha": "43100063e0d666b7485615e9d0e66eef02ca8aec",
-       "jobs": [
-        {
-         "name": "Analyze (actions)",
-         "conclusion": "success",
-         "started_at": "2026-12-05T00:35:25Z",
-         "completed_at": "2026-12-05T00:35:56Z",
-         "duration_s": 31,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 5,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 20
-          },
-          {
-           "number": 7,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Analyze (python)",
-         "conclusion": "success",
-         "started_at": "2026-12-05T00:35:26Z",
-         "completed_at": "2026-12-05T00:36:35Z",
-         "duration_s": 69,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 5,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 48
-          },
-          {
-           "number": 7,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-05T00:35:28Z",
-         "completed_at": "2026-12-05T00:36:43Z",
-         "duration_s": 75,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "43100063e0d666b7485615e9d0e66eef02ca8aec"
       },
       {
        "id": 47452361148,
@@ -55860,24 +55869,6 @@
        "created_at": "2026-12-04T02:08:49Z",
        "duration_s": 81,
        "head_sha": "b1d27ebdebe296cdcda0eb2008c8c80b7bd8736f"
-      },
-      {
-       "id": 47248681647,
-       "event": "dynamic",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-04T02:04:05Z",
-       "duration_s": 60,
-       "head_sha": "226744a36d8071b44de6270ede0afaca6e0585ea"
-      },
-      {
-       "id": 47248314113,
-       "event": "dynamic",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-04T02:01:15Z",
-       "duration_s": 70,
-       "head_sha": "ec75646073ecb23eb94e15fcb6cbf9d6da121a93"
       }
      ],
      "daily": {
@@ -56001,11 +55992,11 @@
        "median_s": 73
       },
       "2026-12-05": {
-       "runs": 22,
-       "successes": 22,
+       "runs": 24,
+       "successes": 24,
        "failures": 0,
        "reruns": 0,
-       "median_s": 70
+       "median_s": 64
       }
      }
     }
