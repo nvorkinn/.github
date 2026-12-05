@@ -14,8 +14,9 @@ Shared by nvorkinn's repositories:
   in `state.json` (`scripts/state.py`). `.github/workflows/review.yml` runs it nightly: it collects CI timings, then
   `review-cell.yml` reviews cells with the Claude Code Action while the budget lasts, filing one issue per cell on the
   target repository. Its state, notes and playbook live on the `reviewer-state` branch, started from `reviewer/seed/`.
-  Needs the secrets `APP_ID` and `PRIVATE_KEY` (a GitHub App installed on the reviewed repositories, with read access
-  to code, Actions and pull requests and write access to issues) and `CLAUDE_CODE_OAUTH_TOKEN`.
+  Needs a GitHub App installed on the reviewed repositories, with read access to code, Actions and pull requests and
+  write access to issues: its Client ID in the variable `APP_CLIENT_ID` and its private key in the secret
+  `PRIVATE_KEY`. Also needs the secret `CLAUDE_CODE_OAUTH_TOKEN`.
 - `default.json`: the shared Renovate preset. Each repository's Renovate config extends it, pinned to a release, with
   `"extends": ["github>nvorkinn/.github#vX.Y.Z"]`, and adds only what is its own (a different schedule, versions that
   move by hand). It sets one daily `chore(deps): update dependencies` PR per repository; everything else is Renovate's
