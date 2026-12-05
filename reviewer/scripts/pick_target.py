@@ -120,11 +120,13 @@ def weighted_median(pairs):
     return statistics.median(values) if values else None
 
 
-def context_regression(context, settings, now):
+def context_regression(context, settings, now, reviewed_at=None):
     """Measures one workflow context (an entry of timings `contexts`): the median of its last `current_runs` successful
     sampled runs against the baseline, the successful runs of the `baseline_days` before the first of them, taken from
-    the daily medians (weighted by successes). Returns {"current_s", "baseline_s", "ratio", "regressed", "slow_since"},
-    or None when there are too few runs to say."""
+    the daily medians (weighted by successes). A review resets the baseline: with `reviewed_at` (when the workflow's
+    cell was last reviewed), only days after the review's day count, so a slowdown is reviewed once and the runs after
+    that review become the normal level. Returns {"current_s", "baseline_s", "ratio", "regressed", "slow_since"}, or
+    None when there are too few runs to say."""
     ok = sorted(
         (run for run in context.get("recent") or [] if run.get("conclusion") == "success" and run.get("duration_s")),
         key=lambda run: run["created_at"],
@@ -134,6 +136,8 @@ def context_regression(context, settings, now):
         return None
     first_day = current[0]["created_at"][:10]
     baseline_start = format_time(now - datetime.timedelta(days=settings["baseline_days"]))[:10]
+    if reviewed_at:
+        baseline_start = max(baseline_start, format_time(reviewed_at + datetime.timedelta(days=1))[:10])
     days = [
         stats
         for day, stats in (context.get("daily") or {}).items()
@@ -154,21 +158,24 @@ def context_regression(context, settings, now):
     }
 
 
-def find_regressions(timings, overrides, settings, now):
+def find_regressions(timings, overrides, settings, now, reviewed_at=None):
     """Workflow contexts whose last `current_runs` successful runs are over `threshold` and at least `min_increase_s`
-    seconds slower (by median) than their baseline (see context_regression). Returns [{"workflow", "path", "context",
-    "category", "ratio", "current_s", "baseline_s", "slow_since"}], worst first."""
+    seconds slower (by median) than their baseline (see context_regression). `reviewed_at(category)` gives when the
+    cell a category maps to was last reviewed, or None. Returns [{"workflow", "path", "context", "category", "ratio",
+    "current_s", "baseline_s", "slow_since"}], worst first."""
     regressions = []
     for path, workflow in sorted(((timings or {}).get("workflows") or {}).items()):
+        category = workflow_category(path, workflow, overrides)
+        review = reviewed_at(category) if reviewed_at else None
         for name, context in sorted((workflow.get("contexts") or {}).items()):
-            measured = context_regression(context, settings, now)
+            measured = context_regression(context, settings, now, review)
             if measured and measured.pop("regressed"):
                 regressions.append(
                     {
                         "workflow": workflow.get("name"),
                         "path": path,
                         "context": name,
-                        "category": workflow_category(path, workflow, overrides),
+                        "category": category,
                         **measured,
                     }
                 )
@@ -206,14 +213,16 @@ def pick(config, repos, state, state_dir, excluded=(), activity=None, now=None):
     regression_themes = regression_settings.get("themes") or {}
     found = []
     for repo, entry in repo_entries.items():
-        for regression in find_regressions(load_timings(state_dir, repo), entry, regression_settings, now):
+
+        def reviewed_at(category, repo=repo):
+            theme = regression_themes.get(category)
+            return parse_time((cells.get(cell_key(repo, theme)) or {}).get("last_reviewed")) if theme else None
+
+        timings = load_timings(state_dir, repo)
+        for regression in find_regressions(timings, entry, regression_settings, now, reviewed_at):
             theme = regression_themes.get(regression["category"])
-            if (repo, theme) not in candidates:
-                continue
-            last_reviewed = parse_time((cells.get(cell_key(repo, theme)) or {}).get("last_reviewed"))
-            if last_reviewed and last_reviewed >= parse_time(regression["slow_since"]):
-                continue  # already reviewed since it slowed down
-            found.append((regression["ratio"], repo, theme, regression))
+            if (repo, theme) in candidates:
+                found.append((regression["ratio"], repo, theme, regression))
     if found:
         ratio, repo, theme, regression = max(found, key=lambda item: item[0])
         return result(
@@ -224,7 +233,7 @@ def pick(config, repos, state, state_dir, excluded=(), activity=None, now=None):
             f"{regression['workflow']} ({regression['path']}, {regression['context']}): "
             f"median {regression['current_s']:.0f}s over "
             f"its last {regression_settings['current_runs']} successful runs vs {regression['baseline_s']:.0f}s"
-            f" over the previous {regression_settings['baseline_days']} days (+{ratio:.0%})",
+            f" before them, since the last review or over {regression_settings['baseline_days']} days (+{ratio:.0%})",
         )
 
     for repo, theme in candidates:

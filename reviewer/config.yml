@@ -34,8 +34,9 @@ scoring:
   regression:
     # A workflow regressed when the median duration of its last current_runs successful runs is over `threshold`
     # slower, and at least min_increase_s seconds slower, than the median of its other successful runs from the last
-    # baseline_days. The cell its category maps to (themes below) then jumps the queue, unless it was reviewed after
-    # the slow runs started. The floor keeps a few seconds' noise on short workflows from counting.
+    # baseline_days. The cell its category maps to (themes below) then jumps the queue. A review resets the
+    # baseline: only runs from the days after that cell's last review count, so a slowdown is reviewed once and then
+    # becomes the normal level. The floor keeps a few seconds' noise on short workflows from counting.
     threshold: 0.20
     min_increase_s: 60
     baseline_days: 14
