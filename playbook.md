@@ -15,7 +15,8 @@ entries rather than adding.
   `workflow_run` after the tests finish (the-max-mix `e2e-publish.yml`), so they never delay the required check.
 - **Main writes caches, PRs only read them.** A PR's cache is restorable only by that PR, and most PRs run once
   (countdown: 52/76), so a save on a PR run costs time and is rarely read. Buildx `cache-to` on a PR cost 9-42 s
-  on the critical path in countdown; the-max-mix saves `.eslintcache` from main only.
+  on the critical path in countdown (now `cache-to: ${{ github.event_name == 'push' && '...' || '' }}`, 9ca5f50c),
+  1-17 s in countdown-server; the-max-mix saves `.eslintcache` from main only.
 - **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency
   audits, stale spelling words) run on a schedule and notify the owner instead of blocking PRs.
 
@@ -76,5 +77,8 @@ entries rather than adding.
   host, OTLP on 127.0.0.1:4318), VictoriaLogs and VictoriaMetrics (vmui dashboards in `victoria-metrics/dashboards`);
   countdown's pool exports metrics there. No alert rules (vmalert or other) in any readable repo, so "who learns it's
   down" is answered by dashboards only; check before proposing a new tool (rejected in media-stack, countdown).
+- **Cache pressure.** `gh api repos/<r>/actions/cache/usage` plus the oldest `last_accessed_at` in
+  `actions/caches`: an oldest access well under 7 days means size eviction. Before calling it harmful, look for misses
+  in step times (bimodal build or install steps); countdown-server at 10.9 GB showed none.
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.
