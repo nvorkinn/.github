@@ -6,8 +6,16 @@ Memory for the estate reviewer, not documentation. Keep it short; replace stale 
 
 A Spotify touchscreen kiosk for Raspberry Pi. `web/` is the React app (Vite), `server/` the kiosk's Node service,
 `shared/` code both use, `e2e/` Playwright tests against the built app with Spotify faked, `image/` the Pi's A/B
-update image (RAUC bundle built by `image/build.sh`, not pi-gen). `vendor/countdown-api` is a submodule, bumped by
-`bump-countdown-api.yml`.
+update image (RAUC bundle built by `image/build.sh`, not pi-gen). `vendor/countdown-api` is a submodule (contract types,
+generated client, fixtures; build and tests fail without it), bumped by `bump-countdown-api.yml`, a near copy of the
+same workflow in countdown and countdown-server.
+
+Build tooling: npm workspaces = `web` only. `server/` has its own package.json + lockfile so `bundle.yml` can
+`npm ci --omit=dev` a self-contained server for the Pi; the root re-lists the server's packages so tests and tsc run
+from the root, and `scripts/check-version-ranges.ts` (lint:package-json) fails if the two disagree. Node: `.nvmrc` (24)
+feeds every setup-node; the Pi gets NodeSource node_24.x. ShellCheck, editorconfig-checker and actionlint are curl'd
+binaries pinned with SHA-256 in `lint.yml` env (Renovate can't bump them). Renovate extends the shared preset
+`github>nvorkinn/.github#vX` since #851.
 
 CI (`.github/workflows/`):
 
@@ -52,6 +60,10 @@ CI (`.github/workflows/`):
 - Playwright runs without retries (`e2e/playwright.config.ts`): a flaky test fails the job instead of hiding. Don't
   propose retries; fix the test.
 
+- Lint binaries are not npm devDependencies (`lint.yml` comment): the npm wrappers download the same releases unchecked
+  on every job, and actionlint's npm build is an unofficial lagging WebAssembly port.
+- `.github/actionlint.yaml` declares `ubuntu-26.04-arm` until actionlint knows it (1.7.12 is still latest on 2026-12-05).
+
 ## Rejected ideas
 
 - CodeQL `paths-ignore` for test files (2026-11-30): moot since CodeQL left PRs.
@@ -71,3 +83,7 @@ CI (`.github/workflows/`):
   since 11-15); Pis now update nightly by design, so CI time doesn't set time to production. Tag-move fix landed
   (8/8 main runs green since; too few to prove it). `server/README.md` update-stream paragraph still describes the old
   reboot-at-once and a `restarting` state. See the releases-and-deployment issue (#838).
+- structure-and-build-tooling, 2026-12-05: layout settled since the 11-27 restructure; Renovate and Node pins match the
+  estate. README local setup omits the submodule init (fresh-clone build fails, reproduced); 42 of 347 cspell words
+  unused, so the weekly Stale words run (failed 11-30) fails again until pruned; Audit passes `moderate` on today's
+  lockfiles (2 low). See the structure-and-build-tooling issue.
