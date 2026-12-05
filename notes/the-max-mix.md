@@ -26,12 +26,14 @@ CI (`.github/workflows/`):
 - Releases: `v*` tags are pushed by hand (version = tag name; package.json stays 0.0.0). `release.yml` deploys the web
   app to nikolai-server over Tailscale (rsync + symlink swap, ~34 s after the tag) and in parallel builds the signed
   bundle (`bundle.yml`, ref baked into the bundle, so a dev bundle can't be promoted unchanged), then publishes the
-  GitHub release (~3.4 min). Stable Pis poll `releases/latest` every 6 h, dev Pis the `dev` pre-release every 2 min;
-  every channel reboots into an update at once (since 2026-11-28, 29b48045). Pis serve their own copy of the app.
-  Rollback: dispatch `release.yml` with an older tag (reuses that release's bundle; Pis accept any version != current).
+  GitHub release (~3.4 min). Every Pi, on every channel, checks once a night (`kiosk-update-nightly.timer`, 04:30
+  + up to 10 min), installs in the background and offers a 20 s restart countdown in the app; Check for updates does
+  the same at once. Install test is version equality, not ordering. Pis serve their own copy of the app.
+  Rollback: dispatch `release.yml` with an older tag (reuses that release's bundle, marks it latest); never exercised.
   `image.yml` publishes the `dev` bundle on every push to main. `flash-image.yml` is manual.
-- Release's "+385% regression" flag (2026-12-04) is the signed bundle joining the release on 2026-11-24, not a slowdown.
-- Signing key and Tailscale both use GitHub OIDC (OpenBao since 2026-12-01; key fetch 20 s -> 2 s).
+- Release's "+385%"/"+429% regression" flag is the signed bundle joining the release on 2026-11-24, not a slowdown.
+- Signing key and Tailscale both use GitHub OIDC (OpenBao since 2026-12-01; key fetch 20 s -> 1-2 s). The summary's
+  "Fetch the signing key from Vaultwarden" row is the old step name.
 - Weekly, not PR checks: `audit.yml`, `stale-words.yml`. `ansible.yml` is gone (last run 2026-11-24); its runs still sit
   in the timings window.
 - Repo is public: hosted-runner minutes are free, so cost here means concurrency, not money.
@@ -43,6 +45,10 @@ CI (`.github/workflows/`):
 - Tests runs `test:coverage` instead of `npm test`, so unit tests don't run twice.
 - ESLint cache key has no fallback across lockfile or tsconfig changes (`lint.yml` comment: type-aware rules depend on
   what the key hashes). PRs that change the lockfile lint from scratch (~55-85 s).
+- Pis update nightly only, on every channel, with an on-screen restart countdown (#844, 2026-12-05, Nikolai's
+  choice): time from release to a Pi is up to a day by design.
+- `image.yml` moves a channel's tag before uploading and retries a failed move once after 30 s, keeping the error
+  (1dab7706, #846), rather than moving it last and non-fatally.
 - Playwright runs without retries (`e2e/playwright.config.ts`): a flaky test fails the job instead of hiding. Don't
   propose retries; fix the test.
 
@@ -50,9 +56,10 @@ CI (`.github/workflows/`):
 
 - CodeQL `paths-ignore` for test files (2026-11-30): moot since CodeQL left PRs.
 - Promote the `dev` bundle to a release instead of rebuilding (2026-12-04): the tag is baked into the bundle
-  (`image/build.sh` release.env, manifest version), and saving ~2.5 min of CI is small next to the 6 h stable poll.
+  (`image/build.sh` release.env, manifest version), and saving ~2.5 min of CI is nothing next to a nightly install.
 - Tag automatically on merge (2026-12-04): the hand-made tag is the gate to production (SECURITY.md, README); measured
-  merge-to-tag lag is ~3 min (n=8).
+  merge-to-tag lag is now under a minute for 5 of the last 6 tags.
+- Check stable Pis more often (2026-12-05): superseded by the nightly-only decision (#844).
 
 ## Recent findings
 
@@ -60,7 +67,7 @@ CI (`.github/workflows/`):
   day); Tests `tests` job (unit + coverage) finishes last on most commits, Lint on lockfile-changing PRs. The cooldown
   e2e flake is gone (moved to a unit test); main Tests 0/57 failures since 11-28. Main Lint reds are mostly curl
   downloads of lint tools (HTTP 618/503). See the tests-and-checks issue.
-- releases-and-deployment, 2026-12-04: tag -> release published p50 ~3.4 min (n=20), web live ~34 s after the tag; time
-  to stable Pis is set by their 6 h poll, not CI. Only failures: `image.yml` moving the `dev` tag (3/140 main runs,
-  HTTP 403/422, cause hidden by discarded stderr). Docs still say stable Pis wait for 04:30. See the
-  releases-and-deployment issue.
+- releases-and-deployment, 2026-12-05: release path unchanged and healthy (tag -> published p50 ~3.5 min, 0 failures
+  since 11-15); Pis now update nightly by design, so CI time doesn't set time to production. Tag-move fix landed
+  (8/8 main runs green since; too few to prove it). `server/README.md` update-stream paragraph still describes the old
+  reboot-at-once and a `restarting` state. See the releases-and-deployment issue (#838).

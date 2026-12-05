@@ -28,6 +28,8 @@ entries rather than adding.
   workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
 - **Hidden first errors.** `cmd > /dev/null 2>&1 || fallback` logs only the fallback's error. Don't classify such a
   failure from that message; say the cause is unknown.
+- **Judging a fix for a rare failure.** Runs since the fix times the old failure rate gives the failures you'd expect
+  anyway; below about 2, a clean record proves nothing. Say "landed, unproven" and name what the next failure shows.
 - **Repos with no CI.** Missing CI is not a finding by itself. List the follow-up fix PRs (merged soon after
   another and touching the same files) and ask which ones a static check would have failed; propose a check only if
   several would have. Compose stacks deployed to a test server usually fail at runtime, which a static check can't
