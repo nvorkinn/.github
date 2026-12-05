@@ -59,6 +59,11 @@ entries rather than adding.
   <c>` then `docker wait <c>` give its output and exit code whether it is still running or not.
 - **Pruning digest-pinned images.** Images pulled as `repo:tag@sha256:...` list with tag `<none>` but are not
   dangling (reproduced, Docker 29), so `docker image prune -f` frees nothing; it takes `-a` (countdown-server).
+- **Deploy failures on a shared Docker host.** Image cleanup at the end of one deploy (countdown's `image rm` and
+  `prune -f`, countdown-server's `prune -af`) can break another project's pull in flight on the same daemon, with
+  containerd "lease does not exist" or "failed commit on ref ... ingest ... no such file". Before calling such a
+  failure a flake, compare its time with other repos' deploy step ends on that host (countdown and countdown-server:
+  3/3 failures in the same second the other deploy ended). A retry has to match both messages.
 - **Build-cache cost per run.** `gh api repos/<r>/actions/jobs/<id>/logs --allow-escape-sequences` (without the flag
   gh writes nothing); buildx logs `exporting to GitHub Actions Cache` then `DONE <s>`. The runs API may leave
   `pull_requests` empty: map runs to PRs by `head_branch` and the PR's open window.

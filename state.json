@@ -1,5 +1,9 @@
 {
   "cells": {
+    "countdown/releases-and-deployment": {
+      "issue": 419,
+      "last_reviewed": "2026-12-05T15:37:38Z"
+    },
     "countdown/tests-and-checks": {
       "issue": 416,
       "last_reviewed": "2026-12-05T15:18:13Z"
@@ -37,10 +41,5 @@
       "last_reviewed": "2026-12-03T02:33:58Z"
     }
   },
-  "checkpoint": {
-    "repo": "nvorkinn/countdown",
-    "since": "2026-12-05T15:26:42Z",
-    "summary": "# Checkpoint: countdown / releases-and-deployment (2026-12-05)\n\n## Done\n- Read playbook, notes (countdown, other repos' releases findings), release.yml, deploy.yml, promote.yml.\n- Path: hand-made GitHub release (`gh release create`/UI, author nvorkinn) creates tag -> release.yml (push tag, +2 s)\n  verify-tag||build-python (~12 s) -> build-image 4x matrix (~45 s, registry cache hits, Build&push 10-17 s)\n  -> publish-image (~18 s, attest) -> release (wheels upload) || deploy (dev) (~45 s). Total median 2.3 min (timings).\n  Prod: promote.yml dispatch -> check -> approve (approve-prod env) -> deploy (prod) ~1.8 min.\n- Merge->release lag (releases API published_at - created_at, 39 releases since 11-14 15:00): min 15 s, median 419 s,\n  p75 1305 s, p90 5361 s, max 8403 s. File work/rel_lag.tsv.\n- OpenBao switch (2271720, 12-01) cut secrets step 19-27 s -> 3 s; dev deploy job ~60 s -> 37-54 s (6 runs since).\n  Summary table's \"Vaultwarden 0.4\" step is stale (pre-switch samples).\n- Promote: 4 runs in 21 days vs 39 releases. Last promote 12-01 17:56 (v2.72.0, 25 min after release). 5 releases since\n  (v2.73-v2.77) not in prod. Promote 43874606150 (11-16) approve waited 821 s queue; others 15-29 s. That run created\n  13:19:05 but check started 13:59:33 (?), duration 3312 s -> investigate.\n- Failure 45026138642 (v2.58.0, 11-22): publish renderer `actions/attest` \"error fetching tlog entry - (404)\" (Sigstore\n  Rekor) = external. Not re-run; v2.58.0 never reached dev, superseded by v2.59.0 5 h later.\n- Reader: deploy.sh pulls by tag (no digest), compose --wait 120 s, no healthchecks, no auto-revert; rollback = promote\n  older tag (README.md:164, promote.yml:6). renderer/deploy/README.md:43 says promote \"marks the release as latest\"\n  (reader claim: promote has no such step; latest moved by release) -> verify.\n\n## Next\n- Attempt-1 logs of re-runs 46167671863 (v2.66.0) and 45903024728 (v2.63.0).\n- Promote 43874606150 timeline; verify README:43 claim; check tag mutability / digest promotion.\n- Skeptic pass, notes, outcome, report.",
-    "theme": "releases-and-deployment"
-  }
+  "checkpoint": null
 }

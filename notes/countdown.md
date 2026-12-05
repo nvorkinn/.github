@@ -12,14 +12,20 @@ CI: `tests.yml` on pull_request and push to main, 8 parallel jobs, no `needs:`, 
 is `snapshots` (pixel goldens in the digest-pinned `dev/snapshots.Dockerfile`, image layers in GHA cache scope
 `snapshots`), then `test` (Redis-backed). `renderer-image`/`providers-image` build the Dockerfiles, smoke-test, and run
 a blocking Trivy scan (the only scan; release/promote don't scan). `lint.yml` (zizmor, hadolint, actionlint,
-shellcheck) is tiny. Global PR Status pattern in place (all-checks waits for Tests, Lint, CodeQL, GHAS). Releases build
-per-arch images with registry cache, deploy dev; `promote.yml` deploys prod after approval. Renovate (shared preset,
+shellcheck) is tiny. Global PR Status pattern in place (all-checks waits for Tests, Lint, CodeQL, GHAS). Releases: tag made by
+hand (`gh release create`, often seconds after a countdown-server release) -> `release.yml` builds per-arch images
+(registry cache), tags by version, attests, deploys dev (~2.3 min). `promote.yml` (dispatch + `approve-prod`) deploys
+prod by the same tag, no rebuild; rollback = promote an older tag. Deploys run from the runner over
+`DOCKER_HOST=ssh://`, pull by tag. The dev host is shared with countdown-server's dev deploy, and both deploys prune
+images at the end. Renovate (shared preset,
 daily grouped PR) since 2026-12-04, replacing Dependabot.
 
 ## Decisions
 
 - Trivy blocks PRs on purpose: `.trivyignore` entries carry `exp:` so an accepted finding "fails CI again" when it
   expires; fixes go in the Dockerfiles (pip removed, `apt-get upgrade`) rather than ignores.
+- Production is promoted by hand, when the owner chooses (promote.yml header): 4 promotes vs 39 releases in 21 days
+  is the design, not a pipeline delay.
 - Snapshot image python base is pinned by digest and kept out of Renovate: a new base can change the goldens' pixels.
 
 ## Rejected ideas
@@ -35,3 +41,7 @@ daily grouped PR) since 2026-12-04, replacing Dependabot.
   `tests/test_render_queue.py` race (3 red runs incl. 1 on main; reproduced 6/40, 0/40 with the timestamp before
   enqueue). PR runs write the snapshot layer cache (mean 24.7 s on input-changing runs, 52/76 PRs run once). Issue:
   tests-and-checks report of 2026-12-05.
+- **releases-and-deployment** (2026-12-05): merge->release median 7 min (hand tags), release 2.3 min, promote 1.8 min
+  + approval. 3 dev-deploy failures (2 here, 1 countdown-server) each at the moment the other repo's deploy pruned
+  images on the shared dev host; countdown-server's `retry_lost_lease` exists but misses the ingest-error variant,
+  countdown has none. OpenBao cut secrets 22-27 s -> 2-3 s. Issue: releases-and-deployment report of 2026-12-05.
