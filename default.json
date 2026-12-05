@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "nvorkinn's shared Renovate base. A repository uses it with `\"extends\": [\"local>nvorkinn/.github\"]` and adds only what is its own (a different schedule, package rules for versions that move by hand). Renovate's defaults apply to everything not set here, release age included.",
+  "extends": ["config:recommended", ":semanticCommits", "schedule:daily"],
+  "timezone": "Europe/London",
+  "separateMajorMinor": false,
+  "packageRules": [
+    {
+      "description": "One PR for the whole repository, `chore(deps): update dependencies`, grouping every manager's updates, major ones included. Security fixes still come as their own PRs, at any time.",
+      "matchPackageNames": ["*"],
+      "groupName": "dependencies",
+      "groupSlug": "dependencies",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "deps"
+    }
+  ]
+}

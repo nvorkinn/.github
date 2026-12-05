@@ -16,6 +16,9 @@ Shared by nvorkinn's repositories:
   target repository. Its state, notes and playbook live on the `reviewer-state` branch, started from `reviewer/seed/`.
   Needs the secrets `APP_ID` and `PRIVATE_KEY` (a GitHub App installed on the reviewed repositories, with read access
   to code, Actions and pull requests and write access to issues) and `CLAUDE_CODE_OAUTH_TOKEN`.
+- `default.json`: the shared Renovate preset. Each repository's Renovate config extends it with
+  `"extends": ["local>nvorkinn/.github"]` and adds only what is its own (a different schedule, versions that move by
+  hand). It sets one daily `chore(deps): update dependencies` PR per repository; everything else is Renovate's default.
 - Linting: `.github/workflows/lint.yml` runs actionlint, zizmor (pedantic), shellcheck, shfmt and ruff on every pull
   request, at versions pinned in `.github/lint-requirements.txt`; the workflow's header has the commands to run them
   locally. Actions are pinned to commit SHAs, and every workflow starts from `permissions: {}`.
