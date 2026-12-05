@@ -32,9 +32,6 @@ on:
       exclude:
         value: ${{ jobs.review.outputs.exclude }}
     secrets:
-      APP_ID:
-        description: The reviewer GitHub App's ID.
-        required: true
       PRIVATE_KEY:
         description: The reviewer GitHub App's private key.
         required: true
@@ -110,7 +107,7 @@ jobs:
         id: app
         if: steps.budget.outputs.go == 'true'
         with:
-          app-id: ${{ secrets.APP_ID }}
+          client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ steps.repos.outputs.names }}
@@ -154,7 +151,7 @@ jobs:
         id: issues
         if: steps.pick.outputs.repo != ''
         with:
-          app-id: ${{ secrets.APP_ID }}
+          client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ steps.target.outputs.name }}
@@ -210,7 +207,7 @@ jobs:
         id: read
         if: steps.pick.outputs.repo != ''
         with:
-          app-id: ${{ secrets.APP_ID }}
+          client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ steps.target.outputs.name }}
