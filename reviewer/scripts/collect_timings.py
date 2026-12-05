@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Samples GitHub Actions timings for the estate reviewer.
 
-    collect_timings.py --config reviewer/config.yml --repos reviewer/repos.yml --out-dir STATE/timings [--repo OWNER/NAME]
+    collect_timings.py --config reviewer/config.yml --repos reviewer/repos.yml --out-dir STATE/timings \
+        [--repo OWNER/NAME]
 
 Facts first, agent second: this script measures, the agent reads. It doesn't keep every run, only what a review
 needs: the current shape of each workflow's CI and whether it changed. History beyond that is the state branch's own
@@ -34,6 +35,7 @@ Category (`ci`, `release`, `other`) is decided per workflow in `classify_workflo
 import argparse
 import base64
 import fnmatch
+import http
 import json
 import os
 import re
@@ -43,7 +45,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import yaml
 
@@ -58,6 +60,7 @@ FAILED = {"failure", "timed_out", "startup_failure"}
 # --------------------------------------------------------------------------
 # API layer (injected in tests)
 # --------------------------------------------------------------------------
+
 
 class GitHubAPI:
     """Minimal GitHub REST client: GET JSON, count calls, respect rate limits."""
@@ -75,14 +78,18 @@ class GitHubAPI:
         url = f"{self.root}/{path.lstrip('/')}"
         if params:
             url += "?" + urllib.parse.urlencode(params)
-        headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
-                   "User-Agent": "estate-reviewer-collect-timings"}
+        headers = {
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "estate-reviewer-collect-timings",
+        }
         if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
         for attempt in range(self.max_retries + 1):
             self.calls += 1
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as resp:
+                request = urllib.request.Request(url, headers=headers)  # noqa: S310 -- always https://api.github.com
+                with urllib.request.urlopen(request, timeout=60) as resp:  # noqa: S310
                     body = json.load(resp)
                     self._pace(resp.headers)
                     return body
@@ -96,7 +103,7 @@ class GitHubAPI:
                 if attempt >= self.max_retries:
                     raise
                 log(f"  network error on {path} ({err}); retrying")
-                self.sleep(2 ** attempt)
+                self.sleep(2**attempt)
         raise RuntimeError(f"giving up on {path}")
 
     def _pace(self, headers):
@@ -117,15 +124,18 @@ class GitHubAPI:
             if err.headers.get("X-RateLimit-Remaining") == "0":
                 reset = int(err.headers.get("X-RateLimit-Reset", "0"))
                 return min(max(reset - time.time(), 0) + 1, self.max_wait_s)
-            return 60 if err.code == 429 else None  # a 403 without rate-limit headers is a real permission error
-        if err.code >= 500:
-            return 2 ** attempt
+            return (
+                60 if err.code == http.HTTPStatus.TOO_MANY_REQUESTS else None
+            )  # a 403 without rate-limit headers is a real permission error
+        if err.code >= http.HTTPStatus.INTERNAL_SERVER_ERROR:
+            return 2**attempt
         return None
 
 
 # --------------------------------------------------------------------------
 # Helpers
 # --------------------------------------------------------------------------
+
 
 def log(msg):
     print(msg, file=sys.stderr, flush=True)
@@ -134,11 +144,11 @@ def log(msg):
 def parse_ts(value):
     if not value:
         return None
-    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
 
 
 def fmt_ts(dt):
-    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return dt.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def seconds_between(start, end):
@@ -171,7 +181,8 @@ def ignored(path, patterns):
 
 # Matched at the start of a word, so "stage" is not "tag" and "images" is "image".
 RELEASE_WORDS = re.compile(
-    r"(?<![a-z])(release|deploy|publish|image|pi-gen|docker|container|tag|ship|cd(?![a-z]))", re.IGNORECASE)
+    r"(?<![a-z])(release|deploy|publish|image|pi-gen|docker|container|tag|ship|cd(?![a-z]))", re.IGNORECASE
+)
 # Follow-up (workflow_run) workflows only count as release on these words.
 STRONG_RELEASE_WORDS = re.compile(r"(?<![a-z])(release|deploy|publish)", re.IGNORECASE)
 
@@ -211,7 +222,7 @@ def followed_workflow_names(api, repo, path, ref):
     try:
         data = api.get(f"repos/{repo}/contents/{urllib.parse.quote(path)}", {"ref": ref})
         doc = yaml.safe_load(base64.b64decode(data.get("content") or "").decode("utf-8")) or {}
-    except (urllib.error.HTTPError, ValueError, yaml.YAMLError):
+    except urllib.error.HTTPError, ValueError, yaml.YAMLError:
         return []
     triggers = doc.get("on", doc.get(True)) if isinstance(doc, dict) else None  # YAML 1.1 reads `on` as true
     workflow_run = triggers.get("workflow_run") if isinstance(triggers, dict) else None
@@ -222,6 +233,7 @@ def followed_workflow_names(api, repo, path, ref):
 # --------------------------------------------------------------------------
 # Record shaping (fixed key order => deterministic output)
 # --------------------------------------------------------------------------
+
 
 def shape_run(raw):
     return {
@@ -243,9 +255,15 @@ def shape_job(raw):
         "completed_at": raw.get("completed_at"),
         "duration_s": seconds_between(raw.get("started_at"), raw.get("completed_at")),
         "queue_s": seconds_between(raw.get("created_at"), raw.get("started_at")),  # waiting for a runner
-        "steps": [{"number": s.get("number"), "name": s.get("name"), "conclusion": s.get("conclusion"),
-                   "duration_s": seconds_between(s.get("started_at"), s.get("completed_at"))}
-                  for s in sorted(raw.get("steps") or [], key=lambda s: s.get("number") or 0)],
+        "steps": [
+            {
+                "number": s.get("number"),
+                "name": s.get("name"),
+                "conclusion": s.get("conclusion"),
+                "duration_s": seconds_between(s.get("started_at"), s.get("completed_at")),
+            }
+            for s in sorted(raw.get("steps") or [], key=lambda s: s.get("number") or 0)
+        ],
     }
 
 
@@ -261,7 +279,7 @@ def daily_stats(runs):
         "successes": sum(r.get("conclusion") == "success" for r in runs),
         "failures": sum(r.get("conclusion") in FAILED for r in runs),
         "reruns": sum((r.get("run_attempt") or 1) > 1 for r in runs),
-        "median_s": None if median is None else int(round(median)),
+        "median_s": None if median is None else round(median),
     }
 
 
@@ -269,20 +287,21 @@ def daily_stats(runs):
 # Collection
 # --------------------------------------------------------------------------
 
+
 def list_runs_created(api, repo, workflow_id, start, end):
     """All runs of a workflow created in [start, end], splitting the range when it holds more than the listing cap."""
     path = f"repos/{repo}/actions/workflows/{workflow_id}/runs"
     created = f"{fmt_ts(start)}..{fmt_ts(end)}"
     runs, page = [], 1
     while True:
-        data = api.get(path, {"created": created, "per_page": PER_PAGE, "page": page,
-                              "exclude_pull_requests": "true"})
+        data = api.get(path, {"created": created, "per_page": PER_PAGE, "page": page, "exclude_pull_requests": "true"})
         total = data.get("total_count", 0)
         if total > SEARCH_CAP and end - start > timedelta(seconds=1):
             middle = start + (end - start) / 2
             middle = middle.replace(microsecond=0)
-            return (list_runs_created(api, repo, workflow_id, start, middle)
-                    + list_runs_created(api, repo, workflow_id, middle + timedelta(seconds=1), end))
+            return list_runs_created(api, repo, workflow_id, start, middle) + list_runs_created(
+                api, repo, workflow_id, middle + timedelta(seconds=1), end
+            )
         batch = data.get("workflow_runs") or []
         runs.extend(batch)
         if len(batch) < PER_PAGE or len(runs) >= min(total, SEARCH_CAP):
@@ -304,8 +323,9 @@ def list_recent_completed(api, repo, workflow_id, context, default_branch, count
 def fetch_jobs(api, repo, run_id):
     jobs, page = [], 1
     while True:
-        data = api.get(f"repos/{repo}/actions/runs/{run_id}/jobs",
-                       {"per_page": PER_PAGE, "page": page, "filter": "latest"})
+        data = api.get(
+            f"repos/{repo}/actions/runs/{run_id}/jobs", {"per_page": PER_PAGE, "page": page, "filter": "latest"}
+        )
         batch = data.get("jobs") or []
         jobs.extend(batch)
         if len(batch) < PER_PAGE or len(jobs) >= data.get("total_count", 0):
@@ -335,7 +355,7 @@ def load_existing(path):
         return None
 
 
-def collect_repo(api, entry, existing, settings, now):
+def collect_repo(api, entry, existing, settings, now):  # noqa: PLR0912, PLR0915 -- one pass over a repository's workflows
     """Return the new timings document for one repos.yml entry. ``settings`` is config.yml's ``timings``."""
     repo = entry["repo"]
     retention_days = int(settings.get("retention_days", 21))
@@ -371,8 +391,11 @@ def collect_repo(api, entry, existing, settings, now):
             for context in ("pull_request", "push"):
                 if 0 < len(by_context[context]) < sample_runs:
                     seen = {r["id"] for r in by_context[context]}
-                    by_context[context] += [r for r in list_recent_completed(
-                        api, repo, wf["id"], context, default_branch, sample_runs) if r["id"] not in seen]
+                    by_context[context] += [
+                        r
+                        for r in list_recent_completed(api, repo, wf["id"], context, default_branch, sample_runs)
+                        if r["id"] not in seen
+                    ]
 
         contexts = {}
         events = set()
@@ -383,14 +406,16 @@ def collect_repo(api, entry, existing, settings, now):
             for run in shaped:
                 prev = recent.get(run["id"])
                 if prev and "jobs" in prev and prev.get("run_attempt") == run["run_attempt"]:
-                    run = dict(run, jobs=prev["jobs"])
-                recent[run["id"]] = run
+                    recent[run["id"]] = dict(run, jobs=prev["jobs"])
+                else:
+                    recent[run["id"]] = run
             recent = sorted(recent.values(), key=newest_first, reverse=True)[:sample_runs]
 
             # Timestamps are fixed-format UTC strings, so they compare as text.
             first_day, start_text = fmt_ts(retention_start)[:10], fmt_ts(start)
-            daily = {day: stats for day, stats in (old_ctx.get("daily") or {}).items()
-                     if first_day <= day < start_text[:10]}
+            daily = {
+                day: stats for day, stats in (old_ctx.get("daily") or {}).items() if first_day <= day < start_text[:10]
+            }
             per_day = {}
             for run in shaped:
                 if (run.get("created_at") or "") >= start_text:
@@ -466,7 +491,7 @@ def main(argv=None, api=None, now=None):
 
     if api is None:
         api = GitHubAPI(os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))
-    now = now or datetime.now(timezone.utc).replace(microsecond=0)
+    now = now or datetime.now(UTC).replace(microsecond=0)
     os.makedirs(args.out_dir, exist_ok=True)
 
     failures = 0
@@ -476,15 +501,17 @@ def main(argv=None, api=None, now=None):
         calls_before, started = api.calls, time.monotonic()
         try:
             doc = collect_repo(api, entry, load_existing(out_path), settings, now)
-        except Exception as err:  # keep going; one bad repo shouldn't stop the night
+        except Exception as err:  # noqa: BLE001 -- keep going; one bad repo shouldn't stop the night
             failures += 1
             log(f"{repo}: FAILED: {err}")
             continue
         write_json(out_path, doc)
         samples = sum(len(c["recent"]) for w in doc["workflows"].values() for c in w["contexts"].values())
-        log(f"{repo}: {len(doc['workflows'])} workflows, {samples} sampled runs, "
+        log(
+            f"{repo}: {len(doc['workflows'])} workflows, {samples} sampled runs, "
             f"{api.calls - calls_before} API calls, {time.monotonic() - started:.1f}s, "
-            f"{os.path.getsize(out_path)} bytes")
+            f"{os.path.getsize(out_path)} bytes"
+        )
     return 1 if failures else 0
 
 

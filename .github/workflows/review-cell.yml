@@ -31,13 +31,25 @@ on:
         value: ${{ jobs.review.outputs.turns_left }}
       exclude:
         value: ${{ jobs.review.outputs.exclude }}
+    secrets:
+      APP_ID:
+        description: The reviewer GitHub App's ID.
+        required: true
+      PRIVATE_KEY:
+        description: The reviewer GitHub App's private key.
+        required: true
+      CLAUDE_CODE_OAUTH_TOKEN:
+        description: The Claude Code OAuth token the review runs with.
+        required: true
 
-permissions:
-  contents: write  # the state branch
+permissions: {}
 
 jobs:
   review:
+    name: Review
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # push the state branch
     timeout-minutes: ${{ inputs.timeout }}
     outputs:
       next: ${{ steps.finish.outputs.next || 'false' }}
@@ -49,16 +61,17 @@ jobs:
     steps:
       # The target repository goes at the workspace root, where the Claude Code Action runs, so the reviewer's own
       # files, the state and the work directory sit beside the workspace instead.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           path: estate
+          persist-credentials: false
       - name: Move the reviewer out of the workspace
         working-directory: .
         run: |
           parent=$(cd .. && pwd)
           mv estate "$parent/estate"
           { echo "ESTATE=$parent/estate"; echo "STATE=$parent/state"; echo "WORK=$parent/work"; } >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.15"
       - run: pip install -r reviewer/requirements.txt
@@ -81,13 +94,28 @@ jobs:
           EOF
           cat "$GITHUB_OUTPUT"
 
-      - uses: actions/create-github-app-token@v3
+      - name: List the reviewed repositories
+        id: repos
+        if: steps.budget.outputs.go == 'true'
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import yaml
+          names = [entry["repo"].split("/", 1)[1] for entry in yaml.safe_load(open("reviewer/repos.yml"))["repos"]]
+          print(f"names={','.join(names)}")
+          EOF
+
+      # Read-only, for the repositories in reviewer/repos.yml: pick_target.py reads their commits and pull requests,
+      # and the chosen one is checked out with it.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
         id: app
         if: steps.budget.outputs.go == 'true'
         with:
           app-id: ${{ secrets.APP_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.repos.outputs.names }}
+          permission-contents: read
+          permission-pull-requests: read
 
       - name: Check out the state branch
         if: steps.budget.outputs.go == 'true'
@@ -107,18 +135,36 @@ jobs:
           python reviewer/scripts/pick_target.py --config reviewer/config.yml --repos reviewer/repos.yml \
             --state-dir "$STATE" "${args[@]}"
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         if: steps.pick.outputs.repo != ''
         with:
           repository: ${{ steps.pick.outputs.repo }}
           token: ${{ steps.app.outputs.token }}
           persist-credentials: false
 
+      - name: Name the chosen repository
+        id: target
+        if: steps.pick.outputs.repo != ''
+        env:
+          REPO: ${{ steps.pick.outputs.repo }}
+        run: echo "name=${REPO#*/}" >> "$GITHUB_OUTPUT"
+
+      # Files the report: issues (and labels) on the chosen repository only.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        id: issues
+        if: steps.pick.outputs.repo != ''
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.target.outputs.name }}
+          permission-issues: write
+
       - name: Find the cell's open issue
         id: issue
         if: steps.pick.outputs.repo != ''
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ steps.issues.outputs.token }}
           REPO: ${{ steps.pick.outputs.repo }}
           THEME: ${{ steps.pick.outputs.theme }}
         run: |
@@ -139,7 +185,7 @@ jobs:
           else
             : > "$WORK/open-issue.md"
           fi
-          { echo "number=$number"; echo "label=$label"; echo "title=$title"; echo "name=${REPO#*/}"; } >> "$GITHUB_OUTPUT"
+          { echo "number=$number"; echo "label=$label"; echo "title=$title"; } >> "$GITHUB_OUTPUT"
 
       - name: Prepare the prompt
         id: prepare
@@ -158,14 +204,14 @@ jobs:
       # The Action runs Claude in auto permission mode, which lets it run commands beyond --allowedTools (it uses gh to
       # read CI logs and PR history), and sets up git and gh with this token. A read-only token for the target alone
       # makes "report only" hold whatever the agent runs.
-      - uses: actions/create-github-app-token@v3
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
         id: read
         if: steps.pick.outputs.repo != ''
         with:
           app-id: ${{ secrets.APP_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-          repositories: ${{ steps.issue.outputs.name }}
+          repositories: ${{ steps.target.outputs.name }}
           permission-contents: read
           permission-actions: read
           permission-issues: read
@@ -177,7 +223,7 @@ jobs:
         # Hitting the turn limit or the timeout fails this step; the finish step below turns that into a checkpoint.
         continue-on-error: true
         timeout-minutes: ${{ fromJSON(steps.budget.outputs.claude_minutes) }}
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19  # v1.0.295
         with:
           prompt: ${{ steps.prepare.outputs.prompt }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -188,7 +234,7 @@ jobs:
         id: finish
         if: always() && steps.pick.outputs.repo != ''
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ steps.issues.outputs.token }}
           STATE_TOKEN: ${{ github.token }}
           REPO: ${{ steps.pick.outputs.repo }}
           THEME: ${{ steps.pick.outputs.theme }}

@@ -1,0 +1,66 @@
+name: Lint
+
+# Lints everything in the repository on every pull request, strictly: reusable workflows and the openbao-secrets action
+# are used by other repositories from @main, so a mistake here breaks them too. Every step runs even when an earlier
+# one fails, so one run reports every problem. To run the same checks locally:
+#
+#   pip install -r .github/lint-requirements.txt
+#   actionlint
+#   zizmor --persona=pedantic .
+#   git ls-files '*.sh' | xargs shellcheck --severity=style
+#   git ls-files '*.sh' | xargs shfmt --diff
+#   ruff check && ruff format --check
+#
+# Settings: .github/zizmor.yml, .shellcheckrc, .editorconfig (shfmt) and pyproject.toml (ruff).
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read  # check out the repository
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Install the linters
+        run: pip install -r .github/lint-requirements.txt
+
+      - name: actionlint (workflows, with shellcheck on their run blocks)
+        if: success() || failure()
+        run: actionlint -color
+
+      - name: zizmor (workflow and action security)
+        if: success() || failure()
+        env:
+          # For its online audits: impostor commits, known-vulnerable actions, ref confusion.
+          GH_TOKEN: ${{ github.token }}
+        run: zizmor --persona=pedantic --format=github .
+
+      - name: shellcheck (shell scripts)
+        if: success() || failure()
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck --severity=style --format=gcc
+
+      - name: shfmt (shell script formatting)
+        if: success() || failure()
+        run: git ls-files -z '*.sh' | xargs -0 shfmt --diff
+
+      - name: ruff check (Python)
+        if: success() || failure()
+        run: ruff check --output-format=github
+
+      - name: ruff format (Python formatting)
+        if: success() || failure()
+        run: ruff format --check --diff

@@ -8,24 +8,27 @@ import tempfile
 import time
 import unittest
 import urllib.error
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
-import collect_timings as ct  # noqa: E402
+import collect_timings as ct
 
-NOW = datetime(2026, 11, 30, 12, 0, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 11, 30, 12, 0, 0, tzinfo=UTC)
 REPO = "nvorkinn/demo"
-SETTINGS = {"retention_days": 21, "sample_runs": 5, "job_detail_runs": 2,
-            "ignore_workflows": [".github/workflows/all-checks.yml", "dynamic/dependabot/*"]}
+SETTINGS = {
+    "retention_days": 21,
+    "sample_runs": 5,
+    "job_detail_runs": 2,
+    "ignore_workflows": [".github/workflows/all-checks.yml", "dynamic/dependabot/*"],
+}
 
 TESTS = {"id": 1, "name": "Tests", "path": ".github/workflows/tests.yml", "state": "active"}
 DEPLOY = {"id": 2, "name": "Deploy", "path": ".github/workflows/deploy.yml", "state": "active"}
 NIGHTLY = {"id": 3, "name": "Nightly", "path": ".github/workflows/nightly.yml", "state": "active"}
 ALL_CHECKS = {"id": 4, "name": "All checks", "path": ".github/workflows/all-checks.yml", "state": "active"}
-DEPENDABOT = {"id": 5, "name": "Dependabot Updates", "path": "dynamic/dependabot/dependabot-updates",
-              "state": "active"}
+DEPENDABOT = {"id": 5, "name": "Dependabot Updates", "path": "dynamic/dependabot/dependabot-updates", "state": "active"}
 REPORT = {"id": 6, "name": "E2E reports", "path": ".github/workflows/e2e-report.yml", "state": "active"}
 OLD = {"id": 7, "name": "Old", "path": ".github/workflows/old.yml", "state": "disabled_manually"}
 
@@ -34,22 +37,60 @@ def ts(dt):
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def make_run(run_id, hours_ago, wf=TESTS, event="pull_request", conclusion="success", duration=600, attempt=1,
-             branch="feature/x", status="completed", now=NOW):
+def make_run(
+    run_id,
+    hours_ago,
+    wf=TESTS,
+    event="pull_request",
+    conclusion="success",
+    duration=600,
+    attempt=1,
+    branch="feature/x",
+    status="completed",
+    now=NOW,
+):
     created = now - timedelta(hours=hours_ago)
-    return {"id": run_id, "workflow_id": wf["id"], "name": wf["name"], "path": wf["path"], "event": event,
-            "head_branch": branch, "head_sha": f"sha{run_id}", "run_attempt": attempt, "status": status,
-            "conclusion": conclusion if status == "completed" else None, "created_at": ts(created),
-            "run_started_at": ts(created), "updated_at": ts(created + timedelta(seconds=duration))}
+    return {
+        "id": run_id,
+        "workflow_id": wf["id"],
+        "name": wf["name"],
+        "path": wf["path"],
+        "event": event,
+        "head_branch": branch,
+        "head_sha": f"sha{run_id}",
+        "run_attempt": attempt,
+        "status": status,
+        "conclusion": conclusion if status == "completed" else None,
+        "created_at": ts(created),
+        "run_started_at": ts(created),
+        "updated_at": ts(created + timedelta(seconds=duration)),
+    }
 
 
 def make_job(run_id):
-    return {"name": f"job-{run_id}", "conclusion": "success", "created_at": "2026-11-30T10:00:00Z",
-            "started_at": "2026-11-30T10:00:04Z", "completed_at": "2026-11-30T10:05:04Z",
-            "steps": [{"number": 2, "name": "test", "conclusion": "success",
-                       "started_at": "2026-11-30T10:00:14Z", "completed_at": "2026-11-30T10:05:00Z"},
-                      {"number": 1, "name": "checkout", "conclusion": "success",
-                       "started_at": "2026-11-30T10:00:04Z", "completed_at": "2026-11-30T10:00:14Z"}]}
+    return {
+        "name": f"job-{run_id}",
+        "conclusion": "success",
+        "created_at": "2026-11-30T10:00:00Z",
+        "started_at": "2026-11-30T10:00:04Z",
+        "completed_at": "2026-11-30T10:05:04Z",
+        "steps": [
+            {
+                "number": 2,
+                "name": "test",
+                "conclusion": "success",
+                "started_at": "2026-11-30T10:00:14Z",
+                "completed_at": "2026-11-30T10:05:00Z",
+            },
+            {
+                "number": 1,
+                "name": "checkout",
+                "conclusion": "success",
+                "started_at": "2026-11-30T10:00:04Z",
+                "completed_at": "2026-11-30T10:00:14Z",
+            },
+        ],
+    }
 
 
 class FakeAPI:
@@ -84,12 +125,12 @@ class FakeAPI:
             if "branch" in params:
                 runs = [r for r in runs if r["head_branch"] == params["branch"]]
             page, per = params.get("page", 1), params["per_page"]
-            visible = runs[:ct.SEARCH_CAP] if "created" in params else runs
-            return {"total_count": len(runs), "workflow_runs": visible[(page - 1) * per: page * per]}
+            visible = runs[: ct.SEARCH_CAP] if "created" in params else runs
+            return {"total_count": len(runs), "workflow_runs": visible[(page - 1) * per : page * per]}
         if path.endswith("/jobs"):
             return {"total_count": 1, "jobs": [make_job(int(path.split("/")[-2]))]}
         if path.startswith(f"{prefix}/contents/"):
-            name = path[len(f"{prefix}/contents/"):]
+            name = path[len(f"{prefix}/contents/") :]
             if name not in self.files:
                 raise urllib.error.HTTPError(path, 404, "Not Found", {}, io.BytesIO())
             return {"content": base64.b64encode(self.files[name].encode()).decode()}
@@ -134,38 +175,48 @@ class ClassifyTest(unittest.TestCase):
     def test_overrides_win(self):
         path = ".github/workflows/deploy.yml"
         self.assertEqual(self.cls(path, "Deploy", ["push"], overrides={"ci": {path}}), "ci")
-        self.assertEqual(self.cls(".github/workflows/t.yml", "T", ["pull_request"],
-                                  overrides={"release": {".github/workflows/t.yml"}}), "release")
+        self.assertEqual(
+            self.cls(
+                ".github/workflows/t.yml", "T", ["pull_request"], overrides={"release": {".github/workflows/t.yml"}}
+            ),
+            "release",
+        )
 
 
 class ShapeTest(unittest.TestCase):
     def test_run_and_job_shape(self):
         run = ct.shape_run(make_run(1, 2, duration=512))
-        self.assertEqual(list(run), ["id", "event", "conclusion", "run_attempt", "created_at", "duration_s",
-                                     "head_sha"])
+        self.assertEqual(
+            list(run), ["id", "event", "conclusion", "run_attempt", "created_at", "duration_s", "head_sha"]
+        )
         self.assertEqual(run["duration_s"], 512)
         job = ct.shape_job(make_job(1))
         self.assertEqual((job["duration_s"], job["queue_s"]), (300, 4))
         self.assertEqual([(s["number"], s["duration_s"]) for s in job["steps"]], [(1, 10), (2, 286)])
 
     def test_daily_stats(self):
-        runs = [ct.shape_run(r) for r in (make_run(1, 1, duration=100), make_run(2, 1, duration=300),
-                                          make_run(3, 1, conclusion="failure"),
-                                          make_run(4, 1, conclusion="cancelled", attempt=2),
-                                          make_run(5, 1, conclusion="timed_out"))]
-        self.assertEqual(ct.daily_stats(runs),
-                         {"runs": 5, "successes": 2, "failures": 2, "reruns": 1, "median_s": 200})
+        runs = [
+            ct.shape_run(r)
+            for r in (
+                make_run(1, 1, duration=100),
+                make_run(2, 1, duration=300),
+                make_run(3, 1, conclusion="failure"),
+                make_run(4, 1, conclusion="cancelled", attempt=2),
+                make_run(5, 1, conclusion="timed_out"),
+            )
+        ]
+        self.assertEqual(ct.daily_stats(runs), {"runs": 5, "successes": 2, "failures": 2, "reruns": 1, "median_s": 200})
         self.assertIsNone(ct.daily_stats([ct.shape_run(make_run(1, 1, conclusion="failure"))])["median_s"])
 
 
 class CollectTest(unittest.TestCase):
     def standard_runs(self):
-        runs = [make_run(i, i * 3) for i in range(1, 13)]                                        # PRs, 3h apart
+        runs = [make_run(i, i * 3) for i in range(1, 13)]  # PRs, 3h apart
         runs += [make_run(100 + i, i * 30, wf=DEPLOY, event="push", branch="main") for i in range(1, 4)]
         runs += [make_run(200 + i, i * 24, wf=NIGHTLY, event="schedule", branch="main") for i in range(1, 3)]
         runs += [make_run(300 + i, i, wf=ALL_CHECKS, event="workflow_run", branch="main") for i in range(1, 9)]
         runs += [make_run(400, 2, wf=DEPENDABOT, event="dynamic", branch="main")]
-        runs += [make_run(500, 24 * 30)]                                                          # past retention
+        runs += [make_run(500, 24 * 30)]  # past retention
         runs += [make_run(600, 0.5, status="in_progress")]
         return runs
 
@@ -178,12 +229,11 @@ class CollectTest(unittest.TestCase):
         self.assertEqual((tests["id"], tests["name"], tests["category"]), (1, "Tests", "ci"))
         self.assertEqual(list(tests["contexts"]), ["pull_request"])
         recent = tests["contexts"]["pull_request"]["recent"]
-        self.assertEqual([r["id"] for r in recent], [1, 2, 3, 4, 5])          # newest first, sample_runs of them
-        self.assertEqual([r["id"] for r in recent if "jobs" in r], [1, 2])   # job_detail_runs successful ones
+        self.assertEqual([r["id"] for r in recent], [1, 2, 3, 4, 5])  # newest first, sample_runs of them
+        self.assertEqual([r["id"] for r in recent if "jobs" in r], [1, 2])  # job_detail_runs successful ones
         daily = tests["contexts"]["pull_request"]["daily"]
-        self.assertEqual(sum(d["runs"] for d in daily.values()), 12)         # the 30-day-old run is past retention
-        self.assertEqual(daily["2026-11-30"], {"runs": 4, "successes": 4, "failures": 0, "reruns": 0,
-                                               "median_s": 600})
+        self.assertEqual(sum(d["runs"] for d in daily.values()), 12)  # the 30-day-old run is past retention
+        self.assertEqual(daily["2026-11-30"], {"runs": 4, "successes": 4, "failures": 0, "reruns": 0, "median_s": 600})
         self.assertEqual(doc["workflows"][DEPLOY["path"]]["category"], "release")
         self.assertEqual(list(doc["workflows"][DEPLOY["path"]]["contexts"]), ["push"])
         self.assertEqual(doc["workflows"][NIGHTLY["path"]]["category"], "other")
@@ -195,7 +245,7 @@ class CollectTest(unittest.TestCase):
         runs = self.standard_runs()
         first = roundtrip(collect(FakeAPI([TESTS, DEPLOY, NIGHTLY], runs)))
         later = NOW + timedelta(days=1)
-        new_runs = runs + [make_run(700, 2, now=later), make_run(701, 1, now=later, conclusion="failure")]
+        new_runs = [*runs, make_run(700, 2, now=later), make_run(701, 1, now=later, conclusion="failure")]
         # An API that no longer has the old runs proves days before the window are carried, not refetched.
         api = FakeAPI([TESTS, DEPLOY, NIGHTLY], [r for r in new_runs if r["created_at"] >= "2026-11-30"])
         second = collect(api, existing=first, now=later)
@@ -206,8 +256,11 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(api.paths("/jobs"), [f"repos/{REPO}/actions/runs/700/jobs"])
         ctx = second["workflows"][TESTS["path"]]["contexts"]["pull_request"]
         self.assertEqual(ctx["daily"]["2026-12-01"]["failures"], 1)
-        old_days = {d: s for d, s in first["workflows"][TESTS["path"]]["contexts"]["pull_request"]["daily"].items()
-                    if d < "2026-11-30"}
+        old_days = {
+            d: s
+            for d, s in first["workflows"][TESTS["path"]]["contexts"]["pull_request"]["daily"].items()
+            if d < "2026-11-30"
+        }
         self.assertTrue(old_days)
         for day, stats in old_days.items():
             self.assertEqual(ctx["daily"][day], stats)
@@ -230,9 +283,10 @@ class CollectTest(unittest.TestCase):
         ctx = doc["workflows"][DEPLOY["path"]]["contexts"]["push"]
         self.assertEqual([r["id"] for r in ctx["recent"]], [50, 1, 2, 3, 4])
         self.assertEqual(list(ctx["daily"]), ["2026-11-30"])
-        self.assertEqual(api.run_listings(DEPLOY)[1],
-                         {"status": "completed", "per_page": 5, "exclude_pull_requests": "true",
-                          "event": "push", "branch": "main"})
+        self.assertEqual(
+            api.run_listings(DEPLOY)[1],
+            {"status": "completed", "per_page": 5, "exclude_pull_requests": "true", "event": "push", "branch": "main"},
+        )
         api2 = FakeAPI([DEPLOY], runs)
         collect(api2, existing=doc, now=NOW + timedelta(hours=1))
         self.assertEqual(len(api2.run_listings(DEPLOY)), 1)
@@ -276,10 +330,17 @@ class CollectTest(unittest.TestCase):
 
     def test_busy_repo_scales(self):
         rng = random.Random(1)
-        runs = [make_run(i, rng.uniform(0, 24 * 20), event=rng.choice(["pull_request", "push", "schedule"]),
-                         branch=rng.choice(["main", "x"]), conclusion=rng.choice(["success", "failure"]),
-                         duration=rng.randrange(60, 900))
-                for i in range(1, 20001)]
+        runs = [
+            make_run(
+                i,
+                rng.uniform(0, 24 * 20),
+                event=rng.choice(["pull_request", "push", "schedule"]),
+                branch=rng.choice(["main", "x"]),
+                conclusion=rng.choice(["success", "failure"]),
+                duration=rng.randrange(60, 900),
+            )
+            for i in range(1, 20001)
+        ]
         started = time.monotonic()
         doc = collect(FakeAPI([TESTS], runs), settings=dict(SETTINGS, sample_runs=40, job_detail_runs=20))
         self.assertLess(time.monotonic() - started, 5.0)

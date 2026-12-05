@@ -7,6 +7,7 @@
 # Run from the .github checkout's root, with GH_TOKEN allowed to push to the state repository.
 set -euo pipefail
 
+: "${GH_TOKEN:?GH_TOKEN must hold a token that can push to the state repository}"
 config() { python -c 'import sys, yaml; print(yaml.safe_load(open("reviewer/config.yml"))["state"][sys.argv[1]])' "$1"; }
 REPO=$(config repo)
 BRANCH=$(config branch)
@@ -17,7 +18,7 @@ case "$1" in
     dir=$2
     # Exit code 2 means the branch doesn't exist; anything else non-zero is a real failure, not an empty state.
     status=0
-    git ls-remote --exit-code --heads "$URL" "$BRANCH" >/dev/null || status=$?
+    git ls-remote --exit-code --heads "$URL" "$BRANCH" > /dev/null || status=$?
     if [ "$status" -eq 0 ]; then
       git clone --quiet --depth 1 --branch "$BRANCH" "$URL" "$dir"
     elif [ "$status" -ne 2 ]; then

@@ -53,13 +53,13 @@ class Handler(BaseHTTPRequestHandler):
         if url.path.startswith("/v1/secret/data/"):
             if self.headers.get("X-Vault-Token") != CLIENT_TOKEN:
                 return self.reply(403, {"errors": ["permission denied"]})
-            path = url.path[len("/v1/secret/data/"):]
+            path = url.path[len("/v1/secret/data/") :]
             if path.startswith(FORBIDDEN_PREFIX):
                 return self.reply(403, {"errors": ["1 error occurred:\n\t* permission denied\n\n"]})
             if path not in SECRETS:
                 return self.reply(404, {"errors": []})
             return self.reply(200, {"data": {"data": SECRETS[path], "metadata": {"version": 1}}})
-        self.reply(404, {"errors": []})
+        return self.reply(404, {"errors": []})
 
     def do_POST(self):
         self.record()
@@ -76,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get("X-Vault-Token") != CLIENT_TOKEN:
                 return self.reply(403, {"errors": ["permission denied"]})
             return self.reply(204)
-        self.reply(404, {"errors": []})
+        return self.reply(404, {"errors": []})
 
 
 server = HTTPServer(("127.0.0.1", 0), Handler)

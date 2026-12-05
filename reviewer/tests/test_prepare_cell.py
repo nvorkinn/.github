@@ -1,13 +1,12 @@
 import json
 import os
-import shlex
 import sys
 import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
-import prepare_cell  # noqa: E402
+import prepare_cell
 
 REVIEWER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -30,16 +29,41 @@ class MainTest(unittest.TestCase):
             state, work, target = (os.path.join(tmp, name) for name in ("state", "work", "target"))
             os.makedirs(state)
             with open(os.path.join(state, "state.json"), "w") as handle:
-                json.dump({"cells": {}, "checkpoint": {"repo": "nvorkinn/x", "theme": "tests-and-checks",
-                                                       "since": "2026-12-01T03:20:00Z", "summary": "Halfway."}},
-                          handle)
+                json.dump(
+                    {
+                        "cells": {},
+                        "checkpoint": {
+                            "repo": "nvorkinn/x",
+                            "theme": "tests-and-checks",
+                            "since": "2026-12-01T03:20:00Z",
+                            "summary": "Halfway.",
+                        },
+                    },
+                    handle,
+                )
             issue = os.path.join(tmp, "issue.md")
             with open(issue, "w") as handle:
                 handle.write("Old report {{REPO}}")
-            argv = ["--config", os.path.join(REVIEWER, "config.yml"), "--reviewer-dir", REVIEWER,
-                    "--state-dir", state, "--work-dir", work, "--target-dir", target,
-                    "--repo", "nvorkinn/x", "--theme", "tests-and-checks", "--turns", "37",
-                    "--open-issue-file", issue]
+            argv = [
+                "--config",
+                os.path.join(REVIEWER, "config.yml"),
+                "--reviewer-dir",
+                REVIEWER,
+                "--state-dir",
+                state,
+                "--work-dir",
+                work,
+                "--target-dir",
+                target,
+                "--repo",
+                "nvorkinn/x",
+                "--theme",
+                "tests-and-checks",
+                "--turns",
+                "37",
+                "--open-issue-file",
+                issue,
+            ]
             self.assertEqual(prepare_cell.main(argv), 0)
 
             with open(os.path.join(work, "prompt.md")) as handle:
