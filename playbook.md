@@ -51,7 +51,10 @@ entries rather than adding.
 - **Merge-to-release lag.** A GitHub release's `created_at` is its tagged commit's date and `published_at` is when it
   was made, so `gh api repos/<r>/releases` plus the main commit list gives the wait for hand-made tags without logs.
 - **Compose `--wait` and one-shot services.** `docker compose up --wait` fails (rc=1, "exited (0)") when any service
-  exits, even with exit 0 and `restart: "no"` (reproduced, compose 5.1.3). Check for one-shot services before
-  proposing it.
+  exits, even with exit 0 and `restart: "no"`, and `docker compose wait <svc>` fails ("no containers") once the
+  container has exited (both reproduced, compose 5.1.3). To check a one-shot service in a deploy, `docker logs --follow
+  <c>` then `docker wait <c>` give its output and exit code whether it is still running or not.
+- **Pruning digest-pinned images.** Images pulled as `repo:tag@sha256:...` list with tag `<none>` but are not
+  dangling (reproduced, Docker 29), so `docker image prune -f` frees nothing; it takes `-a` (countdown-server).
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.

@@ -12,7 +12,9 @@ deploys Katrine's (`media-server`). Secrets come from OpenBao per `secrets-map.j
 tooling: every image is pinned by digest; `maintainerr/configure.py` is stdlib-only in a pinned python image. Renovate
 extends the shared preset since #66. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate, left
 from when the repo sat next to app state. No PR checks: the only workflow is the deploy (category release, 0 hosted
-minutes); `.github/actionlint.yaml` exists but no lint workflow.
+minutes); `.github/actionlint.yaml` exists but no lint workflow. Runtime: every long-running service `unless-stopped`; health checks
+only on gluetun, gluetun-norway (compose) and maintainerr, nrk-fetcher (image). No logging options, limits or alerting
+in the repo; host Docker settings live in server-config/home-stack (not readable by the reviewer's token).
 
 ## Decisions
 
@@ -32,15 +34,21 @@ minutes); `.github/actionlint.yaml` exists but no lint workflow.
 - `docker compose up --wait` in deploy.sh, as countdown-server does (2026-12-05): `maintainerr-config` is one-shot
   (`restart: "no"`) and `--wait` fails on any exited container (rc=1, reproduced with compose 5.1.3), so it needs
   per-service exclusion. No deploy has left an unhealthy container that we know of. Re-raise if one does.
+- Monitoring/alerting service (Uptime Kuma, Gatus, ntfy) or autoheal sidecar (2026-12-05): no such tool in any readable
+  estate repo and no recorded outage; Docker's `unless-stopped` covers crashes. Re-raise if an outage goes unnoticed.
 - Releasing to Katrine's server automatically after a green main deploy: the hand-made tag is the test gate (Decisions).
 
 ## Recent findings
 
+- **runtime-and-observability** (2026-12-05): restart policies fine; `maintainerr-config` (configure.py) is the one
+  silent failure: deploy ends <1 s after it starts (5/5 runs), exit code and log unread; failed once before (#56).
+  `docker compose wait` fails on an already-exited container (rc=1, compose 5.1.3); `docker logs -f` + `docker wait`
+  work. No image prune (digest-pinned images aren't dangling) or log caps in repo; host side unknown. See the
+  runtime-and-observability issue.
 - **structure-and-build-tooling** (2026-12-05): no build path to speed up. The kept `media stack images` group splits
   the preset's single weekly PR in two (no other repo has a group rule; majors were merged 1–5 min after the routine
   PR). Caddy comment copied 8x in docker-compose.yml; homepage kubernetes/proxmox.yaml equal Homepage's skeleton.
   .gitignore allowlist judged not worth changing. See the structure-and-build-tooling issue.
-
 - **tests-and-checks** (2026-12-04): still no PR checks; PRs mergeable at once (#63–#65 open-to-merge 2.6/0.75/0.6
   min). Deploy runs 13–15 s on push, 13–67 s on tags, self-hosted. One deploy failure (run 46702176876, #63), runtime
   only. No change advised; see the tests-and-checks issue.
