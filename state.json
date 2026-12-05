@@ -1,5 +1,9 @@
 {
   "cells": {
+    "countdown-server/releases-and-deployment": {
+      "issue": 690,
+      "last_reviewed": "2026-12-05T16:27:17Z"
+    },
     "countdown-server/tests-and-checks": {
       "issue": 688,
       "last_reviewed": "2026-12-05T16:07:46Z"
@@ -53,10 +57,5 @@
       "last_reviewed": "2026-12-03T02:33:58Z"
     }
   },
-  "checkpoint": {
-    "repo": "nvorkinn/countdown-server",
-    "since": "2026-12-05T16:16:44Z",
-    "summary": "# Checkpoint: countdown-server / releases-and-deployment (2026-12-05)\n\n## Done\n- Read playbook, notes (countdown-server, countdown, media-stack, the-max-mix), timings summary.\n- Read release.yml, promote.yml, deploy-compose.yml, scripts/deploy-context.sh.\n- Path: hand tag push v* (all 20 sampled release runs event=push; dispatch button exists) -> release.yml: tag(3s) ->\n  build x10 per-arch (registry cache) + github-release + deploy-dev (starts with builds, waits for images in registry)\n  -> images join (imagetools). Release median 2.0 min (summary), deploy(dev) job 2.0 min, deploy step 1.4 min.\n- promote.yml dispatch -> check -> approve-prod (wait 13-16 s in 3/4, 273 s once) -> deploy prod 1.8 min. No rebuild,\n  same tags. Rollback = promote older tag (check allows a tag promoted before).\n- Timings: Release 84 runs, 4 failed (all 2026-11-16), reruns: 1 on 11-16, 1 on 12-04 (run 47259528255 attempt 2).\n  Promote 3 runs in window (4 sampled incl 11-14), 0 failed.\n- Summary still shows \"Fetch the secrets from Vaultwarden 0.4 min\" in deploy: OpenBao switch is recent (check commit).\n\n## Next\n- gh: failed release runs 11-16 logs + 12-04 rerun attempt 1 log; classify.\n- merge->tag lag via releases API.\n- deploy step breakdown (wait for images vs pull vs up --wait) from a job log.\n- retry_lost_lease misses \"failed commit on ref ... ingest\" (countdown note) - check.",
-    "theme": "releases-and-deployment"
-  }
+  "checkpoint": null
 }

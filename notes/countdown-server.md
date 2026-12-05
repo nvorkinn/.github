@@ -18,15 +18,28 @@ Renovate). Cloudflare plans on PRs touching infra/cloudflare. Global PR Status i
 Cloudflare, Lint, Claude Code Review, GHAS). Concurrency cancels superseded PR runs. Release uses registry cache,
 not GHA.
 
+Release path: tag made by hand (`gh release create`, 82/84 in 21 days; often within seconds of a countdown release,
+35/84 within 3 min) -> `release.yml` per-arch builds (registry cache) -> `images` join -> `deploy (dev)` (starts with
+the builds, waits for the tag's images, pulls and `up --wait` over `DOCKER_HOST=ssh://`, then `image prune -af`).
+`promote.yml` (dispatch, `approve-prod`) deploys prod by the same tag, no rebuild; rollback = promote an older tag.
+Secrets from OpenBao since e342dff4 (2026-12-01; 21-26 s -> 3-6 s). Dev host shared with countdown's dev deploy.
+The broker's migrations are forward-only; the only pre-migration copy is `data/broker.db.bak-<revision>` (db.py).
+
 ## Decisions
 
 - Trivy blocks PRs; `.trivyignore` entries carry an expiry (tests.yml comment), as in countdown.
+- Production is promoted by hand when the owner chooses (4 promotes vs 84 releases in 21 days): design, not delay.
 - Bump PRs stay red until the server serves what the new contract adds (contract tests); that is the check working.
 
 ## Rejected ideas
 
 ## Recent findings
 
+- **releases-and-deployment** (2026-12-05): merge->release median 2.5 min (hand tags), release ~2.2 min, promote
+  ~2.3 min + approval (13-16 s). Failures: 4 on 11-16 from the change (db-viewer unhealthy x3, missing secret), 1 on
+  12-04 from countdown's prune on the shared host ("failed commit on ref ... ingest", which `retry_lost_lease` doesn't
+  match). Rollback across a migration fails (Alembic CommandError, reproduced) after `_back_up` deleted the only
+  pre-migration copy. Issue: releases-and-deployment report of 2026-12-05.
 - **tests-and-checks** (2026-12-05): PR time-to-green ~1.4 min, set by the broker image job. 93 PR failures in 21
   days are real (bump contract/lockfile, new CVEs, dev work); flakes: clips test (fixed d5c23b1f), one 429 from
   gitlab.com in the LA Metro fetch (no retry). PR runs write buildx cache (broker export median 4 s; cache 10.86 GB,
