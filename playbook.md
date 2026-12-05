@@ -38,5 +38,11 @@ entries rather than adding.
   like a fresh clone without `--recurse-submodules`), `npm ci --ignore-scripts` there (~6 s), then run the README's
   commands and the scheduled checks (`npm audit --package-lock-only`, stale-word checks). This tests the docs and
   today's state without touching the checkout.
+- **Journal priority filters.** systemd logs a service's stdout and stderr both at priority info (measured with
+  `systemd-run`), so `journalctl -p warning` shows none of a program's own errors unless its lines carry `<N>`
+  prefixes. Check this before trusting a status script or alert that filters by priority.
+- **Library behaviour claims.** Reproduce them against the pinned version: `npm install pkg@version` in a scratch dir
+  under the work dir, and a short script in a separate dir that loads it by path. It takes about a minute and is more
+  reliable than the reader or memory.
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.

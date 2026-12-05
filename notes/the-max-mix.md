@@ -45,6 +45,13 @@ CI (`.github/workflows/`):
 - Weekly, not PR checks: `audit.yml`, `stale-words.yml`. `ansible.yml` is gone (last run 2026-11-24); its runs still sit
   in the timings window.
 - Repo is public: hosted-runner minutes are free, so cost here means concurrency, not money.
+- Runtime (Pi): `kiosk.service` (Cage + Chromium via `kiosk-session`, which relaunches Chromium every 1 s) and the
+  user unit `kiosk-server.service` (Node; spawns Soloist), both `Restart=always`, 2 s; no `StartLimit*`, `MemoryMax` or
+  process-level crash handlers, so an uncaught error restarts kiosk-server (and Soloist with it). App heartbeat
+  watchdog restarts a silent Chromium (3 min, backoff to 1 h). `kiosk-health` checks only the boot after an update. HW
+  watchdog 15 s. Journal persistent, 64 MB, on /data; app errors reach it via `POST /log`. Nothing reports off the Pi;
+  `sudo kiosk-status` over SSH/Tailscale is the diagnostic. Node's stdout and stderr both land at journal priority
+  info, so `-p warning` filters show none of them.
 
 ## Decisions
 
@@ -87,3 +94,7 @@ CI (`.github/workflows/`):
   estate. README local setup omits the submodule init (fresh-clone build fails, reproduced); 42 of 347 cspell words
   unused, so the weekly Stale words run (failed 11-30) fails again until pruned; Audit passes `moderate` on today's
   lockfiles (2 low). See the structure-and-build-tooling issue.
+- runtime-and-observability, 2026-12-05: recovery design is sound (restarts, heartbeat watchdog, A/B health check,
+  capped journal); past incidents #822 (HA socket half-open 17 h) and 2ba186a (clock jump) fixed. #822's 30 s ping
+  calls ws `ping()` while still CONNECTING, which throws and kills kiosk-server (reproduced with ws 8.23.1); kiosk-status
+  and README miss the nightly update unit and rollback lines. See the runtime-and-observability issue.
