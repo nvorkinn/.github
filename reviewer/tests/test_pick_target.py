@@ -136,6 +136,13 @@ class ContextRegressionTest(unittest.TestCase):
         found = pick_target.find_regressions(timings, {}, self.SETTINGS, NOW)
         self.assertEqual([(r["context"], r["baseline_s"]) for r in found], [("push", 200)])
 
+    def test_baseline_starts_the_day_after_the_review(self):
+        # Fast runs 3 and 4 days ago, reviewed 3 days ago: the review's own day doesn't count, so no baseline is left.
+        context = self.context({3: self.stats(9, 200), 4: self.stats(9, 200)})
+        self.assertIsNotNone(pick_target.context_regression(context, self.SETTINGS, NOW))
+        reviewed_at = NOW - datetime.timedelta(days=3)
+        self.assertIsNone(pick_target.context_regression(context, self.SETTINGS, NOW, reviewed_at))
+
 
 class PickTest(unittest.TestCase):
     def setUp(self):
@@ -193,7 +200,7 @@ class PickTest(unittest.TestCase):
 
     def test_regression_jumps_the_queue(self):
         self.write_timings(MEDIA, slowed())
-        result = self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3)))
+        result = self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 10)))
         self.assertEqual((result["repo"], result["theme"], result["reason"]), (MEDIA, TESTS, "regression"))
         self.assertAlmostEqual(result["score"], 0.5)
         self.assertIn("tests.yml", result["details"])
@@ -207,29 +214,46 @@ class PickTest(unittest.TestCase):
         result = self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 0.05)))
         self.assertNotEqual(result.get("reason"), "regression")
 
+    def test_review_resets_the_baseline(self):
+        # Slowed 4 days ago and reviewed then; every run since is as slow, so it is the new normal.
+        after_review = [run(days, 300) for days in (3, 2.8, 2, 1.8, 1.5)]
+        self.write_timings(MEDIA, slowed(slow_days=(0.5, 0.3, 0.1)) + after_review)
+        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 4))
+        self.assertNotEqual(self.pick(current)["reason"], "regression")
+        # Slower again than the runs since the review: reviewed again.
+        self.write_timings(MEDIA, slowed(slow=450, slow_days=(0.5, 0.3, 0.1)) + after_review)
+        result = self.pick(current)
+        self.assertEqual((result["repo"], result["theme"], result["reason"]), (MEDIA, TESTS, "regression"))
+
+    def test_review_needs_enough_runs_after_it_for_a_new_baseline(self):
+        # Reviewed 2 days ago, with only 2 runs since before the current ones: nothing to compare with yet.
+        self.write_timings(MEDIA, slowed(slow=450, slow_days=(0.5, 0.3, 0.1)) + [run(d, 300) for d in (1.8, 1.5)])
+        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 2))
+        self.assertNotEqual(self.pick(current)["reason"], "regression")
+
     def test_small_slowdown_failures_and_thin_baseline_are_not_regressions(self):
         self.write_timings(MEDIA, slowed(slow=230))
-        self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3)))["reason"], "regression")
+        self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 10)))["reason"], "regression")
         runs = slowed()
         for entry in runs[-3:]:
             entry["conclusion"] = "failure"
         self.write_timings(MEDIA, runs)
-        self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3)))["reason"], "regression")
+        self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 10)))["reason"], "regression")
         # Baseline runs older than baseline_days don't count.
         self.write_timings(MEDIA, [run(days, 200) for days in range(15, 25)] + [run(d, 300) for d in (1, 0.5, 0.1)])
-        self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3)))["reason"], "regression")
+        self.assertNotEqual(self.pick(reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 10)))["reason"], "regression")
 
     def test_short_workflow_needs_min_increase(self):
         # +50% but only 3 s slower: under min_increase_s.
         self.write_timings(MEDIA, slowed(fast=6, slow=9))
-        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3))
+        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 10))
         self.assertNotEqual(self.pick(current)["reason"], "regression")
         self.config["scoring"]["regression"]["min_increase_s"] = 3
         self.assertEqual(self.pick(current)["reason"], "regression")
 
     def test_release_regression_needs_its_theme_enabled(self):
         self.write_timings(MEDIA, slowed(path=".github/workflows/deploy.yml", category="release"))
-        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3), (MAX_MIX, RELEASES, 3), (MEDIA, RELEASES, 3))
+        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 10), (MAX_MIX, RELEASES, 3), (MEDIA, RELEASES, 10))
         self.assertNotEqual(self.pick(current)["reason"], "regression")
         self.config["themes"][RELEASES]["enabled"] = True
         result = self.pick(current)
@@ -238,7 +262,7 @@ class PickTest(unittest.TestCase):
     def test_repo_override_reclassifies_workflow(self):
         self.config["themes"][RELEASES]["enabled"] = True
         self.write_timings(MEDIA, slowed(path=".github/workflows/deploy.yml", category="other"))
-        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 3), (MAX_MIX, RELEASES, 3), (MEDIA, RELEASES, 3))
+        current = reviewed((MAX_MIX, TESTS, 3), (MEDIA, TESTS, 10), (MAX_MIX, RELEASES, 3), (MEDIA, RELEASES, 10))
         self.assertNotEqual(self.pick(current)["reason"], "regression")
         repos = [{"repo": MAX_MIX}, {"repo": MEDIA, "release_workflows": [".github/workflows/deploy.yml"]}]
         result = self.pick(current, repos=repos)
