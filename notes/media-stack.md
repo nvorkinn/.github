@@ -26,9 +26,17 @@ the deploy (category release, 0 hosted minutes); `.github/actionlint.yaml` exist
 - Estate lint workflow (actionlint + shellcheck) as a PR check (2026-12-04): the one deploy fault since the runner
   move (#63, `grep` exit 1 under pipefail inside a `bash -c` string, fixed by #64 84 s later) passes shellcheck
   0.11.0 (rc=0). Re-raise if workflow or script faults that linters flag reach `main`.
+- `docker compose up --wait` in deploy.sh, as countdown-server does (2026-12-05): `maintainerr-config` is one-shot
+  (`restart: "no"`) and `--wait` fails on any exited container (rc=1, reproduced with compose 5.1.3), so it needs
+  per-service exclusion. No deploy has left an unhealthy container that we know of. Re-raise if one does.
+- Releasing to Katrine's server automatically after a green main deploy: the hand-made tag is the test gate (Decisions).
 
 ## Recent findings
 
 - **tests-and-checks** (2026-12-04): still no PR checks; PRs mergeable at once (#63–#65 open-to-merge 2.6/0.75/0.6
   min). Deploy runs 13–15 s on push, 13–67 s on tags, self-hosted. One deploy failure (run 46702176876, #63), runtime
   only. No change advised; see the tests-and-checks issue.
+- **releases-and-deployment** (2026-12-05): merge -> Nikolai's 12–15 s; tag by hand -> Katrine's 13 s (67 s when
+  pulling 9 images). Merge-to-release median ~19 min over 10 releases, max 57.8 h (v2.12.0, no runtime change). Same
+  commit and digests promoted, no builds. Every deploy recreates homepage, decluttarr, maintainerr-config (per-commit
+  bind-mount dir). Dispatch rollback never run (0 dispatch runs). No change advised; see the releases-and-deployment issue.

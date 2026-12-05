@@ -44,5 +44,10 @@ entries rather than adding.
 - **Library behaviour claims.** Reproduce them against the pinned version: `npm install pkg@version` in a scratch dir
   under the work dir, and a short script in a separate dir that loads it by path. It takes about a minute and is more
   reliable than the reader or memory.
+- **Merge-to-release lag.** A GitHub release's `created_at` is its tagged commit's date and `published_at` is when it
+  was made, so `gh api repos/<r>/releases` plus the main commit list gives the wait for hand-made tags without logs.
+- **Compose `--wait` and one-shot services.** `docker compose up --wait` fails (rc=1, "exited (0)") when any service
+  exits, even with exit 0 and `restart: "no"` (reproduced, compose 5.1.3). Check for one-shot services before
+  proposing it.
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.
