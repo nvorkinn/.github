@@ -1,8 +1,9 @@
 name: Fetch secrets from OpenBao
 description: >-
   Logs in to OpenBao with the job's GitHub OIDC token (JWT auth, as the given role) and writes one <name>.env file per
-  file of the repository's secrets map, for the deploy to stage. Each secret is a key of a KV v2 secret, named in the map
-  as <path>#<key>. The job fails, before anything is deployed, if a path, key or value is missing, empty or unreadable.
+  file of the repository's secrets map, for the deploy to stage. Each secret is a key of a KV v2 secret, named in the
+  map as <path>#<key>. The job fails, before anything is deployed, if a path, key or value is missing, empty or
+  unreadable.
   Needs only curl and jq on the runner.
 
 # Use it from a job of the consumer repository, after actions/checkout (for the map). The job needs the id-token

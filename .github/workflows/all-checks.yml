@@ -98,8 +98,8 @@ jobs:
             done
           }
 
-          # The status check opened on this commit by create-global-pr-status.yml. Fork and Dependabot pull requests have
-          # none, and until that workflow has run there isn't one yet; its own completion runs this again.
+          # The status check opened on this commit by create-global-pr-status.yml. Fork and Dependabot pull requests
+          # have none, and until that workflow has run there isn't one yet; its own completion runs this again.
           check_run=$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=Global%20PR%20Status&filter=latest" \
             --jq '.check_runs | max_by(.id) | .id // empty')
           if [ -z "$check_run" ]; then
@@ -142,4 +142,5 @@ jobs:
           if [ "$APPROVE" = "true" ]; then
             approve || echo "::warning::Couldn't approve the pull request at $SHA."
           fi
-          gh api --method PATCH "repos/$REPO/check-runs/$check_run" -f status=completed -f conclusion=success --jq .conclusion
+          gh api --method PATCH "repos/$REPO/check-runs/$check_run" -f status=completed -f conclusion=success \
+            --jq .conclusion
