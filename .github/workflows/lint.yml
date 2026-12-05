@@ -1,8 +1,8 @@
 name: Lint
 
 # Lints everything in the repository on every pull request, strictly: reusable workflows and the openbao-secrets action
-# are used by other repositories from @main, so a mistake here breaks them too. Every step runs even when an earlier
-# one fails, so one run reports every problem. To run the same checks locally:
+# are used by other repositories, pinned to releases, so a mistake here breaks them at their next bump. Every step runs
+# even when an earlier one fails, so one run reports every problem. To run the same checks locally:
 #
 #   pip install -r .github/lint-requirements.txt
 #   actionlint

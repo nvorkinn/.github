@@ -17,7 +17,7 @@ name: All checks
 #   permissions: { actions: read, checks: write, contents: read, pull-requests: write }
 #   jobs:
 #     all-checks:
-#       uses: nvorkinn/.github/.github/workflows/all-checks.yml@main
+#       uses: nvorkinn/.github/.github/workflows/all-checks.yml@<release commit SHA>  # vX.Y.Z, never main
 #       with:
 #         approve: true  # optional: also approve the pull request when everything passed
 on:
