@@ -1,6 +1,6 @@
 # CI timings: nvorkinn/countdown
 
-Collected 2026-12-05T14:30:33Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-05T14:50:56Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
@@ -12,7 +12,7 @@ Collected 2026-12-05T14:30:33Z; default branch `main`. Durations in minutes, wal
 | GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 103 | 0 | 0.5 | 0.7 | +19% |
 | Lint | `.github/workflows/lint.yml` | ci | push | 68 | 0 | 0.2 | 0.3 | +7% |
 | Tests | `.github/workflows/tests.yml` | ci | push | 68 | 1 | 1.3 | 1.8 | +6% |
-| Release | `.github/workflows/release.yml` | release | other | 38 | 1 | 2.3 | 2.8 | -7% |
+| Release | `.github/workflows/release.yml` | release | other | 39 | 1 | 2.3 | 2.8 | -2% |
 | Promote | `.github/workflows/promote.yml` | release | other | 4 | 0 | 1.8 | 55.2 | too few runs |
 
 ## Daily trend (oldest first, 2026-11-15 to 2026-12-05)
@@ -38,7 +38,7 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
   - median: 1.2 1.1 1.2 . 1.8 . 1.2 1.4 1.6 . . 1.1 1.1 1.2 1.1 1.2 1.2 . 1.3 1.7 1.3
   - failed: 0 1 0 . 0 . 0 0 0 . . 0 0 0 0 0 0 . 0 0 0
 - Release (other)
-  - median: 2.9 2.3 2.3 . 2.4 . 2.5 2.3 2.5 2.2 . 1.2 . 2.3 2.5 2.4 2.5 . 2.3 2.1 2.5
+  - median: 2.9 2.3 2.3 . 2.4 . 2.5 2.3 2.5 2.2 . 1.2 . 2.3 2.5 2.4 2.5 . 2.3 2.1 2.4
   - failed: 0 0 0 . 0 . 0 1 0 0 . 0 . 0 0 0 0 . 0 0 0
 - Promote (other)
   - median: . 1.9 . . . . . . . . . . . . . . 1.7 . . . .

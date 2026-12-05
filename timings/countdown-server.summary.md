@@ -1,6 +1,6 @@
 # CI timings: nvorkinn/countdown-server
 
-Collected 2026-12-05T14:30:33Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-05T14:50:56Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
@@ -13,7 +13,7 @@ Collected 2026-12-05T14:30:33Z; default branch `main`. Durations in minutes, wal
 | Lint | `.github/workflows/lint.yml` | ci | push | 194 | 1 | 0.3 | 0.6 | +21% |
 | Tests | `.github/workflows/tests.yml` | ci | push | 194 | 4 | 1.3 | 1.8 | -3% |
 | Claude Code | `.github/workflows/claude.yml` | other | other | 187 | 0 | 1.0 | 1.3 | too few runs |
-| Release | `.github/workflows/release.yml` | release | other | 83 | 4 | 2.0 | 2.4 | +18% |
+| Release | `.github/workflows/release.yml` | release | other | 84 | 4 | 2.0 | 2.4 | +20% |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 34 | 2 | 0.7 | 0.8 | -34% |
 | CodeQL | `.github/workflows/codeql.yml` | ci | push | 32 | 0 | 1.1 | 1.3 | -14% |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 31 | 0 | 0.3 | 0.4 | -5% |
@@ -161,30 +161,30 @@ Slowest steps of claude: Run Claude Code 0.8 (p90 1.1).
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
 | deploy (dev) / deploy (dev, docker context) | 20 | 2.0 | 2.3 | 2 |
-| build countdown-server (arm64) | 20 | 0.8 | 1.0 | 4 |
 | build countdown-server (amd64) | 20 | 0.8 | 1.1 | 2 |
+| build countdown-server (arm64) | 20 | 0.8 | 1.0 | 4 |
 | build countdown-server-fluent-bit (amd64) | 20 | 0.6 | 0.7 | 2 |
 | build countdown-server-sqlite-web (amd64) | 20 | 0.5 | 0.6 | 2 |
-| build countdown-server-victoria-metrics (amd64) | 20 | 0.5 | 0.6 | 2 |
 | build countdown-server-fluent-bit (arm64) | 20 | 0.5 | 0.6 | 4 |
+| build countdown-server-victoria-metrics (amd64) | 20 | 0.5 | 0.6 | 2 |
 | build countdown-server-victoria-logs (amd64) | 20 | 0.5 | 0.7 | 2 |
 | build countdown-server-caddy (arm64) | 20 | 0.5 | 0.6 | 4 |
 | build countdown-server-victoria-metrics (arm64) | 20 | 0.4 | 0.5 | 4 |
 | build countdown-server-victoria-logs (arm64) | 20 | 0.4 | 0.5 | 4 |
 | image countdown-server | 20 | 0.2 | 0.3 | 2 |
-| image countdown-server-fluent-bit | 20 | 0.2 | 0.3 | 2 |
 | image countdown-server-sqlite-web | 20 | 0.2 | 0.3 | 2 |
 | image countdown-server-victoria-logs | 20 | 0.2 | 0.2 | 2 |
 | image countdown-server-caddy | 20 | 0.2 | 0.2 | 2 |
+| image countdown-server-fluent-bit | 20 | 0.2 | 0.3 | 2 |
 | image countdown-server-victoria-metrics | 20 | 0.2 | 0.2 | 2 |
 | github-release | 20 | 0.1 | 0.1 | 2 |
 | tag | 20 | 0.1 | 0.1 | 2 |
 
-Slowest steps of deploy (dev) / deploy (dev, docker context): Deploy through the host's Docker daemon 1.4 (p90 2.0); Fetch the secrets from Vaultwarden 0.4 (p90 0.4).
-
-Slowest steps of build countdown-server (arm64): Build and push by digest 0.5 (p90 0.6); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.1).
+Slowest steps of deploy (dev) / deploy (dev, docker context): Deploy through the host's Docker daemon 1.4 (p90 2.0); Fetch the secrets from Vaultwarden 0.4 (p90 0.4); Fetch the secrets from OpenBao 0.1 (p90 0.1).
 
 Slowest steps of build countdown-server (amd64): Build and push by digest 0.5 (p90 0.6); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.1).
+
+Slowest steps of build countdown-server (arm64): Build and push by digest 0.5 (p90 0.6); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.1); Pending Debian upgrades 0.1 (p90 0.1).
 
 ### Cloudflare (pull_request, 20 successful runs)
 
