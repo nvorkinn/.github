@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "nvorkinn's shared Renovate base. A repository uses it with `\"extends\": [\"local>nvorkinn/.github\"]` and adds only what is its own (a different schedule, package rules for versions that move by hand). Renovate's defaults apply to everything not set here, release age included.",
+  "description": "nvorkinn's shared Renovate base. A repository uses it pinned to a release, with `\"extends\": [\"github>nvorkinn/.github#vX.Y.Z\"]` (Renovate bumps the tag) and adds only what is its own (a different schedule, package rules for versions that move by hand). Renovate's defaults apply to everything not set here, release age included.",
   "extends": ["config:recommended", ":semanticCommits", "schedule:daily"],
   "timezone": "Europe/London",
   "separateMajorMinor": false,
