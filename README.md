@@ -15,6 +15,9 @@ Shared by nvorkinn's repositories:
   `review-cell.yml` reviews cells with the Claude Code Action while the budget lasts, filing one issue per cell on the
   target repository. Its state, notes and playbook live on the `reviewer-state` branch, started from `reviewer/seed/`.
   Needs the secrets `APP_ID` and `PRIVATE_KEY` (a GitHub App installed on the reviewed repositories, with read access
-  to code and Actions and write access to issues) and `CLAUDE_CODE_OAUTH_TOKEN`.
+  to code, Actions and pull requests and write access to issues) and `CLAUDE_CODE_OAUTH_TOKEN`.
+- Linting: `.github/workflows/lint.yml` runs actionlint, zizmor (pedantic), shellcheck, shfmt and ruff on every pull
+  request, at versions pinned in `.github/lint-requirements.txt`; the workflow's header has the commands to run them
+  locally. Actions are pinned to commit SHAs, and every workflow starts from `permissions: {}`.
 - `.claude/CLAUDE.md`: the global Claude Code instructions, used across these repositories. `~/.claude/CLAUDE.md` is a
   symlink to this file, so edits here apply globally.

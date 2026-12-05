@@ -29,10 +29,16 @@ mount="${MOUNT#/}"
 mount="${mount%/}"
 export_env="${EXPORT_ENV:-false}"
 
-die() { echo "::error::$*" >&2; exit 1; }
+die() {
+  echo "::error::$*" >&2
+  exit 1
+}
 
 lap_start=$SECONDS
-lap() { echo "  $1: $((SECONDS - lap_start))s"; lap_start=$SECONDS; }
+lap() {
+  echo "  $1: $((SECONDS - lap_start))s"
+  lap_start=$SECONDS
+}
 
 umask 077
 tmp="$(mktemp -d)"
@@ -42,7 +48,7 @@ cleanup() {
   if [ -n "$token" ]; then
     local status
     status="$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' -X POST -H @"$tmp/token-header" \
-      "$server/v1/auth/token/revoke-self" 2>/dev/null)" || status="no answer"
+      "$server/v1/auth/token/revoke-self" 2> /dev/null)" || status="no answer"
     case "$status" in
       2??) ;;
       *) echo "::warning::Couldn't revoke the OpenBao token ($status); it expires on its own TTL." >&2 ;;
@@ -60,7 +66,7 @@ curl_status() {
 }
 
 # OpenBao's own error messages from a response body. They describe the request, not secret data.
-errors_of() { jq -r '(.errors? // []) | map(tostring | gsub("\\s+"; " ") | sub(" $"; "")) | join("; ")' "$1" 2>/dev/null || true; }
+errors_of() { jq -r '(.errors? // []) | map(tostring | gsub("\\s+"; " ") | sub(" $"; "")) | join("; ")' "$1" 2> /dev/null || true; }
 
 # The map, checked as a whole before any request: every file a <name>.env, every variable a shell name, every value a
 # <path>#<key> whose path is relative to the mount.
@@ -93,7 +99,7 @@ case "$ACTIONS_ID_TOKEN_REQUEST_URL" in *\?*) sep='&' ;; *) sep='?' ;; esac
 status="$(curl_status "$tmp/oidc.json" -H @"$tmp/oidc-header" "$ACTIONS_ID_TOKEN_REQUEST_URL${sep}audience=$audience")" ||
   die "Couldn't reach GitHub for the job's OIDC token."
 [ "$status" = 200 ] || die "GitHub refused the job's OIDC token: HTTP $status."
-jwt="$(jq -r '.value // empty' "$tmp/oidc.json" 2>/dev/null || true)"
+jwt="$(jq -r '.value // empty' "$tmp/oidc.json" 2> /dev/null || true)"
 [ -n "$jwt" ] || die "GitHub's answer had no OIDC token."
 echo "::add-mask::$jwt"
 

@@ -13,20 +13,24 @@ concurrency:
   group: estate-review
   cancel-in-progress: false
 
-permissions:
-  contents: write  # the state branch
+permissions: {}
 
 jobs:
   setup:
+    name: Collect timings
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # push the state branch
     timeout-minutes: 15
     outputs:
       max_turns: ${{ steps.budget.outputs.max_turns }}
       deadline: ${{ steps.budget.outputs.deadline }}
       timeout: ${{ steps.budget.outputs.timeout }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.15"
       - run: pip install -r reviewer/requirements.txt
@@ -42,12 +46,25 @@ jobs:
           print(f"deadline={int(time.time()) + 60 * budget['job_timeout_minutes']}")
           EOF
 
-      - uses: actions/create-github-app-token@v3
+      - name: List the reviewed repositories
+        id: repos
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import yaml
+          names = [entry["repo"].split("/", 1)[1] for entry in yaml.safe_load(open("reviewer/repos.yml"))["repos"]]
+          print(f"names={','.join(names)}")
+          EOF
+
+      # Read-only, and only for the repositories in reviewer/repos.yml: collect_timings.py reads workflows and runs.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
         id: app
         with:
           app-id: ${{ secrets.APP_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.repos.outputs.names }}
+          permission-actions: read
+          permission-contents: read
 
       - name: Check out the state branch
         env:
@@ -68,9 +85,15 @@ jobs:
         run: reviewer/scripts/state_branch.sh commit "$RUNNER_TEMP/state" "Timings for $(date -u +%F)"
 
   cell-1:
+    name: Review cell 1
     needs: setup
     uses: ./.github/workflows/review-cell.yml
-    secrets: inherit
+    permissions:
+      contents: write  # push the state branch
+    secrets:
+      APP_ID: ${{ secrets.APP_ID }}
+      PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
       turns: ${{ fromJSON(needs.setup.outputs.max_turns) }}
       deadline: ${{ fromJSON(needs.setup.outputs.deadline) }}
@@ -78,10 +101,16 @@ jobs:
       exclude: ""
 
   cell-2:
+    name: Review cell 2
     needs: [ setup, cell-1 ]
     if: needs.cell-1.outputs.next == 'true'
     uses: ./.github/workflows/review-cell.yml
-    secrets: inherit
+    permissions:
+      contents: write  # push the state branch
+    secrets:
+      APP_ID: ${{ secrets.APP_ID }}
+      PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
       turns: ${{ fromJSON(needs.cell-1.outputs.turns_left) }}
       deadline: ${{ fromJSON(needs.setup.outputs.deadline) }}
@@ -89,10 +118,16 @@ jobs:
       exclude: ${{ needs.cell-1.outputs.exclude }}
 
   cell-3:
+    name: Review cell 3
     needs: [ setup, cell-2 ]
     if: needs.cell-2.outputs.next == 'true'
     uses: ./.github/workflows/review-cell.yml
-    secrets: inherit
+    permissions:
+      contents: write  # push the state branch
+    secrets:
+      APP_ID: ${{ secrets.APP_ID }}
+      PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
       turns: ${{ fromJSON(needs.cell-2.outputs.turns_left) }}
       deadline: ${{ fromJSON(needs.setup.outputs.deadline) }}

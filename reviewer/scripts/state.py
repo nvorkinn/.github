@@ -23,17 +23,17 @@ STATE_FILE = "state.json"
 
 
 def now_utc():
-    return datetime.datetime.now(datetime.timezone.utc)
+    return datetime.datetime.now(datetime.UTC)
 
 
 def format_time(moment):
-    return moment.astimezone(datetime.timezone.utc).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return moment.astimezone(datetime.UTC).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def parse_time(text):
     if not text:
         return None
-    return datetime.datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(datetime.timezone.utc)
+    return datetime.datetime.fromisoformat(text).astimezone(datetime.UTC)
 
 
 def repo_name(repo):
@@ -64,9 +64,9 @@ def load(state_dir):
 
 def save(state_dir, state):
     os.makedirs(state_dir, exist_ok=True)
-    handle = tempfile.NamedTemporaryFile("w", dir=state_dir, prefix=".state.", suffix=".json", delete=False,
-                                         encoding="utf-8")
-    with handle:
+    with tempfile.NamedTemporaryFile(
+        "w", dir=state_dir, prefix=".state.", suffix=".json", delete=False, encoding="utf-8"
+    ) as handle:
         json.dump(state, handle, indent=2, sort_keys=True)
         handle.write("\n")
     os.replace(handle.name, os.path.join(state_dir, STATE_FILE))

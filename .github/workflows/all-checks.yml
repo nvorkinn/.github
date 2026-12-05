@@ -21,11 +21,13 @@ name: All checks
 #       with:
 #         approve: true  # optional: also approve the pull request when everything passed
 on:
-  # This repository's own pull requests: when their Create Global PR Status, Reviewer tests or OpenBao secrets tests
-  # run finishes, as a caller's trigger would list its workflows. A caller's trigger is its own, so this one is ignored
-  # when called. It doesn't approve (no `approve` input), and this repository's workflows don't allow it to.
-  workflow_run:
-    workflows: [ Create Global PR Status, Reviewer tests, OpenBao secrets tests ]
+  # This repository's own pull requests: when their Create Global PR Status, Lint, Reviewer tests or OpenBao secrets
+  # tests run finishes, as a caller's trigger would list its workflows. A caller's trigger is its own, so this one is
+  # ignored when called. It doesn't approve (no `approve` input), and this repository's workflows don't allow it to.
+  # Safe despite workflow_run's reputation: nothing from the pull request is checked out or run, only GitHub's API is
+  # read and the check run (and, if asked, the review) written.
+  workflow_run:  # zizmor: ignore[dangerous-triggers]
+    workflows: [ Create Global PR Status, Lint, Reviewer tests, OpenBao secrets tests ]
     types: [ completed ]
   workflow_call:
     inputs:
@@ -37,16 +39,24 @@ on:
         type: boolean
         default: false
 
-permissions:
-  actions: read
-  checks: write
-  contents: read
-  pull-requests: write
+permissions: {}
 
 jobs:
   all-checks:
     name: all-checks
     runs-on: ubuntu-latest
+    # A called workflow can't ask for more than its caller grants, so these can't depend on `approve`; callers grant
+    # exactly this set (see above).
+    permissions:
+      actions: read  # list the commit's workflow runs
+      checks: write  # complete the Global PR Status check run
+      contents: read  # read the commit's check runs
+      pull-requests: write  # zizmor: ignore[excessive-permissions] approve the pull request when `approve` is set
+    # Runs for the same commit settle one at a time; a queued one replaces an older queued one, and the last to run
+    # sees everything that finished before it.
+    concurrency:
+      group: all-checks-${{ github.event.workflow_run.head_sha }}
+      cancel-in-progress: false
     # CodeQL's default setup runs with the event "dynamic".
     if: contains(fromJSON('["pull_request", "dynamic"]'), github.event.workflow_run.event)
     timeout-minutes: 5

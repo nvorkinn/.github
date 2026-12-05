@@ -8,15 +8,16 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from typing import ClassVar
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
-import pick_target  # noqa: E402
-import state  # noqa: E402
+import pick_target
+import state
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CONFIG = pick_target.load_yaml(os.path.join(ROOT, "reviewer", "config.yml"))
-NOW = datetime.datetime(2026, 12, 1, 3, 17, tzinfo=datetime.timezone.utc)
+NOW = datetime.datetime(2026, 12, 1, 3, 17, tzinfo=datetime.UTC)
 MAX_MIX = "nvorkinn/the-max-mix"
 MEDIA = "nvorkinn/media-stack"
 REPOS = [{"repo": MAX_MIX}, {"repo": MEDIA}]
@@ -30,26 +31,43 @@ def ago(days):
 
 def reviewed(*cells):
     """cells: (repo, theme, days ago)."""
-    return {"cells": {state.cell_key(repo, theme): {"last_reviewed": ago(days)} for repo, theme, days in cells},
-            "checkpoint": None}
+    return {
+        "cells": {state.cell_key(repo, theme): {"last_reviewed": ago(days)} for repo, theme, days in cells},
+        "checkpoint": None,
+    }
 
 
 def run(days_ago, duration, path=".github/workflows/tests.yml", category="ci", conclusion="success"):
-    return {"id": int(days_ago * 1000), "workflow": os.path.basename(path), "path": path, "status": "completed",
-            "conclusion": conclusion, "created_at": ago(days_ago), "duration_s": duration, "category": category}
+    return {
+        "id": int(days_ago * 1000),
+        "workflow": os.path.basename(path),
+        "path": path,
+        "status": "completed",
+        "conclusion": conclusion,
+        "created_at": ago(days_ago),
+        "duration_s": duration,
+        "category": category,
+    }
 
 
 def slowed(path=".github/workflows/tests.yml", category="ci", fast=200, slow=300, slow_days=(1, 0.5, 0.1)):
-    return [run(days, fast, path, category) for days in range(2, 10)] + \
-           [run(days, slow, path, category) for days in slow_days]
+    return [run(days, fast, path, category) for days in range(2, 10)] + [
+        run(days, slow, path, category) for days in slow_days
+    ]
 
 
 def sampled(repo, runs):
     """The timings file collect_timings writes, for `runs` (all pull_request runs, recent enough to be sampled)."""
     workflows = {}
     for entry in runs:
-        workflow = workflows.setdefault(entry["path"], {"name": entry["workflow"], "category": entry["category"],
-                                                        "contexts": {"pull_request": {"recent": [], "daily": {}}}})
+        workflow = workflows.setdefault(
+            entry["path"],
+            {
+                "name": entry["workflow"],
+                "category": entry["category"],
+                "contexts": {"pull_request": {"recent": [], "daily": {}}},
+            },
+        )
         context = workflow["contexts"]["pull_request"]
         context["recent"].append({key: entry[key] for key in ("id", "conclusion", "created_at", "duration_s")})
         day = context["daily"].setdefault(entry["created_at"][:10], {"runs": 0, "successes": 0, "durations": []})
@@ -67,11 +85,19 @@ def sampled(repo, runs):
 
 
 class ContextRegressionTest(unittest.TestCase):
-    SETTINGS = {"threshold": 0.2, "min_increase_s": 60, "baseline_days": 14, "current_runs": 3, "min_baseline_runs": 5}
+    SETTINGS: ClassVar[dict] = {
+        "threshold": 0.2,
+        "min_increase_s": 60,
+        "baseline_days": 14,
+        "current_runs": 3,
+        "min_baseline_runs": 5,
+    }
 
     def context(self, daily, current=(300, 300, 300)):
-        recent = [{"id": i, "conclusion": "success", "created_at": ago(0.1 * (i + 1)), "duration_s": duration}
-                  for i, duration in enumerate(current)]
+        recent = [
+            {"id": i, "conclusion": "success", "created_at": ago(0.1 * (i + 1)), "duration_s": duration}
+            for i, duration in enumerate(current)
+        ]
         return {"recent": recent, "daily": {ago(days)[:10]: stats for days, stats in daily.items()}}
 
     def stats(self, successes, median_s):
@@ -80,22 +106,33 @@ class ContextRegressionTest(unittest.TestCase):
     def test_baseline_is_weighted_by_successes_per_day(self):
         # Nine fast runs on one day outweigh one slow day: baseline 200 s, not the 250 s mean of the medians.
         measured = pick_target.context_regression(
-            self.context({3: self.stats(9, 200), 4: self.stats(1, 300)}), self.SETTINGS, NOW)
+            self.context({3: self.stats(9, 200), 4: self.stats(1, 300)}), self.SETTINGS, NOW
+        )
         self.assertEqual(measured["baseline_s"], 200)
         self.assertTrue(measured["regressed"])
 
     def test_baseline_stops_before_the_slow_runs_and_needs_enough_runs(self):
         # Today's daily median includes the slow runs themselves; it must not count.
         measured = pick_target.context_regression(
-            self.context({0: self.stats(20, 300), 2: self.stats(3, 200)}), self.SETTINGS, NOW)
+            self.context({0: self.stats(20, 300), 2: self.stats(3, 200)}), self.SETTINGS, NOW
+        )
         self.assertIsNone(measured)  # only 3 baseline runs
         too_old = self.context({20: self.stats(9, 200)})
         self.assertIsNone(pick_target.context_regression(too_old, self.SETTINGS, NOW))
 
     def test_contexts_are_measured_separately(self):
-        timings = {"workflows": {".github/workflows/tests.yml": {"name": "Tests", "category": "ci", "contexts": {
-            "pull_request": self.context({3: self.stats(9, 300)}),
-            "push": self.context({3: self.stats(9, 200)})}}}}
+        timings = {
+            "workflows": {
+                ".github/workflows/tests.yml": {
+                    "name": "Tests",
+                    "category": "ci",
+                    "contexts": {
+                        "pull_request": self.context({3: self.stats(9, 300)}),
+                        "push": self.context({3: self.stats(9, 200)}),
+                    },
+                }
+            }
+        }
         found = pick_target.find_regressions(timings, {}, self.SETTINGS, NOW)
         self.assertEqual([(r["context"], r["baseline_s"]) for r in found], [("push", 200)])
 
@@ -117,6 +154,7 @@ class PickTest(unittest.TestCase):
         def fetch(repo, since):
             self.activity_calls.append((repo, since))
             return counts.get(repo, 0)
+
         return fetch
 
     def write_timings(self, repo, runs):
@@ -125,8 +163,9 @@ class PickTest(unittest.TestCase):
             json.dump(sampled(repo, runs), handle)
 
     def pick(self, current, excluded=(), counts=None, repos=REPOS):
-        return pick_target.pick(self.config, repos, current, self.dir, excluded,
-                                activity=self.activity(counts or {}), now=NOW)
+        return pick_target.pick(
+            self.config, repos, current, self.dir, excluded, activity=self.activity(counts or {}), now=NOW
+        )
 
     def test_empty_state_picks_first_never_reviewed_without_api_calls(self):
         result = self.pick(state.empty_state())
@@ -230,8 +269,9 @@ class PickTest(unittest.TestCase):
         try:
             stdout = io.StringIO()
             with redirect_stdout(stdout):
-                pick_target.main(["--config", config, "--repos", repos, "--state-dir", self.dir],
-                                 activity=self.activity({}), now=NOW)
+                pick_target.main(
+                    ["--config", config, "--repos", repos, "--state-dir", self.dir], activity=self.activity({}), now=NOW
+                )
         finally:
             del os.environ["GITHUB_OUTPUT"]
         self.assertEqual(json.loads(stdout.getvalue())["repo"], MAX_MIX)

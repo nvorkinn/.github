@@ -1,0 +1,55 @@
+# Lint and format settings for the repository's Python (reviewer/ and the openbao-secrets action's test mock), run by
+# .github/workflows/lint.yml. There is no package here; this file only configures tools.
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"  # The newest ruff knows; the workflows run 3.15.
+src = ["reviewer/scripts", "actions/openbao-secrets/tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",    # pycodestyle
+  "F",         # pyflakes
+  "I",         # isort
+  "B",         # bugbear
+  "BLE",       # blind except
+  "C4",        # comprehensions
+  "DTZ",       # naive datetimes
+  "EXE",       # shebangs
+  "FURB",      # refurb
+  "ISC",       # implicit string concatenation
+  "LOG", "G",  # logging
+  "PERF",      # performance
+  "PIE",
+  "PL",        # pylint
+  "PT",        # pytest-style hygiene that applies to unittest too
+  "RET",       # returns
+  "RSE",       # raise
+  "RUF",
+  "S",         # bandit
+  "SIM",       # simplify
+  "SLF",       # private member access
+  "T10",       # debugger
+  "TID",       # tidy imports
+  "UP",        # pyupgrade
+  "YTT",
+]
+ignore = [
+  "PT009",    # unittest's assert methods are the test style here
+  "PT027",    # likewise assertRaises
+  "PLR0913",  # CLI-shaped functions take their options as arguments
+  "PLR0917",
+  "S603",     # subprocess calls take fixed argument lists, never a shell
+  "S607",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106", "S108", "S311", "PLR2004", "SLF001"]
+
+[tool.ruff.lint.pylint]
+max-branches = 15
+max-returns = 8
+max-statements = 60
+
+[tool.ruff.format]
+line-ending = "lf"

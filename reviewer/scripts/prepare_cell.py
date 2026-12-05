@@ -45,10 +45,10 @@ def render(template, values):
         if start < 0 or end < 0:
             out.append(rest)
             return "".join(out)
-        key = rest[start + 2:end]
+        key = rest[start + 2 : end]
         out.append(rest[:start])
-        out.append(values[key] if key in values else rest[start:end + 2])
-        rest = rest[end + 2:]
+        out.append(values[key] if key in values else rest[start : end + 2])
+        rest = rest[end + 2 :]
 
 
 def reader_agent(source, model):
@@ -81,7 +81,7 @@ def main(argv=None):
         "THEME": args.theme,
         "THEME_PROMPT": read_prompt(os.path.join(args.reviewer_dir, "themes", f"{args.theme}.md")),
         "SKEPTIC_PROMPT": read_prompt(os.path.join(args.reviewer_dir, "prompts", "skeptic.md")),
-        "DATE": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
+        "DATE": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d"),
         "TARGET_DIR": args.target_dir,
         "STATE_DIR": args.state_dir,
         "REVIEWER_DIR": args.reviewer_dir,
@@ -103,20 +103,29 @@ def main(argv=None):
     agents_dir = os.path.join(args.target_dir, ".claude", "agents")
     os.makedirs(agents_dir, exist_ok=True)
     with open(os.path.join(agents_dir, "reader.md"), "w", encoding="utf-8") as handle:
-        handle.write(reader_agent(read_prompt(os.path.join(args.reviewer_dir, "agents", "reader.md")) + "\n",
-                                  models["reader"]))
+        handle.write(
+            reader_agent(read_prompt(os.path.join(args.reviewer_dir, "agents", "reader.md")) + "\n", models["reader"])
+        )
 
     # Pre-approved tools. The Action's auto permission mode can approve more (e.g. read-only gh calls); the GitHub token
     # it gets is read-only, so nothing can be written to GitHub either way.
     claude_args = [
-        "--model", models["main"],
-        "--effort", models["main_effort"],
-        "--max-turns", str(args.turns),
-        "--add-dir", args.state_dir,
-        "--add-dir", args.work_dir,
-        "--add-dir", args.reviewer_dir,
-        "--allowedTools", "Read,Grep,Glob,Write,Edit,Task,Bash(jq *),Bash(gh api *),Bash(gh run *),Bash(gh pr *)",
-        "--disallowedTools", "WebFetch,WebSearch",
+        "--model",
+        models["main"],
+        "--effort",
+        models["main_effort"],
+        "--max-turns",
+        str(args.turns),
+        "--add-dir",
+        args.state_dir,
+        "--add-dir",
+        args.work_dir,
+        "--add-dir",
+        args.reviewer_dir,
+        "--allowedTools",
+        "Read,Grep,Glob,Write,Edit,Task,Bash(jq *),Bash(gh api *),Bash(gh run *),Bash(gh pr *)",
+        "--disallowedTools",
+        "WebFetch,WebSearch",
     ]
     line = shlex.join(claude_args)
     print(line)

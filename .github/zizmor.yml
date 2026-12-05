@@ -1,0 +1,5 @@
+# zizmor (run by .github/workflows/lint.yml with --persona=pedantic). Every other audit is on.
+rules:
+  # Asks for `uses: $/...` for same-repository reusable workflows, which actionlint (and older runners) reject.
+  self-repository:
+    disable: true

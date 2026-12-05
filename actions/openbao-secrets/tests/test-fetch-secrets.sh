@@ -12,11 +12,17 @@ trap '[ -z "$server_pid" ] || kill "$server_pid" 2>/dev/null; rm -rf "$work"' EX
 python3 "$here/mock_openbao.py" "$work/port" "$work/requests.log" &
 server_pid=$!
 disown
-for _ in $(seq 50); do [ -s "$work/port" ] && break; sleep 0.1; done
-[ -s "$work/port" ] || { echo "the mock server didn't start" >&2; exit 1; }
+for _ in $(seq 50); do
+  [ -s "$work/port" ] && break
+  sleep 0.1
+done
+[ -s "$work/port" ] || {
+  echo "the mock server didn't start" >&2
+  exit 1
+}
 port="$(cat "$work/port")"
 
-cat > "$work/map.json" <<'EOF'
+cat > "$work/map.json" << 'EOF'
 {
   "prod": {
     "app.env": {"DB_USER": "app/prod/db#user", "DB_PASSWORD": "app/prod/db#password", "API_KEY": "app/prod/api#key"},
@@ -36,7 +42,10 @@ cat > "$work/map.json" <<'EOF'
 EOF
 
 failures=0
-fail() { echo "FAIL: $current: $*" >&2; failures=$((failures + 1)); }
+fail() {
+  echo "FAIL: $current: $*" >&2
+  failures=$((failures + 1))
+}
 expect_in() { grep -qF -- "$1" "$2" || fail "expected \"$1\" in $(basename "$2")"; }
 expect_not_in() { ! grep -qF -- "$1" "$2" || fail "didn't expect \"$1\" in $(basename "$2")"; }
 
@@ -80,7 +89,7 @@ run prod
 printf 'DB_USER=app\nDB_PASSWORD=db-pass word\nAPI_KEY=api-key-123\n' | diff - "$work/out/app.env" || fail "app.env differs"
 printf 'SMTP_PASSWORD=smtp-secret\n' | diff - "$work/out/mail.env" || fail "mail.env differs"
 [ "$(ls "$work/out")" = "$(printf 'app.env\nmail.env')" ] || fail "unexpected files: $(ls "$work/out")"
-[ "$(stat -c %a "$work/out/app.env" 2>/dev/null || stat -f %Lp "$work/out/app.env")" = 600 ] || fail "app.env isn't 600"
+[ "$(stat -c %a "$work/out/app.env" 2> /dev/null || stat -f %Lp "$work/out/app.env")" = 600 ] || fail "app.env isn't 600"
 [ "$(grep -c 'GET /v1/secret/data/app/prod/db' "$work/requests.log")" = 1 ] || fail "read app/prod/db more than once"
 expect_in "POST /v1/auth/jwt/login" "$work/requests.log"
 expect_revoked
