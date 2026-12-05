@@ -20,6 +20,12 @@ prod by the same tag, no rebuild; rollback = promote an older tag. Deploys run f
 images at the end. Renovate (shared preset,
 daily grouped PR) since 2026-12-04, replacing Dependabot.
 
+Build tooling: one uv.lock for everything, lint tools included (`lint` group; ruff/ty pre-commit hooks are local `uv run
+--frozen`). Images install only the release's wheels (`dev/build_dist.sh`: `uv build` + `uv export` ->
+`pip --require-hashes`, then pip removed). uv itself floats in CI (setup-uv without `version:`), as in every estate
+repo; Python 3.14 is set in ~8 places, by hand on purpose (renovate.json5). `bump-countdown-api.yml` is a near copy
+of the same file in countdown-server (identical bar the path) and the-max-mix (no `uv lock`).
+
 ## Decisions
 
 - Trivy blocks PRs on purpose: `.trivyignore` entries carry `exp:` so an accepted finding "fails CI again" when it
@@ -27,6 +33,7 @@ daily grouped PR) since 2026-12-04, replacing Dependabot.
 - Production is promoted by hand, when the owner chooses (promote.yml header): 4 promotes vs 39 releases in 21 days
   is the design, not a pipeline delay.
 - Snapshot image python base is pinned by digest and kept out of Renovate: a new base can change the goldens' pixels.
+- Images never install from an index, only the release's wheels (README "The store contract").
 
 ## Rejected ideas
 
@@ -41,6 +48,10 @@ daily grouped PR) since 2026-12-04, replacing Dependabot.
   `tests/test_render_queue.py` race (3 red runs incl. 1 on main; reproduced 6/40, 0/40 with the timestamp before
   enqueue). PR runs write the snapshot layer cache (mean 24.7 s on input-changing runs, 52/76 PRs run once). Issue:
   tests-and-checks report of 2026-12-05.
+- **structure-and-build-tooling** (2026-12-05): layout and pins sound; `uv sync --frozen` 0 s median in CI. Every
+  submodule bump PR needs a hand action (27 in 3 weeks; auto-merge enabled a median 0.5 min after opening). Fresh clone
+  without submodule fails `uv sync` (reproduced); pyproject-runner and pyyaml unused. Bump workflow copied in 3 repos,
+  3 hand ports, no drift. Issue: structure-and-build-tooling report of 2026-12-05.
 - **releases-and-deployment** (2026-12-05): merge->release median 7 min (hand tags), release 2.3 min, promote 1.8 min
   + approval. 3 dev-deploy failures (2 here, 1 countdown-server) each at the moment the other repo's deploy pruned
   images on the shared dev host; countdown-server's `retry_lost_lease` exists but misses the ingest-error variant,

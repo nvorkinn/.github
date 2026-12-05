@@ -44,7 +44,9 @@ entries rather than adding.
 - **Checking local setup and scheduled checks.** Copy the checkout without `.git` into the work dir (no submodules,
   like a fresh clone without `--recurse-submodules`), `npm ci --ignore-scripts` there (~6 s), then run the README's
   commands and the scheduled checks (`npm audit --package-lock-only`, stale-word checks). This tests the docs and
-  today's state without touching the checkout.
+  today's state without touching the checkout. For uv repos: `git archive HEAD | tar -x` gives the same fresh copy,
+  and `pip install --target <work>/tools/uv uv` gives uv if the runner lacks it; a uv workspace whose member is a
+  submodule fails `uv sync` at once without it (countdown).
 - **Journal priority filters.** systemd logs a service's stdout and stderr both at priority info (measured with
   `systemd-run`), so `journalctl -p warning` shows none of a program's own errors unless its lines carry `<N>`
   prefixes. Check this before trusting a status script or alert that filters by priority.
@@ -67,5 +69,8 @@ entries rather than adding.
 - **Build-cache cost per run.** `gh api repos/<r>/actions/jobs/<id>/logs --allow-escape-sequences` (without the flag
   gh writes nothing); buildx logs `exporting to GitHub Actions Cache` then `DONE <s>`. The runs API may leave
   `pull_requests` empty: map runs to PRs by `head_branch` and the PR's open window.
+- **Is a bot PR's merge a review or a click?** `gh pr list --json createdAt,mergedAt,autoMergeRequest` (leave out
+  `commits`: with `authors` the query exceeds GraphQL's node limit) gives `autoMergeRequest.enabledAt`; a median of
+  seconds after opening means the owner's action gates nothing the checks don't (countdown's submodule bumps: 0.5 min).
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.
