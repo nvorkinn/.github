@@ -8,15 +8,18 @@ Docker Compose media server (private repo) for two servers. Since #63 (2026-12-0
 self-hosted runner on each server (`.github/scripts/deploy.sh`): push to `main` deploys Nikolai's server, a `v*` tag
 deploys Katrine's (`media-server`). Secrets come from OpenBao per `secrets-map.json` via the shared
 `openbao-secrets` action; per-server values are in `settings/<server>.env`. Doco-CD was removed in #65. `homepage/`,
-`decluttarr/`, `maintainerr/` are app config. Renovate groups image updates weekly. No PR checks: the only workflow is
-the deploy (category release, 0 hosted minutes); `.github/actionlint.yaml` exists but no lint workflow.
+`decluttarr/`, `maintainerr/` are app config, bind-mounted from the per-commit deploy copy. No build and no local
+tooling: every image is pinned by digest; `maintainerr/configure.py` is stdlib-only in a pinned python image. Renovate
+extends the shared preset since #66. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate, left
+from when the repo sat next to app state. No PR checks: the only workflow is the deploy (category release, 0 hosted
+minutes); `.github/actionlint.yaml` exists but no lint workflow.
 
 ## Decisions
 
 - Merging to `main` deploys to Nikolai's server, which is the test server; Katrine's only moves when a tag is pushed
   (README, `deploy.yml` header). This is the repo's test gate instead of CI.
-- Renovate groups minor/patch/digest updates into one weekly PR because each merge restarts services on every server
-  (`renovate.json`).
+- Renovate runs weekly (`before 6am on monday`), not the preset's daily, because each merge restarts services on every
+  server (`renovate.json`). #66 also kept a docker-compose minor/patch/digest group; see structure finding.
 
 ## Rejected ideas
 
@@ -32,6 +35,11 @@ the deploy (category release, 0 hosted minutes); `.github/actionlint.yaml` exist
 - Releasing to Katrine's server automatically after a green main deploy: the hand-made tag is the test gate (Decisions).
 
 ## Recent findings
+
+- **structure-and-build-tooling** (2026-12-05): no build path to speed up. The kept `media stack images` group splits
+  the preset's single weekly PR in two (no other repo has a group rule; majors were merged 1–5 min after the routine
+  PR). Caddy comment copied 8x in docker-compose.yml; homepage kubernetes/proxmox.yaml equal Homepage's skeleton.
+  .gitignore allowlist judged not worth changing. See the structure-and-build-tooling issue.
 
 - **tests-and-checks** (2026-12-04): still no PR checks; PRs mergeable at once (#63–#65 open-to-merge 2.6/0.75/0.6
   min). Deploy runs 13–15 s on push, 13–67 s on tags, self-hosted. One deploy failure (run 46702176876, #63), runtime

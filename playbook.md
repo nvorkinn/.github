@@ -16,6 +16,10 @@ entries rather than adding.
 - **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency
   audits, stale spelling words) run on a schedule and notify the owner instead of blocking PRs.
 
+- **Renovate: the shared preset and nothing else for grouping.** Repos extend `github>nvorkinn/.github#vX.Y.Z`, whose
+  catch-all `dependencies` group makes one PR per run; a repo sets only its schedule and rules for versions that move
+  by hand. A repo-level `groupName` rule splits that PR in two (the-max-mix, countdown-api, openapi-codegen have none).
+
 ## Reviewer methods
 
 - **Finding flakes.** The timings file keeps only a run's latest attempt: Tests successes with `run_attempt > 1`, and
