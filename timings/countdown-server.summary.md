@@ -1,22 +1,22 @@
 # CI timings: nvorkinn/countdown-server
 
-Collected 2026-12-05T15:57:13Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-05T16:17:13Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
 | CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 420 | 0 | 1.1 | 1.4 | -4% |
-| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 379 | 2 | 0.6 | 0.8 | +14% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 347 | 9 | 0.4 | 0.5 | +29% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 347 | 94 | 1.3 | 1.7 | -1% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 194 | 1 | 0.3 | 0.6 | +21% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 194 | 4 | 1.3 | 1.8 | -3% |
-| Claude Code | `.github/workflows/claude.yml` | other | other | 187 | 0 | 1.0 | 1.3 | too few runs |
+| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 380 | 2 | 0.6 | 0.8 | -6% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 348 | 9 | 0.4 | 0.5 | +57% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 348 | 94 | 1.3 | 1.7 | -1% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 195 | 1 | 0.3 | 0.6 | +64% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 195 | 4 | 1.2 | 1.8 | -3% |
+| Claude Code | `.github/workflows/claude.yml` | other | other | 188 | 0 | 1.0 | 1.3 | too few runs |
 | Release | `.github/workflows/release.yml` | release | other | 84 | 4 | 2.0 | 2.4 | +20% |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 34 | 2 | 0.7 | 0.8 | -34% |
-| CodeQL | `.github/workflows/codeql.yml` | ci | push | 32 | 0 | 1.1 | 1.3 | -14% |
-| Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 31 | 0 | 0.3 | 0.4 | -5% |
+| CodeQL | `.github/workflows/codeql.yml` | ci | push | 33 | 0 | 1.1 | 1.3 | -4% |
+| Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 32 | 0 | 0.3 | 0.4 | +0% |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | other | 4 | 0 | 13.2 | 147.4 | too few runs |
 | Promote | `.github/workflows/promote.yml` | release | other | 3 | 0 | 2.4 | 6.4 | too few runs |
 | Tests | `.github/workflows/tests.yml` | ci | other | 1 | 1 | - | - | too few runs |
@@ -87,17 +87,17 @@ Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 0.6 (p
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 7 | 1.4 | 1.6 | 0 |
+| Global PR Status | 7 | 1.4 | 1.5 | 0 |
 | claude-review | 20 | 0.6 | 1.0 | 2 |
 
-Slowest steps of claude-review: Run Claude Code Review 0.5 (p90 0.9).
+Slowest steps of claude-review: Run Claude Code Review 0.4 (p90 0.9).
 
 ### Lint (pull_request, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
 | Global PR Status | 7 | 1.6 | 1.7 | 0 |
-| lint | 20 | 0.3 | 0.3 | 2 |
+| lint | 20 | 0.3 | 0.4 | 2 |
 
 Slowest steps of lint: Run pre-commit 0.1 (p90 0.1).
 
@@ -107,11 +107,11 @@ Slowest steps of lint: Run pre-commit 0.1 (p90 0.1).
 |---|---|---|---|---|
 | Global PR Status | 8 | 1.4 | 1.7 | 0 |
 | test image (broker, ., python -c "import countdown_api.models") | 20 | 1.3 | 1.7 | 2 |
-| test (shard 1) | 20 | 1.0 | 1.1 | 2 |
+| test (shard 1) | 20 | 1.0 | 1.2 | 2 |
 | test (shard 2) | 20 | 0.9 | 1.0 | 2 |
 | test (shard 0) | 20 | 0.9 | 1.0 | 2 |
-| test image (fluent-bit, --dry-run --config /fluent-bit/etc/fluent-bit.yaml) | 20 | 0.7 | 0.8 | 2 |
 | test image (sqlite-web, --help) | 20 | 0.7 | 0.8 | 2 |
+| test image (fluent-bit, --dry-run --config /fluent-bit/etc/fluent-bit.yaml) | 20 | 0.7 | 0.8 | 2 |
 | test image (victoria-metrics, -dryRun) | 20 | 0.6 | 0.7 | 2 |
 | test image (caddy, ubuntu-24.04-arm, docker-proxy --help) | 20 | 0.6 | 0.6 | 4 |
 | ty | 20 | 0.2 | 0.3 | 2 |
@@ -124,7 +124,7 @@ Slowest steps of test (shard 1): Run tests 0.8 (p90 0.9).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| lint | 20 | 0.3 | 0.6 | 2 |
+| lint | 20 | 0.3 | 0.3 | 2 |
 
 Slowest steps of lint: Run pre-commit 0.1 (p90 0.1).
 
@@ -133,20 +133,20 @@ Slowest steps of lint: Run pre-commit 0.1 (p90 0.1).
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
 | test image (broker, ., python -c "import countdown_api.models") | 20 | 1.3 | 1.7 | 2 |
-| test (shard 1) | 20 | 1.0 | 1.1 | 2 |
-| test (shard 0) | 20 | 0.9 | 1.0 | 1 |
+| test (shard 0) | 20 | 1.0 | 1.0 | 1 |
+| test (shard 1) | 20 | 0.9 | 1.1 | 2 |
 | test (shard 2) | 20 | 0.9 | 1.0 | 2 |
 | test image (sqlite-web, --help) | 20 | 0.7 | 0.8 | 2 |
 | test image (fluent-bit, --dry-run --config /fluent-bit/etc/fluent-bit.yaml) | 20 | 0.7 | 0.8 | 2 |
 | test image (victoria-metrics, -dryRun) | 20 | 0.6 | 0.8 | 2 |
-| test image (caddy, ubuntu-24.04-arm, docker-proxy --help) | 20 | 0.5 | 0.7 | 4 |
+| test image (caddy, ubuntu-24.04-arm, docker-proxy --help) | 20 | 0.6 | 0.7 | 4 |
 | ty | 20 | 0.2 | 0.3 | 2 |
 
 Slowest steps of test image (broker, ., python -c "import countdown_api.models"): Build image 0.3 (p90 0.8); Scan image 0.2 (p90 0.2); Start its services 0.2 (p90 0.2); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.2); Check config 0.1 (p90 0.1).
 
-Slowest steps of test (shard 1): Run tests 0.8 (p90 0.8).
-
 Slowest steps of test (shard 0): Run tests 0.7 (p90 0.8).
+
+Slowest steps of test (shard 1): Run tests 0.7 (p90 0.8).
 
 ### Claude Code (other, 3 successful runs)
 
@@ -204,28 +204,28 @@ Slowest steps of plan (prod): Fetch the credentials from Vaultwarden 0.3 (p90 0.
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Analyze (python) | 20 | 1.0 | 1.2 | 2 |
-| Analyze (javascript-typescript) | 20 | 0.9 | 1.1 | 2 |
+| Analyze (python) | 20 | 1.1 | 1.2 | 1 |
+| Analyze (javascript-typescript) | 20 | 0.9 | 1.0 | 2 |
 | Analyze (actions) | 20 | 0.7 | 0.8 | 2 |
 
 Slowest steps of Analyze (python): Run github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 0.7 (p90 0.9); Run github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 0.1 (p90 0.2).
 
 Slowest steps of Analyze (javascript-typescript): Run github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 0.6 (p90 0.7); Run github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 0.2 (p90 0.2).
 
-Slowest steps of Analyze (actions): Run github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 0.4 (p90 0.5); Run github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 0.2 (p90 0.2).
+Slowest steps of Analyze (actions): Run github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 0.4 (p90 0.5); Run github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 0.1 (p90 0.2).
 
 ### Cloudflare (push, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| plan (prod) | 20 | 0.3 | 0.3 | 2 |
-| plan (dev) | 20 | 0.2 | 0.3 | 2 |
+| plan (dev) | 20 | 0.3 | 0.3 | 2 |
+| plan (prod) | 20 | 0.2 | 0.3 | 2 |
 | validate | 20 | 0.2 | 0.2 | 2 |
 | apply | 20 | 0.0 | 0.0 | 0 |
 
-Slowest steps of plan (prod): Plan 0.1 (p90 0.1).
-
 Slowest steps of plan (dev): Plan 0.1 (p90 0.1).
+
+Slowest steps of plan (prod): Plan 0.1 (p90 0.1).
 
 ### Cloudflare (other, 6 successful runs)
 
