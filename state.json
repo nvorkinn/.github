@@ -1,5 +1,9 @@
 {
   "cells": {
+    "countdown/tests-and-checks": {
+      "issue": 416,
+      "last_reviewed": "2026-12-05T15:18:13Z"
+    },
     "media-stack/releases-and-deployment": {
       "issue": 67,
       "last_reviewed": "2026-12-05T14:38:14Z"
@@ -33,10 +37,5 @@
       "last_reviewed": "2026-12-03T02:33:58Z"
     }
   },
-  "checkpoint": {
-    "repo": "nvorkinn/countdown",
-    "since": "2026-12-05T15:09:02Z",
-    "summary": "# Checkpoint: countdown / tests-and-checks (2026-12-05)\n## Done\n- Read playbook, summary, tests.yml/all-checks/create_global_pr_status/lint.yml. No notes file for countdown yet.\n- Global PR Status in place (all-checks workflow_run: Create Global PR Status, Tests, CodeQL, Lint, GHAS).\n- Tests PR: 114 runs, 19 failed (17%); push: 68 runs, 1 failed. Median PR 1.3 min, p90 2.0. Sampled runs all attempt 1.\n- Critical path in Tests PR: snapshots 1.5 med (Build image 0.9, p90 1.2) > test 1.0 > images 0.9. All jobs parallel, no needs.\n- tests.yml has no concurrency group (the-max-mix cancels superseded runs) - check cost.\n## Next\n- Classify the 19 PR failures (gh run view --log-failed). Check reruns in daily. Snapshot build cache bimodality.\n## Findings so far (2026-12-05)\n- 19 PR failures classified (logs in work/logs/<id>.log):\n  - 8 Trivy scan (renderer-image + providers-image both): 45300471628 45303531192 45335943065 45506480399 45883988252 (11-24..11-26; expired .trivyignore entries msgpack/setuptools/urllib3/zlib1g/libzstd1), 46542318951 (12-01, urllib3), 47451415943 47452366188 (12-05, openssl CVEs). All on chore/bump-countdown-api or renovate PRs. Fixes: 8a3ad4d 11-26 19:48 (bump blocked from 11-24 00:51 = ~2.8 d), dc72575 12-01 10:33 (~10.5 h), 4310006 12-05 00:35 (~33 min). No main push ran in those windows (push daily 0 runs 11-24/25).\n  - 3 flaky test tests/test_render_queue.py:309 (`started[-1] >= last_job`): 43806374864 (main push 11-16), 44502952476 (PR 11-19), 47255679300 (PR 12-04). Test file unchanged since 10-26. Suspected race: last_job timestamp taken after enqueue (line ~296).\n  - Rest real code failures (snapshots model_copy, ImportError, ruff E501, contract asserts, missing binable.env in smoke test).\n- Trivy on PRs exists only in countdown + countdown-server (gh search code). Playbook: scheduled checks out of all-checks.\n- Next: try reproduce flake (docker redis + uv), snapshot Build image bimodality, concurrency/cancel cost.\n## More findings\n- Flake REPRODUCED: work/repro/src (copy + api@b8b7598, apt redis-server), 40 runs under 4 busy loops: 6/40 fail at line 309. Moving `last_job[device] = time.monotonic()` before `render_queue.enqueue(...)` (line ~295-296): 0/40.\n- Time to green measured (check-runs API): Global PR Status completes 75-118 s after first check; tracks snapshots (+10-16 s). Analyze(python) 54-72 s, below.\n- snapshots Build image bimodal: 12-27 s vs 52-78 s (PR, 9 fast/11 slow). Slow = head commit changes uv.lock/pyproject/snapshots.Dockerfile/api submodule (inputs changed; legit). Miss cost in 47256923531: export layers 24 s + gha cache write 31.6 s. Cache works as designed -> no change.\n- Repo PUBLIC (minutes free). Overlapping superseded PR runs: 3/114 -> no concurrency rec. GHA cache >=6.6 GB (listing capped at 200).\n## DRAFT\n1. Fix flaky test (measured repro). Gain: removes ~1.6% (3/182 Tests runs) red runs incl. 1 on main.\n2. Trivy vuln scan off PR path -> scheduled + gate at promote/release (playbook pattern); do with countdown-server copy. 8/19 PR failures, blocking bot PRs 33 min..2.8 d. Hypothesis-ish on gain (idle days).\n3. No change: snapshots cache, concurrency, sharding n/a.\n## Next: skeptic pass (reader: where scans run; documented reason for PR scan/expiry), then notes/playbook/outcome/report.\n## Skeptic progress\n- Totals rechecked from daily: PR 114 runs/19 fail/2 reruns; push 68/1/0.\n- PR #375 (bump) open 11-24 00:50 -> merged 11-26 19:50 (2.8 d) vs #373 13 min, #374 79 min; but no other PRs created 11-24..26 and no main pushes -> owner likely idle; block time not attributable to scan alone -> downgrade gain to hypothesis.\n- Waiting on reader: where scans run; documented reason for PR scan/expiry.",
-    "theme": "tests-and-checks"
-  }
+  "checkpoint": null
 }

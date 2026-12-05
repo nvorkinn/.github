@@ -13,6 +13,9 @@ entries rather than adding.
   nvorkinn/the-max-mix.
 - **Post-check work off the required path.** Reports and screenshot uploads run in a separate workflow triggered by
   `workflow_run` after the tests finish (the-max-mix `e2e-publish.yml`), so they never delay the required check.
+- **Main writes caches, PRs only read them.** A PR's cache is restorable only by that PR, and most PRs run once
+  (countdown: 52/76), so a save on a PR run costs time and is rarely read. Buildx `cache-to` on a PR cost 9-42 s
+  on the critical path in countdown; the-max-mix saves `.eslintcache` from main only.
 - **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency
   audits, stale spelling words) run on a schedule and notify the owner instead of blocking PRs.
 
@@ -56,5 +59,8 @@ entries rather than adding.
   <c>` then `docker wait <c>` give its output and exit code whether it is still running or not.
 - **Pruning digest-pinned images.** Images pulled as `repo:tag@sha256:...` list with tag `<none>` but are not
   dangling (reproduced, Docker 29), so `docker image prune -f` frees nothing; it takes `-a` (countdown-server).
+- **Build-cache cost per run.** `gh api repos/<r>/actions/jobs/<id>/logs --allow-escape-sequences` (without the flag
+  gh writes nothing); buildx logs `exporting to GitHub Actions Cache` then `DONE <s>`. The runs API may leave
+  `pull_requests` empty: map runs to PRs by `head_branch` and the PR's open window.
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.

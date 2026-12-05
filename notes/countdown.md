@@ -1,0 +1,37 @@
+# countdown
+
+Memory for the estate reviewer, not documentation. Keep it short; replace stale lines rather than adding.
+
+## What's here and why
+
+Python (uv workspace: `shared/`, `renderer/`, `providers/`) that draws frames for the e-paper screens into Redis;
+`api/` is the countdown-api submodule (store contract), moved by `bump-countdown-api.yml` (branch
+`chore/bump-countdown-api` reused for every bump PR). Public repo, so runner minutes are free.
+
+CI: `tests.yml` on pull_request and push to main, 8 parallel jobs, no `needs:`, no concurrency group. Critical path
+is `snapshots` (pixel goldens in the digest-pinned `dev/snapshots.Dockerfile`, image layers in GHA cache scope
+`snapshots`), then `test` (Redis-backed). `renderer-image`/`providers-image` build the Dockerfiles, smoke-test, and run
+a blocking Trivy scan (the only scan; release/promote don't scan). `lint.yml` (zizmor, hadolint, actionlint,
+shellcheck) is tiny. Global PR Status pattern in place (all-checks waits for Tests, Lint, CodeQL, GHAS). Releases build
+per-arch images with registry cache, deploy dev; `promote.yml` deploys prod after approval. Renovate (shared preset,
+daily grouped PR) since 2026-12-04, replacing Dependabot.
+
+## Decisions
+
+- Trivy blocks PRs on purpose: `.trivyignore` entries carry `exp:` so an accepted finding "fails CI again" when it
+  expires; fixes go in the Dockerfiles (pip removed, `apt-get upgrade`) rather than ignores.
+- Snapshot image python base is pinned by digest and kept out of Renovate: a new base can change the goldens' pixels.
+
+## Rejected ideas
+
+- 2026-12-05 Trivy off the PR path onto a schedule: 8/19 PR failures in 21 days were new CVEs on bot PRs, but the owner
+  fixed them in 26 min when present (longer waits were overnight/idle), the blocking is the recorded design, and
+  release has no scan to take over the gate. Re-raise only if scan failures start costing active waiting time.
+- 2026-12-05 Concurrency group on tests.yml: only 3/114 PR runs overlapped a superseded run, and minutes are free.
+
+## Recent findings
+
+- **tests-and-checks** (2026-12-05): PR time-to-green ~1.3 min median, set by `snapshots`. Flaky
+  `tests/test_render_queue.py` race (3 red runs incl. 1 on main; reproduced 6/40, 0/40 with the timestamp before
+  enqueue). PR runs write the snapshot layer cache (mean 24.7 s on input-changing runs, 52/76 PRs run once). Issue:
+  tests-and-checks report of 2026-12-05.
