@@ -20,6 +20,13 @@ prod by the same tag, no rebuild; rollback = promote an older tag. Deploys run f
 images at the end. Renovate (shared preset,
 daily grouped PR) since 2026-12-04, replacing Dependabot.
 
+Runtime (dev and prod hosts, beside countdown-server and its Redis, host networking): 15 provider containers, 2 render
+workers (mem_limit 512m) and a ticker, all `unless-stopped`, json-file 10m x3, no health checks (as countdown-server's
+own providers). Logs -> countdown-server's Fluent Bit -> VictoriaLogs; workers' OTLP metrics (last_success,
+expired_panels, api.status, problem, queued) -> VictoriaMetrics, "Screens" dashboard in countdown-server. No alert rules
+in any readable repo. Every HTTP call has a timeout; Redis loss is retried (workers back off 1-30 s); a render past 20 s
+kills the worker (faulthandler) and compose restarts it.
+
 Build tooling: one uv.lock for everything, lint tools included (`lint` group; ruff/ty pre-commit hooks are local `uv run
 --frozen`). Images install only the release's wheels (`dev/build_dist.sh`: `uv build` + `uv export` ->
 `pip --require-hashes`, then pip removed). uv itself floats in CI (setup-uv without `version:`), as in every estate
@@ -40,6 +47,10 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
 - 2026-12-05 Trivy off the PR path onto a schedule: 8/19 PR failures in 21 days were new CVEs on bot PRs, but the owner
   fixed them in 26 min when present (longer waits were overnight/idle), the blocking is the recorded design, and
   release has no scan to take over the gate. Re-raise only if scan failures start costing active waiting time.
+- 2026-12-05 Push alerting (vmalert rules on the pool's `problem`/`last_success` metrics): no recorded outage or
+  incident PR, and the estate has no alerting tool (media-stack rejected one too). Re-raise if an outage is noticed late.
+- 2026-12-05 Capping the render queue: the enqueue flag's TTL equals the tick (60 s), so jobs pile up only while no
+  worker drains and the ticker runs; workers restart on their own and the script is countdown-api's contract.
 - 2026-12-05 Concurrency group on tests.yml: only 3/114 PR runs overlapped a superseded run, and minutes are free.
 
 ## Recent findings
@@ -52,6 +63,10 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
   submodule bump PR needs a hand action (27 in 3 weeks; auto-merge enabled a median 0.5 min after opening). Fresh clone
   without submodule fails `uv sync` (reproduced); pyproject-runner and pyyaml unused. Bump workflow copied in 3 repos,
   3 hand ports, no drift. Issue: structure-and-build-tooling report of 2026-12-05.
+- **runtime-and-observability** (2026-12-05): no change needed. Timeouts on every HTTP call, bounded retries with
+  backoff, Redis loss retried, restarts by compose, metrics and dashboard exist; no incident PRs. Deploy's `--wait`
+  sees containers "Up 1-2 s" only (run 47531837452). Gaps are push alerting (none estate-wide) and two overclaiming
+  comments (runner.py:9, http_session.py:17). Issue: runtime-and-observability report of 2026-12-05 (closed).
 - **releases-and-deployment** (2026-12-05): merge->release median 7 min (hand tags), release 2.3 min, promote 1.8 min
   + approval. 3 dev-deploy failures (2 here, 1 countdown-server) each at the moment the other repo's deploy pruned
   images on the shared dev host; countdown-server's `retry_lost_lease` exists but misses the ingest-error variant,
