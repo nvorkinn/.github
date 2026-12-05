@@ -9,7 +9,7 @@ rules:
     max: 120
   truthy:
     # GitHub Actions' `on:` key is a string key, not a boolean, so only values are checked.
-    allowed-values: ['true', 'false']
+    allowed-values: [ 'true', 'false' ]
     check-keys: false
   comments:
     min-spaces-from-content: 1
