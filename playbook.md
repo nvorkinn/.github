@@ -23,6 +23,13 @@ entries rather than adding.
 - **Renovate: the shared preset and nothing else for grouping.** Repos extend `github>nvorkinn/.github#vX.Y.Z`, whose
   catch-all `dependencies` group makes one PR per run; a repo sets only its schedule and rules for versions that move
   by hand. A repo-level `groupName` rule splits that PR in two (the-max-mix, countdown-api, openapi-codegen have none).
+- **Renovate and uv.** The pep621 manager detected none of the dependencies without a version constraint (the
+  Dependency Dashboards list only `python`), so with unconstrained `pyproject.toml` deps (countdown,
+  countdown-server) only security fixes touch uv.lock: no routine Python updates since Dependabot left (2026-12-04).
+  A uv source in a submodule needs `cloneSubmodules: true` or `uv lock` fails (countdown has it and got the filelock
+  fix; countdown-server's failed). Check the Dashboard's detected pep621 entries and Repository Problems, not just PRs.
+- **`uv sync --no-dev` drops only `dev`.** With `default-groups` naming more groups (lint), an image install needs
+  `--no-default-groups`; countdown-server's broker image carried the lint tools (+34 MB compressed per arch).
 
 ## Reviewer methods
 
@@ -85,5 +92,8 @@ entries rather than adding.
 - **Cache pressure.** `gh api repos/<r>/actions/cache/usage` plus the oldest `last_accessed_at` in
   `actions/caches`: an oldest access well under 7 days means size eviction. Before calling it harmful, look for misses
   in step times (bimodal build or install steps); countdown-server at 10.9 GB showed none.
+- **What an image carries, over time.** `docker buildx imagetools inspect <img>:<tag> --raw` (index, then per-arch
+  manifest) gives compressed layer sizes; `--format '{{json .Image}}'` gives history to find a step's layer. Comparing
+  the releases either side of a commit dates a size change without builds.
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.

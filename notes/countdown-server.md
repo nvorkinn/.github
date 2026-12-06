@@ -25,8 +25,14 @@ the builds, waits for the tag's images, pulls and `up --wait` over `DOCKER_HOST=
 Secrets from OpenBao since e342dff4 (2026-12-01; 21-26 s -> 3-6 s). Dev host shared with countdown's dev deploy.
 The broker's migrations are forward-only; the only pre-migration copy is `data/broker.db.bak-<revision>` (db.py).
 
+Build tooling: one uv.lock (`default-groups = ["dev", "lint"]`, lint tools run from it via local pre-commit hooks;
+Biome from package-lock.json, runner's preinstalled Node). Python 3.14 set by hand in ~6 places (renovate.json5).
+Renovate (shared preset v1.9.0, no group rules) replaced Dependabot 2026-12-04 (#658); no `cloneSubmodules`, unlike
+countdown. CI's Redis is a `REDIS_IMAGE` env in tests.yml, separate from compose's. tflint hook exists only locally.
+
 ## Decisions
 
+- Python's minor/major moves by hand with .python-version (renovate.json5): untested versions can lack wheels.
 - Trivy blocks PRs; `.trivyignore` entries carry an expiry (tests.yml comment), as in countdown.
 - Production is promoted by hand when the owner chooses (4 promotes vs 84 releases in 21 days): design, not delay.
 - Bump PRs stay red until the server serves what the new contract adds (contract tests); that is the check working.
@@ -44,3 +50,8 @@ The broker's migrations are forward-only; the only pre-migration copy is `data/b
   days are real (bump contract/lockfile, new CVEs, dev work); flakes: clips test (fixed d5c23b1f), one 429 from
   gitlab.com in the LA Metro fetch (no retry). PR runs write buildx cache (broker export median 4 s; cache 10.86 GB,
   PR refs 5.64 GB). Issue: tests-and-checks report of 2026-12-05.
+- **structure-and-build-tooling** (2026-12-06): Renovate has updated no Python dependency since replacing
+  Dependabot: pep621 detects none of the unconstrained deps, and the filelock security fix failed ("artifact update
+  failed"; `uv lock` needs the submodule, countdown has `cloneSubmodules: true`). Broker image ships the `lint` group
+  (`--no-dev` keeps default group `lint`; +34 MB compressed per arch since v3.77.0). tests.yml Redis 8.10 vs compose
+  8.12; tflint never in CI. Issue: structure-and-build-tooling report of 2026-12-06.
