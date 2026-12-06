@@ -222,7 +222,7 @@ jobs:
         # Hitting the turn limit or the timeout fails this step; the finish step below turns that into a checkpoint.
         continue-on-error: true
         timeout-minutes: ${{ fromJSON(steps.budget.outputs.claude_minutes) }}
-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19  # v1.0.295
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f  # v1.0.296
         with:
           prompt: ${{ steps.prepare.outputs.prompt }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
