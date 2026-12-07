@@ -82,13 +82,15 @@ entries rather than adding.
 - **Build-cache cost per run.** `gh api repos/<r>/actions/jobs/<id>/logs --allow-escape-sequences` (without the flag
   gh writes nothing); buildx logs `exporting to GitHub Actions Cache` then `DONE <s>`. The runs API may leave
   `pull_requests` empty: map runs to PRs by `head_branch` and the PR's open window.
+- **When was a setting ever on?** In a shallow checkout, `gh api repos/<r>/commits?path=<file>` then
+  `contents/<file>?ref=<sha>` per commit gives a value's history (countdown-server's header tracer: on only 2026-10-13).
 - **Is a bot PR's merge a review or a click?** `gh pr list --json createdAt,mergedAt,autoMergeRequest` (leave out
   `commits`: with `authors` the query exceeds GraphQL's node limit) gives `autoMergeRequest.enabledAt`; a median of
   seconds after opening means the owner's action gates nothing the checks don't (countdown's submodule bumps: 0.5 min).
 - **Where the estate's telemetry goes.** countdown-server runs Fluent Bit (tails every container's json-file log on its
   host, OTLP on 127.0.0.1:4318), VictoriaLogs and VictoriaMetrics (vmui dashboards in `victoria-metrics/dashboards`);
   countdown's pool exports metrics there. No alert rules (vmalert or other) in any readable repo, so "who learns it's
-  down" is answered by dashboards only; check before proposing a new tool (rejected in media-stack, countdown).
+  down" is answered by dashboards only; check before proposing a new tool (rejected in media-stack, countdown, countdown-server).
 - **Cache pressure.** `gh api repos/<r>/actions/cache/usage` plus the oldest `last_accessed_at` in
   `actions/caches`: an oldest access well under 7 days means size eviction. Before calling it harmful, look for misses
   in step times (bimodal build or install steps); countdown-server at 10.9 GB showed none.

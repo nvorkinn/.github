@@ -25,6 +25,11 @@ the builds, waits for the tag's images, pulls and `up --wait` over `DOCKER_HOST=
 Secrets from OpenBao since e342dff4 (2026-12-01; 21-26 s -> 3-6 s). Dev host shared with countdown's dev deploy.
 The broker's migrations are forward-only; the only pre-migration copy is `data/broker.db.bak-<revision>` (db.py).
 
+Runtime: compose runs the broker (1 gunicorn gthread worker, 32 threads; healthcheck = DB query) and six providers on
+the same image, all on `broker/providers/loop.py` (cycle errors logged, next tick retries; no healthcheck, by design:
+stale data expires and shows as "Not available" on the screens dashboard). CI's `check_image_starts.py` starts every
+service on the image. Logs json-file 10m x3 -> Fluent Bit -> VictoriaLogs (1 week); no alert rules.
+
 Build tooling: one uv.lock (`default-groups = ["dev", "lint"]`, lint tools run from it via local pre-commit hooks;
 Biome from package-lock.json, runner's preinstalled Node). Python 3.14 set by hand in ~6 places (renovate.json5).
 Renovate (shared preset v1.9.0, no group rules) replaced Dependabot 2026-12-04 (#658); no `cloneSubmodules`, unlike
@@ -38,6 +43,9 @@ countdown. CI's Redis is a `REDIS_IMAGE` env in tests.yml, separate from compose
 - Bump PRs stay red until the server serves what the new contract adds (contract tests); that is the check working.
 
 ## Rejected ideas
+
+- 2026-12-07 Push alerting / an uptime monitor for the broker: none in the estate (playbook); no incident here went
+  unnoticed for lack of one. Re-raise only with an outage found late.
 
 ## Recent findings
 
@@ -55,3 +63,7 @@ countdown. CI's Redis is a `REDIS_IMAGE` env in tests.yml, separate from compose
   failed"; `uv lock` needs the submodule, countdown has `cloneSubmodules: true`). Broker image ships the `lint` group
   (`--no-dev` keeps default group `lint`; +34 MB compressed per arch since v3.77.0). tests.yml Redis 8.10 vs compose
   8.12; tflint never in CI. Issue: structure-and-build-tooling report of 2026-12-06.
+- **runtime-and-observability** (2026-12-07): no change needed. Every outbound call has a timeout, failures are logged
+  and retried next cycle, start-up is checked in CI and by `up --wait`; Release 63/63 green in 21 days. Only nit: the
+  `LOG_REQUEST_HEADERS` tracer logs query strings (one-time codes) and Remote-Email when on; off since 2026-10-13.
+  Issue: runtime-and-observability report of 2026-12-07 (closed).
