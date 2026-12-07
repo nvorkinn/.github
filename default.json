@@ -4,6 +4,13 @@
   "extends": ["config:recommended", ":semanticCommits", "schedule:daily"],
   "timezone": "Europe/London",
   "separateMajorMinor": false,
+  "pep621": {
+    "description": "Weekly lock file maintenance for Python projects (`uv lock --upgrade`, as its own `Lock file maintenance` PR). Their pyproject.toml lists dependencies without versions, so Renovate has nothing to bump there and uv.lock would otherwise move only for security fixes. Set on the pep621 manager only, so npm, Terraform and the other managers keep their default (off).",
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": ["* 0-3 * * 1"]
+    }
+  },
   "packageRules": [
     {
       "description": "One PR for the whole repository, `chore(deps): update dependencies`, grouping every manager's updates, major ones included. Security fixes still come as their own PRs, at any time.",

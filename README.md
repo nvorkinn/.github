@@ -19,9 +19,11 @@ Shared by nvorkinn's repositories:
   `PRIVATE_KEY`. Also needs the secret `CLAUDE_CODE_OAUTH_TOKEN`.
 - `default.json`: the shared Renovate preset. Each repository's Renovate config extends it, pinned to a release, with
   `"extends": ["github>nvorkinn/.github#vX.Y.Z"]`, and adds only what is its own (a different schedule, versions that
-  move by hand). It sets one daily `chore(deps): update dependencies` PR per repository; everything else is Renovate's
-  default. Renovate bumps the `#vX.Y.Z` when a new release comes out (its `renovate-config-presets` manager, which
-  handles `github>` presets but not `local>`).
+  move by hand). It sets one daily `chore(deps): update dependencies` PR per repository, plus a weekly `Lock file
+  maintenance` PR (Monday before 4am) for Python projects (the `pep621` manager only), which runs `uv lock --upgrade`
+  because their `pyproject.toml` lists dependencies without versions. Everything else is Renovate's default. Renovate
+  bumps the `#vX.Y.Z` when a new release comes out (its `renovate-config-presets` manager, which handles `github>`
+  presets but not `local>`).
 - Using anything here from another repository: refer to a release, never `main`. Workflows and the action are pinned
   to the release's commit SHA with the tag as a comment (`@<sha> # vX.Y.Z`), the Renovate preset to the tag. Renovate
   proposes the next release in each repository.
