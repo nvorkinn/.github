@@ -38,7 +38,8 @@ entries rather than adding.
   test; `gh api repos/<r>/commits?path=<test>` shows whether it was fixed since.
 - **Failures that aren't the code.** Grep failed logs (`gh run view --log-failed`) for `curl: (` before calling a red
   run a flake or a real failure. GitHub release downloads have failed with non-standard codes (618), which plain
-  `curl --retry` doesn't retry; `--retry-all-errors` does.
+  `curl --retry` doesn't retry; `--retry-all-errors` does. Better still, cache pinned binaries on a key naming their
+  versions so most runs download nothing (the-max-mix `lint.yml`, 6a7f49d1: 0 downloads in 39 sampled runs).
 - **Regression flags.** The timings "Latest" column compares against a 14-day baseline, so a step deliberately added to a
   workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
 - **Hidden first errors.** `cmd > /dev/null 2>&1 || fallback` logs only the fallback's error. Don't classify such a

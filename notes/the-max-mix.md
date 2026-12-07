@@ -14,7 +14,8 @@ Build tooling: npm workspaces = `web` only. `server/` has its own package.json +
 `npm ci --omit=dev` a self-contained server for the Pi; the root re-lists the server's packages so tests and tsc run
 from the root, and `scripts/check-version-ranges.ts` (lint:package-json) fails if the two disagree. Node: `.nvmrc` (24)
 feeds every setup-node; the Pi gets NodeSource node_24.x. ShellCheck, editorconfig-checker and actionlint are curl'd
-binaries pinned with SHA-256 in `lint.yml` env (Renovate can't bump them). Renovate extends the shared preset
+binaries pinned with SHA-256 in `lint.yml` env (Renovate can't bump them), cached on a key naming the versions and
+downloaded with `--retry-all-errors` on a miss (6a7f49d1, 2026-12-04). Renovate extends the shared preset
 `github>nvorkinn/.github#vX` since #851.
 
 CI (`.github/workflows/`):
@@ -79,13 +80,17 @@ CI (`.github/workflows/`):
 - Tag automatically on merge (2026-12-04): the hand-made tag is the gate to production (SECURITY.md, README); measured
   merge-to-tag lag is now under a minute for 5 of the last 6 tags.
 - Check stable Pis more often (2026-12-05): superseded by the nightly-only decision (#844).
+- Shard the unit tests (2026-12-03, kept 2026-12-07): ~15-20 s off a ~70 s path at the cost of a second job's setup and
+  merged coverage reports.
 
 ## Recent findings
 
-- tests-and-checks, 2026-12-03: after the 2026-12-01 restructure, PR push to last required workflow p50 75 s (n=19, one
-  day); Tests `tests` job (unit + coverage) finishes last on most commits, Lint on lockfile-changing PRs. The cooldown
-  e2e flake is gone (moved to a unit test); main Tests 0/57 failures since 11-28. Main Lint reds are mostly curl
-  downloads of lint tools (HTTP 618/503). See the tests-and-checks issue.
+- tests-and-checks, 2026-12-07: PR push to last required workflow p50 70 s (n=28, 12-04 to 12-06), bimodal: 19 SHAs
+  46-75 s (Tests `tests` job last), 9 at 117-224 s (PR image bundle when `image/`, `image.yml` or `bundle.yml`
+  change, incl. Renovate action bumps; or Lint's ESLint cache miss on Renovate lockfile PRs). Lint tool downloads now
+  cached and retried: 0 downloads in 39 sampled runs. Main Tests 1/95 failures since 11-28: one burst of vitest
+  timeouts in 4 server fs test files (run 47527754435, 12-05), seen nowhere else since 11-16. No change needed; issue
+  closed.
 - releases-and-deployment, 2026-12-05: release path unchanged and healthy (tag -> published p50 ~3.5 min, 0 failures
   since 11-15); Pis now update nightly by design, so CI time doesn't set time to production. Tag-move fix landed
   (8/8 main runs green since; too few to prove it). `server/README.md` update-stream paragraph still describes the old
