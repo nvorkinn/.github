@@ -20,3 +20,17 @@ repos:
       - .github/workflows/promote.yml   # the production deploy, started by hand
     ignore_workflows:
       - .github/workflows/bump-countdown-api.yml   # opens the submodule bump PR, not a check
+  - repo: nvorkinn/countdown-api
+    release_workflows:
+      - .github/workflows/pages.yml   # publishes the API reference to GitHub Pages
+    ignore_workflows:
+      - .github/workflows/dispatch-submodule-bumps.yml   # tells the vendoring projects to bump, not a check
+  - repo: nvorkinn/countdown-esp32
+    ignore_workflows:
+      - .github/workflows/bump-countdown-api.yml   # opens the submodule bump PR, not a check
+  - repo: nvorkinn/openapi-codegen
+  - repo: nvorkinn/home-stack
+  - repo: nvorkinn/cloud-stack
+  - repo: nvorkinn/server-config
+  - repo: nvorkinn/github-dashboard
+  - repo: nvorkinn/nrk-fetcher
