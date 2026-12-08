@@ -11,7 +11,8 @@ runner minutes are free.
 
 CI: `tests.yml` on PR and push to main: `test` in 3 pytest-shard shards (Redis via docker, Codecov), `ty` (+deptry),
 `image` matrix x5 (buildx with GHA cache scope `image-<name>`, Trivy blocking, config checks; broker also starts its
-services). Critical path is `test image (broker)` (~75 s, leads the slowest shard by a median ~15 s). The broker build
+services; buildx `cache-to` on push only since 90ee489f). Critical path is `test image (broker)` (~75 s, leads the
+slowest shard by ~5-15 s) on a setup-uv cache hit. The broker build
 fetches geodata (dbip, places, zctas, mta, LA Metro from gitlab.com) in per-file stages keyed on server ETags.
 `lint.yml` = pre-commit (Biome via npm ci). CodeQL on push and weekly only. Claude Code Review on PRs (skips
 Renovate). Cloudflare plans on PRs touching infra/cloudflare. Global PR Status in place (all-checks waits for Tests,
@@ -31,19 +32,26 @@ stale data expires and shows as "Not available" on the screens dashboard). CI's 
 service on the image. Logs json-file 10m x3 -> Fluent Bit -> VictoriaLogs (1 week); no alert rules.
 
 Build tooling: one uv.lock (`default-groups = ["dev", "lint"]`, lint tools run from it via local pre-commit hooks;
-Biome from package-lock.json, runner's preinstalled Node). Python 3.14 set by hand in ~6 places (renovate.json5).
-Renovate (shared preset v1.9.0, no group rules) replaced Dependabot 2026-12-04 (#658); no `cloneSubmodules`, unlike
-countdown. CI's Redis is a `REDIS_IMAGE` env in tests.yml, separate from compose's. tflint hook exists only locally.
+Biome from package-lock.json, runner's preinstalled Node). uv 0.13.13 and Python 3.15 pinned in `.tool-versions`
+(#701, #704, 2026-12-08), read by setup-uv in CI and the image builds. Renovate (shared preset, no group rules)
+replaced Dependabot 2026-12-04 (#658); `cloneSubmodules` since 0fecbd92. CI's Redis is read from docker-compose.yml.
+tflint hook exists only locally. setup-uv cache: one key (Python + hash of every pyproject.toml/uv.lock, the
+submodule's included), saved by whichever of ty/shards/lint finishes first, all installing the same groups; works
+(hits after one miss). `fakeredis[lua]` pulls lupa 2.8, which has no x86_64 manylinux wheel on 3.15: every miss
+compiles it (~2-2.5 min). Tests run the real enqueue Lua script on fakeredis (test_render_jobs.py:147-158), so the
+extra is needed. bump-countdown-api.yml's setup-uv saves a 0 MB entry under another key (no submodule checkout).
 
 ## Decisions
 
-- Python's minor/major moves by hand with .python-version (renovate.json5): untested versions can lack wheels.
+- Python's minor/major moves by hand in .tool-versions (renovate.json5): untested versions can lack wheels.
 - Trivy blocks PRs; `.trivyignore` entries carry an expiry (tests.yml comment), as in countdown.
 - Production is promoted by hand when the owner chooses (4 promotes vs 84 releases in 21 days): design, not delay.
 - Bump PRs stay red until the server serves what the new contract adds (contract tests); that is the check working.
 
 ## Rejected ideas
 
+- 2026-12-08 Narrowing setup-uv's `cache-dependency-glob` to the root uv.lock: 1 of 52 submodule-only bumps in 21
+  days changed the key; nearly all key changes come from the root lock. Dropping `fakeredis[lua]`: tests need it.
 - 2026-12-07 Push alerting / an uptime monitor for the broker: none in the estate (playbook); no incident here went
   unnoticed for lack of one. Re-raise only with an outage found late.
 
@@ -54,10 +62,10 @@ countdown. CI's Redis is a `REDIS_IMAGE` env in tests.yml, separate from compose
   12-04 from countdown's prune on the shared host ("failed commit on ref ... ingest", which `retry_lost_lease` doesn't
   match). Rollback across a migration fails (Alembic CommandError, reproduced) after `_back_up` deleted the only
   pre-migration copy. Issue: releases-and-deployment report of 2026-12-05.
-- **tests-and-checks** (2026-12-05): PR time-to-green ~1.4 min, set by the broker image job. 93 PR failures in 21
-  days are real (bump contract/lockfile, new CVEs, dev work); flakes: clips test (fixed d5c23b1f), one 429 from
-  gitlab.com in the LA Metro fetch (no retry). PR runs write buildx cache (broker export median 4 s; cache 10.86 GB,
-  PR refs 5.64 GB). Issue: tests-and-checks report of 2026-12-05.
+- **tests-and-checks** (2026-12-08): Tests +208% / Lint +1186% flags are setup-uv misses after Python 3.15 (#704)
+  compiling lupa: miss runs 206-268 s vs hits 67-81 s, Lint pre-commit 118-166 s vs 6-9 s. ~26 key changes in 21 days
+  (11 Dependabot, now gone). No lupa release with cp315 wheels yet (2.9 unreleased). 12-08 failures real. Issue:
+  tests-and-checks report of 2026-12-08 (closed).
 - **structure-and-build-tooling** (2026-12-06): Renovate has updated no Python dependency since replacing
   Dependabot: pep621 detects none of the unconstrained deps, and the filelock security fix failed ("artifact update
   failed"; `uv lock` needs the submodule, countdown has `cloneSubmodules: true`). Broker image ships the `lint` group

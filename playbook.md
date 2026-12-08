@@ -21,7 +21,13 @@ entries rather than adding.
   every job, so the first job to finish wins; a job that never runs `uv sync` saves an empty entry, and an exact hit is
   never re-saved. Only the job that installs the project saves (`save-cache: false` elsewhere, as countdown's
   lint.yml). Costly only when something builds from source (countdown on 3.15: lupa ~2.5 min every run, 0 MB entry);
-  countdown-server has a 0 MB main entry too. Check `actions/caches?key=setup-uv` sizes.
+  countdown-server's 0 MB main entry is harmless: bump-countdown-api.yml checks out without the submodule, so its key
+  differs. Check `actions/caches?key=setup-uv` sizes and compare keys with the test jobs' logs.
+- **Python 3.15 and lupa.** lupa 2.8 (in countdown-server from `fakeredis[lua]`, which its tests need) has no x86_64
+  manylinux wheel for 3.15 (2.9 is unreleased), so every setup-uv miss compiles it for ~2-2.5 min (countdown,
+  countdown-server). The key changes with any pyproject.toml or uv.lock in the checkout, submodules included, but in
+  countdown-server only 1 of 52 submodule bumps changed it. When lupa ships wheels, run `uv lock --upgrade-package
+  lupa` by hand: Renovate won't propose it.
 - **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency
   audits, stale spelling words) run on a schedule and notify the owner instead of blocking PRs.
 
