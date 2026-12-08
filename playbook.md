@@ -72,6 +72,8 @@ entries rather than adding.
   starts on the newer schema. Read what startup does with an unknown revision and reproduce it against the pinned
   migration library (Alembic 1.20.1 raises `CommandError: Can't locate revision`); check backup rotation that runs
   before it (countdown-server's deleted the only pre-migration copy).
+  Also look for steps that "repair" GitHub's latest release by re-marking the newest stable one: they silently undo a
+  rollback that marked an older release latest (the-max-mix `release.yml` on every beta tag push).
 - **Pruning digest-pinned images.** Images pulled as `repo:tag@sha256:...` list with tag `<none>` but are not
   dangling (reproduced, Docker 29), so `docker image prune -f` frees nothing; it takes `-a` (countdown-server).
 - **Deploy failures on a shared Docker host.** Image cleanup at the end of one deploy (countdown's `image rm` and

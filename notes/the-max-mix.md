@@ -32,17 +32,20 @@ CI (`.github/workflows/`):
   only restores it. `.eslintcache` is saved by main pushes and restored by PRs, keyed on lockfile and tsconfig.
 - Bundles (`bundle.yml`) build on `ubuntu-24.04-arm` with a cached Raspberry Pi OS base layer, rebuilt when its inputs
   change or weekly.
-- Releases: `v*` tags are pushed by hand (version = tag name; package.json stays 0.0.0). `release.yml` deploys the web
-  app to nikolai-server over Tailscale (rsync + symlink swap, ~34 s after the tag) and in parallel builds the signed
-  bundle (`bundle.yml`, ref baked into the bundle, so a dev bundle can't be promoted unchanged), then publishes the
-  GitHub release (~3.4 min). Every Pi, on every channel, checks once a night (`kiosk-update-nightly.timer`, 04:30
-  + up to 10 min), installs in the background and offers a 20 s restart countdown in the app; Check for updates does
-  the same at once. Install test is version equality, not ordering. Pis serve their own copy of the app.
-  Rollback: dispatch `release.yml` with an older tag (reuses that release's bundle, marks it latest); never exercised.
-  `image.yml` publishes the `dev` bundle on every push to main. `flash-image.yml` is manual.
-- Release's "+385%"/"+429% regression" flag is the signed bundle joining the release on 2026-11-24, not a slowdown.
-- Signing key and Tailscale both use GitHub OIDC (OpenBao since 2026-12-01; key fetch 20 s -> 1-2 s). The summary's
-  "Fetch the signing key from Vaultwarden" row is the old step name.
+- Releases (since 2026-12-08, #882/#875/#894): a hand-pushed `vX.Y.Z-beta` tag runs `release.yml` (check tag on main,
+  `bundle.yml` with the dev config, pre-release, then moves the rolling `beta` pre-release's bundle.txt). Promote
+  (`promote.yml`, dispatch with the beta tag) re-signs the same bundle with production `config.json` (no rebuild),
+  makes tag `vX.Y.Z` latest, then builds the flash-image cards in the same bundle job and publishes them to the rolling
+  `flash-image` pre-release after the release. A stable `v*` push is refused. No web deploy any more (79030a9f): each
+  Pi serves the app from its bundle. Channel comes from the countdown.run registry (stable reads
+  releases/latest/download/bundle.txt, beta releases/download/beta/bundle.txt); `dev`/`branch-*` only via kiosk.env
+  on test Pis, fed by `image.yml`. Every Pi installs nightly (04:30 + up to 10 min) with a 20 s restart countdown;
+  install test is version equality. Release and Promote share concurrency group `release`.
+  Rollback: dispatch `release.yml` with an older tag (beta tag re-points `beta`, stable tag marks it latest); beta
+  path used once (12-08, 21 s), stable never. Promote refuses a beta whose stable tag exists, so a run that fails after
+  `publish` made the tag needs the tag removed by hand.
+- Signing key from OpenBao via GitHub OIDC (since 2026-12-01; fetch 1-2 s); the summary's "Vaultwarden" row is the old
+  step name. Publish jobs alone hold `contents: write` and run no repo code.
 - Weekly, not PR checks: `audit.yml`, `stale-words.yml`. `ansible.yml` is gone (last run 2026-11-24); its runs still sit
   in the timings window.
 - Repo is public: hosted-runner minutes are free, so cost here means concurrency, not money.
@@ -65,6 +68,8 @@ CI (`.github/workflows/`):
   choice): time from release to a Pi is up to a day by design.
 - `image.yml` moves a channel's tag before uploading and retries a failed move once after 30 s, keeping the error
   (1dab7706, #846), rather than moving it last and non-fatally.
+- Beta then promote (2026-12-08, #882): stable releases only via Promote from a beta; flash image built inside
+  Promote's bundle job to skip a second download (#894), so the stable release now waits for the cards.
 - Playwright runs without retries (`e2e/playwright.config.ts`): a flaky test fails the job instead of hiding. Don't
   propose retries; fix the test.
 
@@ -75,11 +80,10 @@ CI (`.github/workflows/`):
 ## Rejected ideas
 
 - CodeQL `paths-ignore` for test files (2026-11-30): moot since CodeQL left PRs.
-- Promote the `dev` bundle to a release instead of rebuilding (2026-12-04): the tag is baked into the bundle
-  (`image/build.sh` release.env, manifest version), and saving ~2.5 min of CI is nothing next to a nightly install.
-- Tag automatically on merge (2026-12-04): the hand-made tag is the gate to production (SECURITY.md, README); measured
-  merge-to-tag lag is now under a minute for 5 of the last 6 tags.
-- Check stable Pis more often (2026-12-05): superseded by the nightly-only decision (#844).
+- Tag automatically on merge (2026-12-04, still holds 12-08): the hand-made beta tag and the Promote dispatch are the
+  gates (SECURITY.md, README); merge-to-beta-tag lag 21-83 s for 3 of 5 tags on 12-08.
+- Minimum beta age before Promote (2026-12-08): one-off logic, and would block hotfixes; how long a beta soaks is
+  Nikolai's call (12-08 promotions came 17-97 s after the beta).
 - Shard the unit tests (2026-12-03, kept 2026-12-07): ~15-20 s off a ~70 s path at the cost of a second job's setup and
   merged coverage reports.
 
@@ -91,10 +95,11 @@ CI (`.github/workflows/`):
   cached and retried: 0 downloads in 39 sampled runs. Main Tests 1/95 failures since 11-28: one burst of vitest
   timeouts in 4 server fs test files (run 47527754435, 12-05), seen nowhere else since 11-16. No change needed; issue
   closed.
-- releases-and-deployment, 2026-12-05: release path unchanged and healthy (tag -> published p50 ~3.5 min, 0 failures
-  since 11-15); Pis now update nightly by design, so CI time doesn't set time to production. Tag-move fix landed
-  (8/8 main runs green since; too few to prove it). `server/README.md` update-stream paragraph still describes the old
-  reboot-at-once and a `restarting` state. See the releases-and-deployment issue (#838).
+- releases-and-deployment, 2026-12-08: path rebuilt overnight to beta tag -> Release (182-275 s, n=5) -> Promote by
+  hand (merge to stable bundle.txt 7.6-14.5 min, n=4); nightly install still sets time to a Pi. 2 failures, both
+  operator (stable tag pushed, dispatch before tag existed). A beta tag push re-marks the newest stable latest
+  (release.yml:126-129), undoing a stable rollback. promote.yml comments say the release doesn't wait for the cards; it
+  does (+~100 s, n=1). Old server/README item fixed. See the releases-and-deployment issue (#838).
 - structure-and-build-tooling, 2026-12-05: layout settled since the 11-27 restructure; Renovate and Node pins match the
   estate. README local setup omits the submodule init (fresh-clone build fails, reproduced); 42 of 347 cspell words
   unused, so the weekly Stale words run (failed 11-30) fails again until pruned; Audit passes `moderate` on today's
