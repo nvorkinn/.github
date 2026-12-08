@@ -17,6 +17,11 @@ entries rather than adding.
   (countdown: 52/76), so a save on a PR run costs time and is rarely read. Buildx `cache-to` on a PR cost 9-42 s
   on the critical path in countdown (now `cache-to: ${{ github.event_name == 'push' && '...' || '' }}`, 9ca5f50c),
   1-17 s in countdown-server; the-max-mix saves `.eslintcache` from main only.
+- **One setup-uv saver per cache key.** setup-uv saves by default, and its key (lockfile hash + Python) is the same in
+  every job, so the first job to finish wins; a job that never runs `uv sync` saves an empty entry, and an exact hit is
+  never re-saved. Only the job that installs the project saves (`save-cache: false` elsewhere, as countdown's
+  lint.yml). Costly only when something builds from source (countdown on 3.15: lupa ~2.5 min every run, 0 MB entry);
+  countdown-server has a 0 MB main entry too. Check `actions/caches?key=setup-uv` sizes.
 - **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency
   audits, stale spelling words) run on a schedule and notify the owner instead of blocking PRs.
 

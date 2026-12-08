@@ -8,11 +8,15 @@ Python (uv workspace: `shared/`, `renderer/`, `providers/`) that draws frames fo
 `api/` is the countdown-api submodule (store contract), moved by `bump-countdown-api.yml` (branch
 `chore/bump-countdown-api` reused for every bump PR). Public repo, so runner minutes are free.
 
-CI: `tests.yml` on pull_request and push to main, 8 parallel jobs, no `needs:`, no concurrency group. Critical path
-is `snapshots` (pixel goldens in the digest-pinned `dev/snapshots.Dockerfile`, image layers in GHA cache scope
-`snapshots`), then `test` (Redis-backed). `renderer-image`/`providers-image` build the Dockerfiles, smoke-test, and run
-a blocking Trivy scan (the only scan; release/promote don't scan). `lint.yml` (zizmor, hadolint, actionlint,
-shellcheck) is tiny. Global PR Status pattern in place (all-checks waits for Tests, Lint, CodeQL, GHAS). Releases: tag made by
+CI: `tests.yml` on pull_request and push to main, 4 parallel jobs (`test`, `snapshots`, `renderer-image`,
+`providers-image`), no `needs:`, no concurrency group. `snapshots` pulls `ghcr.io/nvorkinn/countdown-snapshots:<hash of
+Dockerfile, uv.lock, pyprojects>` when main has published it (only push builds/publishes), else builds
+(`dev/snapshots.Dockerfile`, layer cache scope `snapshots`, written on push only). `test` runs pytest against Redis
+from its image (no apt since #430). Image jobs build the Dockerfiles, smoke-test, and run a blocking Trivy scan (the
+only scan). `lint.yml` is one job since #427/#428: `uv sync`, then ruff, ty, deptry, pre-commit, actionlint, zizmor,
+shellcheck, hadolint; setup-uv restore-only there. All three setup-uv jobs in tests.yml share one cache key (default
+save). Python 3.15 since #434 (2026-12-08); `lupa` (fakeredis[lua], needed: render_queue Lua scripts run on fakeredis
+in tests) has no cp315 wheel, so it builds from source (~2.5 min) in `uv sync` and the snapshot image. Global PR Status pattern in place (all-checks waits for Tests, Lint, CodeQL, GHAS). Releases: tag made by
 hand (`gh release create`, often seconds after a countdown-server release) -> `release.yml` builds per-arch images
 (registry cache), tags by version, attests, deploys dev (~2.3 min). `promote.yml` (dispatch + `approve-prod`) deploys
 prod by the same tag, no rebuild; rollback = promote an older tag. Deploys run from the runner over
@@ -29,8 +33,8 @@ kills the worker (faulthandler) and compose restarts it.
 
 Build tooling: one uv.lock for everything, lint tools included (`lint` group; ruff/ty pre-commit hooks are local `uv run
 --frozen`). Images install only the release's wheels (`dev/build_dist.sh`: `uv build` + `uv export` ->
-`pip --require-hashes`, then pip removed). uv itself floats in CI (setup-uv without `version:`), as in every estate
-repo; Python 3.14 is set in ~8 places, by hand on purpose (renovate.json5). `bump-countdown-api.yml` is a near copy
+`pip --require-hashes`, then pip removed). uv and Python are pinned once in `.tool-versions` (uv 0.13.13, python 3.15; #425), which
+Renovate may bump (#426). `bump-countdown-api.yml` is a near copy
 of the same file in countdown-server (identical bar the path) and the-max-mix (no `uv lock`).
 
 ## Decisions
@@ -39,7 +43,8 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
   expires; fixes go in the Dockerfiles (pip removed, `apt-get upgrade`) rather than ignores.
 - Production is promoted by hand, when the owner chooses (promote.yml header): 4 promotes vs 39 releases in 21 days
   is the design, not a pipeline delay.
-- Snapshot image python base is pinned by digest and kept out of Renovate: a new base can change the goldens' pixels.
+- Snapshot image python base is pinned by digest; since #426 (2026-12-07) Renovate may bump it (and Python), reversing
+  the earlier hands-only rule; a new base can still change the goldens' pixels.
 - Images never install from an index, only the release's wheels (README "The store contract").
 
 ## Rejected ideas
@@ -55,10 +60,10 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
 
 ## Recent findings
 
-- **tests-and-checks** (2026-12-05): PR time-to-green ~1.3 min median, set by `snapshots`. Flaky
-  `tests/test_render_queue.py` race (3 red runs incl. 1 on main; reproduced 6/40, 0/40 with the timestamp before
-  enqueue). PR runs write the snapshot layer cache (mean 24.7 s on input-changing runs, 52/76 PRs run once). Issue:
-  tests-and-checks report of 2026-12-05.
+- **tests-and-checks** (2026-12-08): before 3.15, PR Tests 63-67 s (GHCR snapshot pull 35-42 s), Lint ~20 s. Since
+  #434, `uv sync` compiles lupa every run (test 144-162 s, lint 130-183 s): providers-image saves an empty uv cache
+  first (0 MB, same key), test's save fails "Unable to reserve", the empty hit is never re-saved. 12-07/08 failures all
+  real; render-queue fix 39536634 landed, unproven. Issue: tests-and-checks report of 2026-12-08.
 - **structure-and-build-tooling** (2026-12-05): layout and pins sound; `uv sync --frozen` 0 s median in CI. Every
   submodule bump PR needs a hand action (27 in 3 weeks; auto-merge enabled a median 0.5 min after opening). Fresh clone
   without submodule fails `uv sync` (reproduced); pyproject-runner and pyyaml unused. Bump workflow copied in 3 repos,
