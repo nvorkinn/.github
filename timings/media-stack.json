@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/media-stack",
- "collected_at": "2026-12-07T13:34:55Z",
+ "collected_at": "2026-12-08T06:20:22Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/deploy.yml": {
@@ -10,6 +10,63 @@
    "contexts": {
     "push": {
      "recent": [
+      {
+       "id": 47889010847,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-07T18:18:11Z",
+       "duration_s": 59,
+       "head_sha": "3993672cc1b8ee1473feed9f5c8af57e0ca68629",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-07T18:18:13Z",
+         "completed_at": "2026-12-07T18:19:09Z",
+         "duration_s": 56,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Fetch the secrets from OpenBao",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Deploy",
+           "conclusion": "success",
+           "duration_s": 48
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 47533006373,
        "event": "push",
@@ -262,6 +319,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 12
+      },
+      "2026-12-07": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 59
       }
      }
     },
