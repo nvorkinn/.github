@@ -1,32 +1,32 @@
 # CI timings: nvorkinn/home-stack
 
-Collected 2026-12-08T14:31:32Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-09T16:51:15Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Deploy | `.github/workflows/deploy.yml` | release | other | 53 | 1 | 0.7 | 0.8 | -32% |
-| Checks | `.github/workflows/checks.yml` | ci | pull_request | 28 | 3 | 0.3 | 1.1 | -5% |
-| Deploy | `.github/workflows/deploy.yml` | release | push | 18 | 0 | 0.7 | 1.0 | +55% |
+| Deploy | `.github/workflows/deploy.yml` | release | other | 48 | 1 | 0.7 | 0.8 | -32% |
+| Checks | `.github/workflows/checks.yml` | ci | pull_request | 27 | 3 | 0.3 | 1.1 | -5% |
+| Deploy | `.github/workflows/deploy.yml` | release | push | 17 | 0 | 0.7 | 1.0 | +55% |
 | DNS | `.github/workflows/dns.yml` | ci | pull_request | 9 | 1 | 0.2 | 0.7 | too few runs |
 
-## Daily trend (oldest first, 2026-11-18 to 2026-12-08)
+## Daily trend (oldest first, 2026-11-19 to 2026-12-09)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Deploy (other)
-  - median: 0.7 0.8 . 0.8 . 0.8 . . 0.7 0.8 - . . 0.8 . 0.3 0.3 0.3 . 0.3 0.3
-  - failed: 0 0 . 0 . 0 . . 0 0 1 . . 0 . 0 0 0 . 0 0
+  - median: 0.8 . 0.8 . 0.8 . . 0.7 0.8 - . . 0.8 . 0.3 0.3 0.3 . 0.3 0.3 .
+  - failed: 0 . 0 . 0 . . 0 0 1 . . 0 . 0 0 0 . 0 0 .
 - Checks (pull_request)
-  - median: 0.3 0.3 . 1.3 . . . . . . . 0.3 . 0.3 . . 1.1 0.2 . 0.4 0.3
-  - failed: 0 0 . 0 . . . . . . . 0 . 1 . . 0 2 . 0 0
+  - median: 0.3 . 1.3 . . . . . . . 0.3 . 0.3 . . 1.1 0.2 . 0.4 0.3 .
+  - failed: 0 . 0 . . . . . . . 0 . 1 . . 0 2 . 0 0 .
 - Deploy (push)
-  - median: 0.6 . . 1.3 . . . . . . . 0.7 . 0.6 . . 0.6 0.7 . 0.5 1.1
-  - failed: 0 . . 0 . . . . . . . 0 . 0 . . 0 0 . 0 0
+  - median: . . 1.3 . . . . . . . 0.7 . 0.6 . . 0.6 0.7 . 0.5 1.1 .
+  - failed: . . 0 . . . . . . . 0 . 0 . . 0 0 . 0 0 .
 - DNS (pull_request)
-  - median: . . . . . . . . . . . 0.7 . 0.3 . . 0.2 0.2 . . 0.2
-  - failed: . . . . . . . . . . . 0 . 1 . . 0 0 . . 0
+  - median: . . . . . . . . . . 0.7 . 0.3 . . 0.2 0.2 . . 0.2 .
+  - failed: . . . . . . . . . . 0 . 1 . . 0 0 . . 0 .
 
 ## Jobs (sampled runs with job detail)
 
