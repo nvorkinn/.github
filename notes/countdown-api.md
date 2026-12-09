@@ -1,0 +1,31 @@
+# countdown-api
+
+Memory for the estate reviewer, not documentation. Keep it short; replace stale lines rather than adding.
+
+## What's here and why
+
+The Redis store contract (`store.yaml`, `lua/`) for countdown, countdown-server, the-max-mix and countdown-esp32,
+which vendor it as a submodule; every push to main dispatches a bump to each (`dispatch-submodule-bumps.yml`).
+`generate.py` writes the committed `src/countdown_api` (pydantic models, TS types and client) and `cpp/countdown_api`
+(openapi-generator, Java). Public repo, so runner minutes are free. Uses Global PR Status (all-checks lists Create
+Global PR Status, CI, Regenerate). CI is one job `build` (~45 s): generated-code check, tsc, node tests, Biome, Ruff,
+pytest (one C++ compile in `test_cpp.py`), wheel build and import. Regenerate (PR, path-filtered on contract inputs)
+pushes regenerated code to the PR branch; Pages publishes the reference on push to main. No releases.
+
+## Decisions
+
+- 2026-11-23 C++ generation added to CI (797852f5): Java + openapi-generator + C++ tests; doubled the check from
+  ~25-30 s to ~45-60 s together with the schema test below. Deliberate.
+
+## Rejected ideas
+
+- 2026-12-09 pytest-xdist for the contract tests: locally 36 -> 23 s, against 36 -> 2 s from removing the quadratic
+  schema check; not worth a dependency after that fix.
+
+## Recent findings
+
+- **tests-and-checks** (2026-12-09): `test_each_schema_is_json_schema_2020_12` re-checks the whole `$defs` per def
+  (145 x 0.24 s, 95% of pytest locally; quadratic in def count). Regenerate's 3 pushes (since 11-10) never got CI:
+  runs by github-actions[bot] with no jobs, failed at merge (REGENERATE_TOKEN apparently unset). Of the 25 PR failures
+  in 21 days, 22 were real (lint 12, tests 6, generated code before Regenerate's push 4), 3 the jobless bot
+  runs; no flakes. Issue: tests-and-checks report of 2026-12-09.

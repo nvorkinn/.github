@@ -53,6 +53,13 @@ entries rather than adding.
   versions so most runs download nothing (the-max-mix `lint.yml`, 6a7f49d1: 0 downloads in 39 sampled runs).
 - **Regression flags.** The timings "Latest" column compares against a 14-day baseline, so a step deliberately added to a
   workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
+- **Bot pushes that never get checked.** A push made with `GITHUB_TOKEN` (actor `github-actions[bot]`) can leave
+  runs with no jobs ("likely failed because of a workflow file issue") that fail only when the PR closes; they count
+  as PR failures but aren't. `gh api 'repos/<r>/actions/runs?actor=github-actions%5Bbot%5D'` lists them
+  (countdown-api's Regenerate: 3 of 3 pushed commits never ran CI).
+- **When the test step dominates.** On a fresh copy, `pytest --durations=0` summed per test function (strip the
+  `[param]`) finds parametrized tests whose per-case cost grows with the case count (countdown-api: 145 cases each
+  re-checking all 145 schemas, 95% of pytest). Fix that before reaching for xdist.
 - **Hidden first errors.** `cmd > /dev/null 2>&1 || fallback` logs only the fallback's error. Don't classify such a
   failure from that message; say the cause is unknown.
 - **Judging a fix for a rare failure.** Runs since the fix times the old failure rate gives the failures you'd expect
