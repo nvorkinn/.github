@@ -56,6 +56,11 @@ entries rather than adding.
   run a flake or a real failure. GitHub release downloads have failed with non-standard codes (618), which plain
   `curl --retry` doesn't retry; `--retry-all-errors` does. Better still, cache pinned binaries on a key naming their
   versions so most runs download nothing (the-max-mix `lint.yml`, 6a7f49d1: 0 downloads in 39 sampled runs).
+- **Bimodal step with a restored tool cache.** Compare the runtime version in each job's log (`hostedtoolcache/node/<v>`)
+  and the runner image (`Version:` in Set up job) with those of the run that saved the entry. A major-only version
+  file (`.nvmrc` = 24) takes whatever patch the image carries, and runner images roll out over days, so jobs mix
+  patches. ESLint's cache hashes `process.version` into every entry: a mismatch relints everything (the-max-mix,
+  71 s vs 16.5 s). Name the setup action's `node-version` output in the key rather than pinning the patch.
 - **Regression flags.** The timings "Latest" column compares against a 14-day baseline, so a step deliberately added to a
   workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
 - **Bot pushes that never get checked.** A push made with `GITHUB_TOKEN` (actor `github-actions[bot]`) can leave

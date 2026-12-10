@@ -20,8 +20,9 @@ downloaded with `--retry-all-errors` on a miss (6a7f49d1, 2026-12-04). Renovate 
 
 CI (`.github/workflows/`):
 
-- PR checks: `tests.yml` (`tests`: unit tests with coverage; `visual`: component screenshots in Chrome; `e2e.yml` in 2
-  Playwright shards balanced by `e2e/shard-timings.json` via `scripts/e2e-shard.ts`), `lint.yml` (`Lint`: every cheap
+- PR checks: `tests.yml` (`tests`: unit tests with coverage, vitest 6 workers; `visual`: component screenshots in
+  Chrome; `wizard`: builds the phone wizard's static app; `e2e.yml` as one Playwright job, 4 workers, since #917
+  2026-12-10: shards, blob merging and `e2e/shard-timings.json` are gone), `lint.yml` (`Lint`: every cheap
   check as its own step; `Type-aware lint`: ESLint and tsc), and `image.yml` (unsigned check bundle on PRs only when
   `image/` changes). All gated by the Global PR Status pattern (see playbook). A new PR commit cancels the previous
   Tests, Lint and Image runs. `e2e/README.md` holds the test map that decides unit vs visual vs e2e.
@@ -29,7 +30,8 @@ CI (`.github/workflows/`):
 - `baseline-only.yml`: lets Tests and Lint skip everything but e2e when a push changes only screenshot baselines.
 - `e2e-publish.yml`: merges shard reports and posts screenshot diffs to `gh-pages` after Tests, off the required path.
 - node_modules is cached keyed on `.nvmrc` and `package-lock.json`, shared by Tests, Lint and Stale words; Release
-  only restores it. `.eslintcache` is saved by main pushes and restored by PRs, keyed on lockfile and tsconfig.
+  only restores it. `.eslintcache` is saved by main pushes and restored by PRs, keyed on .nvmrc, lockfile and
+  tsconfig. ESLint also hashes the exact Node version into every cached entry, which the key doesn't name.
 - Bundles (`bundle.yml`) build on `ubuntu-24.04-arm` with a cached Raspberry Pi OS base layer, rebuilt when its inputs
   change or weekly.
 - Releases (since 2026-12-08, #882/#875/#894): a hand-pushed `vX.Y.Z-beta` tag runs `release.yml` (check tag on main,
@@ -89,12 +91,11 @@ CI (`.github/workflows/`):
 
 ## Recent findings
 
-- tests-and-checks, 2026-12-07: PR push to last required workflow p50 70 s (n=28, 12-04 to 12-06), bimodal: 19 SHAs
-  46-75 s (Tests `tests` job last), 9 at 117-224 s (PR image bundle when `image/`, `image.yml` or `bundle.yml`
-  change, incl. Renovate action bumps; or Lint's ESLint cache miss on Renovate lockfile PRs). Lint tool downloads now
-  cached and retried: 0 downloads in 39 sampled runs. Main Tests 1/95 failures since 11-28: one burst of vitest
-  timeouts in 4 server fs test files (run 47527754435, 12-05), seen nowhere else since 11-16. No change needed; issue
-  closed.
+- tests-and-checks, 2026-12-10: #917 (one e2e job, vitest 6 workers) cut Tests wall p50 68 -> 59 s (n=31 vs 9);
+  `tests` still last. PR push-to-last-required p50 79 s (n=27). New: on mixed runner images (20261111 Node 24.22.3,
+  20261207 Node 24.23.0, since 12-09) a PR whose Node differs from the main run that saved `.eslintcache` relints all
+  (lint step p50 71 s, n=7, vs 16.5 s, n=44), making Lint last by 30-62 s. 12-10 PR failures were real feature-branch
+  failures, not flakes. See the tests-and-checks issue.
 - releases-and-deployment, 2026-12-08: path rebuilt overnight to beta tag -> Release (182-275 s, n=5) -> Promote by
   hand (merge to stable bundle.txt 7.6-14.5 min, n=4); nightly install still sets time to a Pi. 2 failures, both
   operator (stable tag pushed, dispatch before tag existed). A beta tag push re-marks the newest stable latest
