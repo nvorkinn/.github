@@ -1,26 +1,26 @@
 # CI timings: nvorkinn/the-max-mix
 
-Collected 2026-12-10T03:07:25Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-10T17:17:26Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| E2E reports and screenshots | `.github/workflows/e2e-publish.yml` | ci | other | 813 | 4 | 0.5 | 0.7 | -23% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 766 | 208 | 0.8 | 1.6 | +98% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 766 | 156 | 1.1 | 1.2 | +6% |
+| E2E reports and screenshots | `.github/workflows/e2e-publish.yml` | ci | other | 837 | 6 | 0.4 | 0.6 | -39% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 781 | 209 | 0.9 | 1.7 | +8% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 781 | 160 | 1.1 | 1.2 | +11% |
 | CodeQL | `.github/workflows/codeql.yml` | ci | pull_request | 606 | 0 | 1.5 | 1.6 | +14% |
-| Image bundle | `.github/workflows/image.yml` | release | pull_request | 451 | 4 | 0.2 | 2.7 | -8% |
-| CodeQL | `.github/workflows/codeql.yml` | ci | push | 327 | 0 | 1.6 | 1.7 | +7% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 327 | 8 | 1.6 | 1.8 | +3% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 327 | 12 | 1.1 | 1.3 | +16% |
+| Image bundle | `.github/workflows/image.yml` | release | pull_request | 466 | 4 | 0.2 | 0.4 | +33% |
+| CodeQL | `.github/workflows/codeql.yml` | ci | push | 335 | 0 | 1.6 | 1.8 | +171% (regression) |
+| Lint | `.github/workflows/lint.yml` | ci | push | 335 | 8 | 1.6 | 1.9 | +16% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 335 | 12 | 1.1 | 1.2 | -9% |
 | Image bundle | `.github/workflows/image.yml` | release | other | 219 | 0 | 0.1 | 0.1 | +33% |
-| Image bundle | `.github/workflows/image.yml` | release | push | 201 | 3 | 3.9 | 5.2 | -35% |
-| Release | `.github/workflows/release.yml` | release | other | 99 | 2 | 3.7 | 4.7 | -10% |
-| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | other | 56 | 0 | 0.3 | 0.3 | +20% |
-| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | push | 41 | 0 | 0.2 | 0.3 | -17% |
+| Image bundle | `.github/workflows/image.yml` | release | push | 210 | 3 | 3.5 | 5.1 | -31% |
+| Release | `.github/workflows/release.yml` | release | other | 102 | 2 | 3.7 | 4.7 | -11% |
+| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | other | 62 | 0 | 0.3 | 0.3 | +73% |
+| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | push | 45 | 0 | 0.2 | 0.3 | +67% |
 | E2E | `.github/workflows/e2e.yml` | other | other | 18 | 3 | 1.4 | 1.6 | too few runs |
-| Promote | `.github/workflows/promote.yml` | other | other | 7 | 0 | 6.8 | 9.2 | too few runs |
+| Promote | `.github/workflows/promote.yml` | other | other | 9 | 0 | 5.1 | 9.2 | -51% |
 | Audit | `.github/workflows/audit.yml` | other | other | 3 | 2 | 0.2 | 0.2 | too few runs |
 | CodeQL | `.github/workflows/codeql.yml` | ci | other | 3 | 0 | 1.7 | 1.8 | too few runs |
 | Flutter proof | `.github/workflows/flutter-proof.yml` | other | other | 3 | 0 | 1.5 | 1.6 | too few runs |
@@ -32,14 +32,14 @@ Collected 2026-12-10T03:07:25Z; default branch `main`. Durations in minutes, wal
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - E2E reports and screenshots (other)
-  - median: . . . 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 . 0.4 0.5 0.5 0.4 0.5 0.5 0.6 0.5
-  - failed: . . . 0 1 0 0 0 1 0 0 1 . 0 1 0 0 0 0 0 0
+  - median: . . . 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 . 0.4 0.5 0.5 0.4 0.5 0.5 0.6 0.4
+  - failed: . . . 0 1 0 0 0 1 0 0 1 . 0 1 0 0 0 0 0 2
 - Lint (pull_request)
-  - median: 1.7 1.6 1.6 1.4 1.4 1.4 1.4 1.3 1.6 1.5 0.8 0.8 . 0.9 0.8 0.7 1.3 0.8 0.8 1.5 0.8
-  - failed: 9 10 36 12 72 1 3 10 23 5 3 10 . 0 4 6 0 2 0 0 2
+  - median: 1.7 1.6 1.6 1.4 1.4 1.4 1.4 1.3 1.6 1.5 0.8 0.8 . 0.9 0.8 0.7 1.3 0.8 0.8 1.5 0.9
+  - failed: 9 10 36 12 72 1 3 10 23 5 3 10 . 0 4 6 0 2 0 0 3
 - Tests (pull_request)
   - median: 1.5 1.6 1.5 1.1 1.0 1.0 1.0 1.0 1.0 1.1 1.1 1.1 . 1.2 1.2 1.1 1.1 1.0 1.1 1.0 1.1
-  - failed: 12 13 26 17 36 1 2 10 16 4 4 4 . 0 1 4 0 3 0 0 3
+  - failed: 12 13 26 17 36 1 2 10 16 4 4 4 . 0 1 4 0 3 0 0 7
 - CodeQL (pull_request)
   - median: 1.1 1.0 1.1 1.1 1.1 1.1 1.4 1.3 1.4 1.3 1.4 1.4 . . . . . . . . .
   - failed: 0 0 0 0 0 0 0 0 0 0 0 0 . . . . . . . . .
@@ -59,7 +59,7 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
   - median: . . . . 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 . 0.1 0.1 0.1 0.1 0.1 0.1 . .
   - failed: . . . . 0 0 0 0 0 0 0 0 . 0 0 0 0 0 0 . .
 - Image bundle (push)
-  - median: . . . . 4.5 4.4 4.6 4.1 3.6 3.6 3.5 4.5 . 5.1 4.0 3.9 4.0 4.9 4.2 2.9 3.0
+  - median: . . . . 4.5 4.4 4.6 4.1 3.6 3.6 3.5 4.5 . 5.1 4.0 3.9 4.0 4.9 4.2 2.9 2.9
   - failed: . . . . 0 0 0 0 0 0 0 2 . 0 1 0 0 0 0 0 0
 - Release (other)
   - median: 0.7 0.7 0.6 0.7 0.7 5.0 4.7 4.3 3.4 4.6 4.3 3.4 . 3.2 3.6 3.7 . . 4.2 4.9 3.8
@@ -68,13 +68,13 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
   - median: . 0.2 0.2 0.2 0.2 . 0.2 0.3 0.2 0.2 0.3 0.4 . 0.2 0.3 0.2 0.2 0.3 0.2 0.3 0.3
   - failed: . 0 0 0 0 . 0 0 0 0 0 0 . 0 0 0 0 0 0 0 0
 - Bump countdown-api (push)
-  - median: . . 0.3 0.3 0.3 . 0.3 0.2 0.2 0.2 0.3 0.2 . 0.2 0.2 0.3 0.3 0.2 0.2 0.3 0.2
+  - median: . . 0.3 0.3 0.3 . 0.3 0.2 0.2 0.2 0.3 0.2 . 0.2 0.2 0.3 0.3 0.2 0.2 0.3 0.3
   - failed: . . 0 0 0 . 0 0 0 0 0 0 . 0 0 0 0 0 0 0 0
 - E2E (other)
   - median: . . . 1.6 . . . . . . . 1.4 . . . . . . . . .
   - failed: . . . 3 . . . . . . . 0 . . . . . . . . .
 - Promote (other)
-  - median: . . . . . . . . . . . . . . . . . . 9.0 4.0 4.2
+  - median: . . . . . . . . . . . . . . . . . . 9.0 4.0 4.4
   - failed: . . . . . . . . . . . . . . . . . . 0 0 0
 - Audit (other)
   - median: . . . - . . . . . . - . . . . . . 0.2 . . .
@@ -98,8 +98,8 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| report / merge | 20 | 0.3 | 0.3 | 2 |
-| screenshots | 20 | 0.1 | 0.2 | 1 |
+| report / merge | 15 | 0.3 | 0.4 | 2 |
+| screenshots | 20 | 0.1 | 0.3 | 2 |
 
 Slowest steps of report / merge: Run node scripts/e2e-package.ts 0.1 (p90 0.1).
 
@@ -107,14 +107,14 @@ Slowest steps of report / merge: Run node scripts/e2e-package.ts 0.1 (p90 0.1).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 11 | 1.6 | 2.6 | 0 |
-| Type-aware lint | 20 | 0.6 | 1.5 | 2 |
-| Lint | 20 | 0.6 | 0.8 | 2 |
+| Global PR Status | 10 | 1.3 | 1.8 | 0 |
+| Type-aware lint | 20 | 0.8 | 1.6 | 2 |
+| Lint | 20 | 0.6 | 0.6 | 2 |
 | baseline-only / check | 20 | 0.1 | 0.1 | 2 |
 
-Slowest steps of Type-aware lint: Run npm run lint 0.3 (p90 1.1); Run npm run typecheck 0.2 (p90 0.2).
+Slowest steps of Type-aware lint: Run npm run lint 0.3 (p90 1.2); Run npm run typecheck 0.2 (p90 0.2).
 
-Slowest steps of Lint: Run npm run format:check 0.1 (p90 0.2); Run npm run lint:spelling 0.1 (p90 0.1).
+Slowest steps of Lint: Run npm run format:check 0.2 (p90 0.2).
 
 ### Tests (pull_request, 20 successful runs)
 
@@ -122,16 +122,17 @@ Slowest steps of Lint: Run npm run format:check 0.1 (p90 0.2); Run npm run lint:
 |---|---|---|---|---|
 | Global PR Status | 3 | 1.3 | 1.9 | 0 |
 | tests | 20 | 1.0 | 1.1 | 2 |
-| e2e / test (1) | 20 | 0.6 | 0.7 | 2 |
-| visual | 20 | 0.5 | 0.6 | 2 |
-| e2e / test (2) | 20 | 0.5 | 0.7 | 2 |
-| wizard | 10 | 0.2 | 0.2 | 2 |
+| e2e / test | 5 | 0.7 | 0.8 | 2 |
+| visual | 20 | 0.6 | 0.6 | 2 |
+| e2e / test (1) | 15 | 0.6 | 0.6 | 2 |
+| e2e / test (2) | 15 | 0.5 | 0.7 | 2 |
+| wizard | 19 | 0.2 | 0.3 | 2 |
 | baseline-only / check | 20 | 0.1 | 0.1 | 2 |
-| e2e / report | 20 | 0.0 | 0.0 | 0 |
+| e2e / report | 15 | 0.0 | 0.0 | 0 |
 
-Slowest steps of tests: Run npm run test:coverage 0.8 (p90 0.8).
+Slowest steps of tests: Run npm run test:coverage 0.7 (p90 0.8).
 
-Slowest steps of e2e / test (1): Run Playwright shard 0.3 (p90 0.4).
+Slowest steps of e2e / test: Run npm run test:e2e 0.5 (p90 0.6).
 
 ### CodeQL (pull_request, 20 successful runs)
 
@@ -149,24 +150,20 @@ Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.4); Initi
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| build / bundle | 3 | 2.1 | 2.1 | 4 |
-| Global PR Status | 4 | 1.4 | 1.7 | 0 |
-| build / artefacts | 3 | 0.2 | 0.3 | 2 |
+| Global PR Status | 5 | 1.2 | 1.9 | 0 |
 | plan | 20 | 0.1 | 0.2 | 2 |
-| build | 17 | 0.0 | 0.0 | 0 |
-
-Slowest steps of build / bundle: Build the bundle 1.4 (p90 1.5); Check the promoted bundle 0.2 (p90 0.3); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.1 (p90 0.1); Install the build tools 0.1 (p90 0.1).
+| build | 20 | 0.0 | 0.0 | 0 |
 
 ### CodeQL (push, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Analyze (javascript-typescript) | 20 | 1.6 | 1.6 | 2 |
-| Analyze (actions) | 20 | 0.7 | 0.8 | 2 |
+| Analyze (javascript-typescript) | 20 | 1.6 | 3.6 | 2 |
+| Analyze (actions) | 20 | 0.7 | 3.1 | 2 |
 
-Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 1.2 (p90 1.4); Initialize CodeQL 0.1 (p90 0.3).
+Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 1.2 (p90 3.4); Initialize CodeQL 0.1 (p90 0.3).
 
-Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.5); Initialize CodeQL 0.1 (p90 0.2).
+Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 2.9); Initialize CodeQL 0.1 (p90 0.2).
 
 ### Lint (push, 20 successful runs)
 
@@ -178,23 +175,24 @@ Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.5); Initi
 
 Slowest steps of Type-aware lint: Run npm run lint 1.1 (p90 1.3); Run npm run typecheck 0.2 (p90 0.2).
 
-Slowest steps of Lint: Run npm run format:check 0.2 (p90 0.2).
+Slowest steps of Lint: Run npm run format:check 0.1 (p90 0.2).
 
 ### Tests (push, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| tests | 20 | 1.0 | 1.0 | 2 |
-| e2e / test (1) | 20 | 0.6 | 0.7 | 2 |
-| e2e / test (2) | 20 | 0.6 | 0.6 | 2 |
+| tests | 20 | 0.9 | 1.0 | 2 |
+| e2e / test | 4 | 0.7 | 0.8 | 2 |
+| e2e / test (2) | 16 | 0.6 | 0.6 | 2 |
+| e2e / test (1) | 16 | 0.6 | 0.7 | 2 |
 | visual | 20 | 0.5 | 0.6 | 2 |
-| wizard | 8 | 0.2 | 0.3 | 2 |
+| wizard | 16 | 0.2 | 0.3 | 2 |
 | baseline-only / check | 20 | 0.1 | 0.1 | 2 |
-| e2e / report | 20 | 0.0 | 0.0 | 0 |
+| e2e / report | 16 | 0.0 | 0.0 | 0 |
 
-Slowest steps of tests: Run npm run test:coverage 0.8 (p90 0.8).
+Slowest steps of tests: Run npm run test:coverage 0.6 (p90 0.8).
 
-Slowest steps of e2e / test (1): Run Playwright shard 0.3 (p90 0.4).
+Slowest steps of e2e / test: Run npm run test:e2e 0.5 (p90 0.6).
 
 Slowest steps of e2e / test (2): Run Playwright shard 0.3 (p90 0.3).
 
@@ -211,33 +209,29 @@ Slowest steps of e2e / test (2): Run Playwright shard 0.3 (p90 0.3).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| build / bundle | 20 | 2.2 | 3.0 | 5 |
-| publish | 5 | 1.2 | 2.6 | 2 |
-| build / artefacts | 20 | 0.3 | 0.5 | 2 |
+| build / bundle | 20 | 2.1 | 2.4 | 5 |
+| build / artefacts | 20 | 0.3 | 0.4 | 2 |
 | plan | 20 | 0.1 | 0.2 | 2 |
-| forget | 5 | 0.0 | 0.0 | 0 |
 
-Slowest steps of build / bundle: Build the bundle 1.4 (p90 1.7); Check the promoted bundle 0.2 (p90 0.3); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.1 (p90 0.2); Install the build tools 0.1 (p90 0.2).
-
-Slowest steps of publish: Publish to the channel 0.7 (p90 1.4); Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 0.4 (p90 1.1).
+Slowest steps of build / bundle: Build the bundle 1.5 (p90 1.7); Check the promoted bundle 0.2 (p90 0.3); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.1 (p90 0.2); Install the build tools 0.1 (p90 0.2).
 
 ### Release (other, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| bundle / bundle | 19 | 1.6 | 1.8 | 4 |
-| publish | 20 | 1.3 | 2.3 | 2 |
-| bundle / artefacts | 19 | 0.4 | 0.6 | 2 |
-| release | 9 | 0.4 | 0.4 | 1 |
-| wizard | 3 | 0.3 | 0.5 | 3 |
+| bundle / bundle | 19 | 1.6 | 1.7 | 4 |
+| publish | 20 | 1.5 | 2.3 | 2 |
+| release | 6 | 0.4 | 0.4 | 1 |
+| bundle / artefacts | 19 | 0.3 | 0.6 | 2 |
+| wizard | 6 | 0.3 | 0.3 | 2 |
 | check | 20 | 0.1 | 0.1 | 2 |
 | bundle | 1 | 0.0 | 0.0 | 0 |
 
-Slowest steps of bundle / bundle: Build the bundle 0.9 (p90 1.1); Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 0.2 (p90 0.2); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.1 (p90 0.2); Install the build tools 0.1 (p90 0.2).
+Slowest steps of bundle / bundle: Build the bundle 0.9 (p90 1.0); Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 0.2 (p90 0.2); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.2 (p90 0.2); Install the build tools 0.1 (p90 0.2).
 
-Slowest steps of publish: Publish the GitHub release 0.7 (p90 0.9); Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 0.4 (p90 1.2); Point the beta channel at the release 0.1 (p90 0.1).
+Slowest steps of publish: Publish the GitHub release 0.7 (p90 0.9); Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 0.5 (p90 1.1); Point the beta channel at the release 0.1 (p90 0.1).
 
-Slowest steps of bundle / artefacts: Fetch Linux Voice Assistant 0.2 (p90 0.2).
+Slowest steps of release: Deploy 0.1 (p90 0.1).
 
 ### Bump countdown-api (other, 20 successful runs)
 
@@ -251,7 +245,9 @@ Slowest steps of bump: Move the submodule to countdown-api's main and open or up
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| bump | 20 | 0.2 | 0.2 | 2 |
+| bump | 20 | 0.2 | 0.3 | 2 |
+
+Slowest steps of bump: Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 0.1 (p90 0.1).
 
 ### E2E (other, 18 successful runs)
 
@@ -270,11 +266,11 @@ Slowest steps of test (2): Run npm run test:e2e -- --shard=2/2 0.9 (p90 0.9); Ru
 
 Slowest steps of test (3): Run Playwright shard 0.7 (p90 0.8); Run npm run test:e2e -- --shard=3/3 0.6 (p90 0.6).
 
-### Promote (other, 7 successful runs)
+### Promote (other, 9 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| promote | 3 | 4.1 | 5.0 | 2 |
+| promote | 5 | 4.3 | 5.0 | 2 |
 | publish-flash-image | 1 | 2.7 | 2.7 | 2 |
 | flash-image / build | 3 | 2.6 | 3.0 | 2 |
 | publish | 4 | 1.9 | 3.0 | 2 |
@@ -282,7 +278,7 @@ Slowest steps of test (3): Run Playwright shard 0.7 (p90 0.8); Run npm run test:
 | flash-image / publish | 3 | 1.6 | 3.8 | 1 |
 | check | 4 | 0.1 | 0.1 | 2 |
 
-Slowest steps of promote: Build the cards 1.4 (p90 1.6); Make the stable bundle 0.7 (p90 0.8); Publish the flash-image pre-release 0.7 (p90 1.0); Publish the stable release 0.7 (p90 0.9); Download the beta bundle 0.3 (p90 0.6).
+Slowest steps of promote: Build the cards 1.4 (p90 1.6); Publish the stable release 0.8 (p90 0.9); Publish the flash-image pre-release 0.7 (p90 1.0); Make the stable bundle 0.7 (p90 0.8); Download the beta bundle 0.4 (p90 0.6).
 
 Slowest steps of publish-flash-image: Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 1.7 (p90 1.7); Publish the flash-image pre-release 1.0 (p90 1.0).
 
