@@ -61,6 +61,9 @@ entries rather than adding.
   file (`.nvmrc` = 24) takes whatever patch the image carries, and runner images roll out over days, so jobs mix
   patches. ESLint's cache hashes `process.version` into every entry: a mismatch relints everything (the-max-mix,
   71 s vs 16.5 s). Name the setup action's `node-version` output in the key rather than pinning the patch.
+- **Cache hit, slow install.** Check what the cached path holds: download archives still get unpacked every run.
+  countdown-esp32 cached `~/.platformio/.cache` (1.1 GB) and spent 53-68 s per job unpacking 4.2 GB of toolchains;
+  the unpacked tree compresses to the same 1.1 GB (zstd) and extracts in ~16 s. Grep the log for `Unpacking`.
 - **Regression flags.** The timings "Latest" column compares against a 14-day baseline, so a step deliberately added to a
   workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
 - **Bot pushes that never get checked.** A push made with `GITHUB_TOKEN` (actor `github-actions[bot]`) can leave
