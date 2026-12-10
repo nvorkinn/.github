@@ -100,6 +100,9 @@ entries rather than adding.
   reliable than the reader or memory.
 - **Workflows the timings miss.** The timings file can leave out a release-path workflow (countdown-api's Dispatch
   submodule bumps, 58 runs in 21 days); list `gh api repos/<r>/actions/workflows` and `gh run list -w` the rest.
+- **Are release files used?** `gh api repos/<r>/releases --jq '.[].assets[]|[.name,.download_count]'`, and grep the
+  consumers' lockfiles for the source: openapi-codegen's wheels fell from 1094 downloads to 1-3 once countdown-api took
+  the git tag instead (Dependabot couldn't fetch release files).
 - **Merge-to-release lag.** A GitHub release's `created_at` is its tagged commit's date and `published_at` is when it
   was made, so `gh api repos/<r>/releases` plus the main commit list gives the wait for hand-made tags without logs.
 - **Compose `--wait` and one-shot services.** `docker compose up --wait` fails (rc=1, "exited (0)") when any service

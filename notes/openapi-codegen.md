@@ -8,9 +8,15 @@ Python (>=3.14, uv, uv_build) generator for Pydantic models, requests clients an
 No runtime deps; PyYAML optional. `ci.yml` on PR and push: `test` matrix 3.14/3.15 (uv sync, ruff check, ruff
 format, pytest) and `wheel` (builds the wheel and generates from it in a clean venv). All in ~25 s. CodeQL is GitHub
 default setup (runs on PRs, ~48 s). Global PR Status pattern in place (all-checks waits for Create Global PR Status,
-CI, CodeQL, GHAS; approves). `release.yml` on `v*` tags. Mostly Renovate PRs; merges are human-paced (minutes to hours).
+CI, CodeQL, GHAS; approves). `release.yml` on hand-pushed `v*` tags (or dispatch): verify tag on main, build with
+the version stamped from the tag, try the wheel, attach wheel/sdist/SHA256SUMS (no clobber). Consumers (countdown-api,
+countdown via its lock) take the git tag, not the wheel, since countdown-api #112 (11-21, Dependabot couldn't fetch
+release files); Renovate bumps the tag there. Mostly Renovate PRs; merges are human-paced (minutes to hours).
 
 ## Decisions
+
+- Release timing is the owner's: hand tags, as everywhere in the estate. Tooling-only releases (v2.3.0, v2.4.0) cost
+  one auto-merged countdown-api bump each.
 
 ## Rejected ideas
 
@@ -22,3 +28,6 @@ CI, CodeQL, GHAS; approves). `release.yml` on `v*` tags. Mostly Renovate PRs; me
 - **tests-and-checks** (2026-12-10): no change needed. test (3.15) builds PyYAML 6.0.3 from source every run (7-15 s)
   because all CI jobs share one setup-uv key (runner Python 3.14.4) that never re-saves; off the critical path.
   Report filed closed.
+- **releases-and-deployment** (2026-12-10): no change needed. 8/8 release runs green first try (23-58 s). Renovate
+  took v2.4.0 into countdown-api 23 min after release. Release assets unused since 11-21 (1-3 downloads each); the
+  release.yml header still gives "depend on a released file" as the reason. Report filed closed.
