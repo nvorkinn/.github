@@ -107,6 +107,9 @@ entries rather than adding.
   before it (countdown-server's deleted the only pre-migration copy).
   Also look for steps that "repair" GitHub's latest release by re-marking the newest stable one: they silently undo a
   rollback that marked an older release latest (the-max-mix `release.yml` on every beta tag push).
+- **Is the release build the tested one?** Download the push run's artifact for the tagged commit (`gh run download`)
+  and the release assets, then `cmp -l`: countdown-esp32's differ only by the `__DATE__`/`__TIME__` string and the
+  hashes over it (69 bytes), so the rebuild is equivalent and promoting the artifact buys only minutes.
 - **Pruning digest-pinned images.** Images pulled as `repo:tag@sha256:...` list with tag `<none>` but are not
   dangling (reproduced, Docker 29), so `docker image prune -f` frees nothing; it takes `-a` (countdown-server).
 - **Deploy failures on a shared Docker host.** Image cleanup at the end of one deploy (countdown's `image rm` and
