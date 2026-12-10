@@ -36,9 +36,14 @@ entries rather than adding.
   by hand. A repo-level `groupName` rule splits that PR in two (the-max-mix, countdown-api, openapi-codegen have none).
 - **Renovate and uv.** The pep621 manager detected none of the dependencies without a version constraint (the
   Dependency Dashboards list only `python`), so with unconstrained `pyproject.toml` deps (countdown,
-  countdown-server) only security fixes touch uv.lock: no routine Python updates since Dependabot left (2026-12-04).
+  countdown-server) uv.lock moved only for security fixes; preset v1.10.0 adds weekly pep621 `lockFileMaintenance`
+  (Mon 0-3 London), but countdown-api's Dashboard still showed it "awaiting schedule" on 12-10: check it opened a PR.
   A uv source in a submodule needs `cloneSubmodules: true` or `uv lock` fails (countdown has it and got the filelock
   fix; countdown-server's failed). Check the Dashboard's detected pep621 entries and Repository Problems, not just PRs.
+- **Tool versions Renovate can see.** A version no manager reads stays put silently: use a regex `customManagers`
+  entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json had none). Biome config points `$schema` at
+  `./node_modules/@biomejs/biome/configuration_schema.json` (countdown-server), not a versioned URL, which needs
+  `biome migrate` after every bump. uv and Python come from `.tool-versions` (countdown, countdown-server).
 - **`uv sync --no-dev` drops only `dev`.** With `default-groups` naming more groups (lint), an image install needs
   `--no-default-groups`; countdown-server's broker image carried the lint tools (+34 MB compressed per arch).
 

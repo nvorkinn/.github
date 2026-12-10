@@ -19,12 +19,20 @@ job, ~22 s, publishes the Scalar reference, read only via README) and Dispatch s
 - 2026-11-23 C++ generation added to CI (797852f5): Java + openapi-generator + C++ tests; doubled the check from
   ~25-30 s to ~45-60 s together with the schema test below. Deliberate.
 
+- 2026-12-07 nvorkinn/.github bumped to v1.10.0 by hand (#161) to save Renovate a PR.
+
 ## Rejected ideas
 
 - 2026-12-09 pytest-xdist for the contract tests: locally 36 -> 23 s, against 36 -> 2 s from removing the quadratic
   schema check; not worth a dependency after that fix.
 
 ## Recent findings
+
+- **structure-and-build-tooling** (2026-12-10): README setup works on a fresh copy (545 passed; Node 24 locally vs
+  CI 26). biome.json's versioned `$schema` needed hand PR #148 after a Biome bump (countdown-server uses the
+  node_modules path); openapitools.json's generator (7.27.0; 7.28.0 out 11-26) is read by no Renovate manager; uv
+  unpinned in CI ("Falling back to latest"), no `.tool-versions` unlike countdown/-server. Issue:
+  structure-and-build-tooling report of 2026-12-10.
 
 - **releases-and-deployment** (2026-12-10): Pages failed 6/61 pushes in 21 days, all in `deploy-pages` on GitHub's
   side (5x "No artifacts named github-pages" ~0.5 s after a good upload, 1x "Deployment failed"); none re-run, so 4
