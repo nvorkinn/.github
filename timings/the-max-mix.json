@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/the-max-mix",
- "collected_at": "2026-12-10T17:48:52Z",
+ "collected_at": "2026-12-10T17:59:49Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/audit.yml": {
@@ -20560,6 +20560,227 @@
     "push": {
      "recent": [
       {
+       "id": 48608274432,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-10T17:46:43Z",
+       "duration_s": 223,
+       "head_sha": "485652944475661a115b5570c59e0c94acb35985",
+       "jobs": [
+        {
+         "name": "plan",
+         "conclusion": "success",
+         "started_at": "2026-12-10T17:46:45Z",
+         "completed_at": "2026-12-10T17:46:54Z",
+         "duration_s": 9,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Decide whether to build",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build / artefacts",
+         "conclusion": "success",
+         "started_at": "2026-12-10T17:46:57Z",
+         "completed_at": "2026-12-10T17:47:12Z",
+         "duration_s": 15,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Build the web app",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 7,
+           "name": "Pack the web app, the server and what they share",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build / bundle",
+         "conclusion": "success",
+         "started_at": "2026-12-10T17:47:18Z",
+         "completed_at": "2026-12-10T17:50:25Z",
+         "duration_s": 187,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Install the build tools",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 4,
+           "name": "Find Raspberry Pi OS",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Build the base layer",
+           "conclusion": "success",
+           "duration_s": 69
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 8,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Fetch the signing key from OpenBao",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Build the bundle",
+           "conclusion": "success",
+           "duration_s": 85
+          },
+          {
+           "number": 11,
+           "name": "Check the promoted bundle",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 12,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": 48484046008,
        "event": "push",
        "conclusion": "success",
@@ -24765,219 +24986,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-09T20:49:55Z",
        "duration_s": 178,
-       "head_sha": "da4d501cb2d81e10a0b7c7476e561caa5055488f",
-       "jobs": [
-        {
-         "name": "plan",
-         "conclusion": "success",
-         "started_at": "2026-12-09T20:49:58Z",
-         "completed_at": "2026-12-09T20:50:04Z",
-         "duration_s": 6,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 3,
-           "name": "Decide whether to build",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "build / artefacts",
-         "conclusion": "success",
-         "started_at": "2026-12-09T20:50:09Z",
-         "completed_at": "2026-12-09T20:50:25Z",
-         "duration_s": 16,
-         "queue_s": 4,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Build the web app",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Pack the web app, the server and what they share",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "build / bundle",
-         "conclusion": "success",
-         "started_at": "2026-12-09T20:50:34Z",
-         "completed_at": "2026-12-09T20:52:53Z",
-         "duration_s": 139,
-         "queue_s": 8,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Install the build tools",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 4,
-           "name": "Find Raspberry Pi OS",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 6,
-           "name": "Build the base layer",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 9,
-           "name": "Fetch the signing key from OpenBao",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Build the bundle",
-           "conclusion": "success",
-           "duration_s": 89
-          },
-          {
-           "number": 11,
-           "name": "Check the promoted bundle",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 12,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "da4d501cb2d81e10a0b7c7476e561caa5055488f"
       },
       {
        "id": 48399271123,
@@ -25149,15 +25158,6 @@
        "created_at": "2026-12-08T00:25:05Z",
        "duration_s": 276,
        "head_sha": "da75a0023782c2d123e6f3646cfef860ba7cbe55"
-      },
-      {
-       "id": 47945527281,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-07T23:33:35Z",
-       "duration_s": 362,
-       "head_sha": "d435c54bbc097ea66f7d4b8e6cc6170780bcafb6"
       }
      ],
      "daily": {
@@ -25267,11 +25267,11 @@
        "median_s": 176
       },
       "2026-12-10": {
-       "runs": 19,
-       "successes": 19,
+       "runs": 20,
+       "successes": 20,
        "failures": 0,
        "reruns": 0,
-       "median_s": 175
+       "median_s": 176
       }
      }
     },

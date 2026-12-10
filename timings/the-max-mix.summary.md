@@ -1,6 +1,6 @@
 # CI timings: nvorkinn/the-max-mix
 
-Collected 2026-12-10T17:48:52Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-10T17:59:49Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
@@ -15,7 +15,7 @@ Collected 2026-12-10T17:48:52Z; default branch `main`. Durations in minutes, wal
 | Lint | `.github/workflows/lint.yml` | ci | push | 336 | 8 | 1.6 | 1.9 | +26% |
 | Tests | `.github/workflows/tests.yml` | ci | push | 336 | 12 | 1.1 | 1.2 | -9% |
 | Image bundle | `.github/workflows/image.yml` | release | other | 219 | 0 | 0.1 | 0.1 | +33% |
-| Image bundle | `.github/workflows/image.yml` | release | push | 210 | 3 | 3.5 | 5.1 | -31% |
+| Image bundle | `.github/workflows/image.yml` | release | push | 211 | 3 | 3.5 | 5.1 | -10% |
 | Release | `.github/workflows/release.yml` | release | other | 103 | 2 | 3.7 | 4.9 | -3% |
 | Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | other | 62 | 0 | 0.3 | 0.3 | +73% |
 | Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | push | 45 | 0 | 0.2 | 0.3 | +67% |
@@ -211,7 +211,7 @@ Slowest steps of e2e / test (2): Run Playwright shard 0.3 (p90 0.3).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| build / bundle | 20 | 2.1 | 2.4 | 5 |
+| build / bundle | 20 | 2.1 | 2.5 | 5 |
 | build / artefacts | 20 | 0.3 | 0.4 | 2 |
 | plan | 20 | 0.1 | 0.2 | 2 |
 
