@@ -13,6 +13,8 @@ pytest (one C++ compile in `test_cpp.py`), wheel build and import. Regenerate (P
 pushes regenerated code to the PR branch. No releases or tags: a push to main is the release. It runs Pages (one
 job, ~22 s, publishes the Scalar reference, read only via README) and Dispatch submodule bumps (fine-grained PAT
 `COUNTDOWN_API_BUMP_TOKEN`, ~8 s) to the 4 consumers, whose bump PRs need a hand merge. Rollback = revert on main.
+Nothing runs from this repo: its runtime is the TS client `client.ts` (fetch, used by the-max-mix web), the enqueue
+Lua script (run in countdown's/countdown-server's Redis) and the key TTLs, which bound every per-entity data key.
 
 ## Decisions
 
@@ -26,7 +28,15 @@ job, ~22 s, publishes the Scalar reference, read only via README) and Dispatch s
 - 2026-12-09 pytest-xdist for the contract tests: locally 36 -> 23 s, against 36 -> 2 s from removing the quadratic
   schema check; not worth a dependency after that fix.
 
+- 2026-12-10 Default timeout in the generated client's `request()`: timeouts are each caller's choice (the-max-mix
+  passes `signal` where it matters), no hang ever recorded. Re-raise on a hung-call incident.
+
 ## Recent findings
+
+- **runtime-and-observability** (2026-12-10): no change needed. Every growable per-entity key has a TTL; no-TTL keys
+  scale with devices/subscriptions. client.ts:100 has no default timeout (callers pass `signal`; 5 of 10 checked
+  the-max-mix callers don't), no retries, no logging; :104 JSON.parse throws on a malformed JSON error body. No
+  incident PRs. Issue: runtime-and-observability report of 2026-12-10 (closed).
 
 - **structure-and-build-tooling** (2026-12-10): README setup works on a fresh copy (545 passed; Node 24 locally vs
   CI 26). biome.json's versioned `$schema` needed hand PR #148 after a Biome bump (countdown-server uses the
