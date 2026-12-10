@@ -1,48 +1,48 @@
 # CI timings: nvorkinn/github-dashboard
 
-Collected 2026-12-09T16:51:15Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-10T03:07:25Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Preview | `.github/workflows/preview.yml` | ci | pull_request | 122 | 0 | 0.4 | 0.6 | -44% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 67 | 2 | 0.2 | 0.3 | +0% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 67 | 3 | 0.5 | 0.6 | +6% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 54 | 0 | 0.2 | 0.3 | +0% |
-| Preview | `.github/workflows/preview.yml` | ci | push | 54 | 0 | 0.5 | 0.6 | +21% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 54 | 0 | 0.5 | 0.6 | -3% |
-| Release | `.github/workflows/release.yml` | release | push | 45 | 0 | 1.1 | 1.6 | +23% |
-| Release | `.github/workflows/release.yml` | release | other | 25 | 0 | 1.1 | 1.3 | -1% |
+| Preview | `.github/workflows/preview.yml` | ci | pull_request | 83 | 0 | 0.4 | 0.6 | -45% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 44 | 2 | 0.2 | 0.3 | +0% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 44 | 2 | 0.5 | 0.6 | +6% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 38 | 0 | 0.2 | 0.3 | +0% |
+| Preview | `.github/workflows/preview.yml` | ci | push | 38 | 0 | 0.5 | 0.6 | +21% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 38 | 0 | 0.5 | 0.6 | -3% |
+| Release | `.github/workflows/release.yml` | release | push | 29 | 0 | 1.1 | 1.6 | +23% |
+| Release | `.github/workflows/release.yml` | release | other | 16 | 0 | 1.1 | 1.3 | -1% |
 
-## Daily trend (oldest first, 2026-11-19 to 2026-12-09)
+## Daily trend (oldest first, 2026-11-20 to 2026-12-10)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Preview (pull_request)
-  - median: 0.4 0.3 0.1 . 0.2 . 0.3 0.2 0.2 0.3 . 0.3 0.1 0.3 0.3 0.5 0.2 0.3 0.3 0.3 .
-  - failed: 0 0 0 . 0 . 0 0 0 0 . 0 0 0 0 0 0 0 0 0 .
+  - median: 0.3 0.1 . 0.2 . 0.3 0.2 0.2 0.3 . 0.3 0.1 0.3 0.3 0.5 0.2 0.3 0.3 0.3 . .
+  - failed: 0 0 . 0 . 0 0 0 0 . 0 0 0 0 0 0 0 0 0 . .
 - Lint (pull_request)
-  - median: 0.2 0.2 0.2 . 0.3 . 0.2 0.2 0.2 0.2 . 0.2 0.2 - 0.2 0.2 0.2 0.2 0.2 0.2 .
-  - failed: 0 0 0 . 0 . 0 0 0 0 . 0 0 1 0 1 0 0 0 0 .
+  - median: 0.2 0.2 . 0.3 . 0.2 0.2 0.2 0.2 . 0.2 0.2 - 0.2 0.2 0.2 0.2 0.2 0.2 . .
+  - failed: 0 0 . 0 . 0 0 0 0 . 0 0 1 0 1 0 0 0 0 . .
 - Tests (pull_request)
-  - median: 0.5 0.6 0.6 . 0.5 . 0.6 0.5 0.6 0.6 . 0.4 0.7 0.6 0.6 0.5 0.5 0.5 0.5 0.6 .
-  - failed: 1 0 0 . 0 . 0 0 0 0 . 0 0 0 0 2 0 0 0 0 .
+  - median: 0.6 0.6 . 0.5 . 0.6 0.5 0.6 0.6 . 0.4 0.7 0.6 0.6 0.5 0.5 0.5 0.5 0.6 . .
+  - failed: 0 0 . 0 . 0 0 0 0 . 0 0 0 0 2 0 0 0 0 . .
 - Lint (push)
-  - median: 0.2 . 0.2 . 0.2 . . 0.2 0.2 0.2 . . 0.2 . 0.2 0.2 0.2 0.2 0.3 0.2 .
-  - failed: 0 . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 0 0 0 .
+  - median: . 0.2 . 0.2 . . 0.2 0.2 0.2 . . 0.2 . 0.2 0.2 0.2 0.2 0.3 0.2 . .
+  - failed: . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 0 0 0 . .
 - Preview (push)
-  - median: 0.5 . 0.4 . 0.5 . . 0.5 0.4 0.7 . . 0.5 . 0.5 0.5 0.5 0.4 0.5 0.5 .
-  - failed: 0 . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 0 0 0 .
+  - median: . 0.4 . 0.5 . . 0.5 0.4 0.7 . . 0.5 . 0.5 0.5 0.5 0.4 0.5 0.5 . .
+  - failed: . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 0 0 0 . .
 - Tests (push)
-  - median: 0.5 . 0.5 . 0.6 . . 0.5 0.5 0.6 . . 0.5 . 0.7 0.5 0.6 0.4 0.4 0.5 .
-  - failed: 0 . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 0 0 0 .
+  - median: . 0.5 . 0.6 . . 0.5 0.5 0.6 . . 0.5 . 0.7 0.5 0.6 0.4 0.4 0.5 . .
+  - failed: . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 0 0 0 . .
 - Release (push)
-  - median: 1.1 . 1.1 . 1.1 . . 1.1 1.0 1.1 . . 1.2 . 1.0 1.0 1.3 . . . .
-  - failed: 0 . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 . . . .
+  - median: . 1.1 . 1.1 . . 1.1 1.0 1.1 . . 1.2 . 1.0 1.0 1.3 . . . . .
+  - failed: . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 . . . . .
 - Release (other)
-  - median: 1.2 . 1.1 . 1.1 . . 1.1 1.1 1.1 . . 1.3 . 1.2 1.1 1.2 . 1.1 1.1 .
-  - failed: 0 . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 . 0 0 .
+  - median: . 1.1 . 1.1 . . 1.1 1.1 1.1 . . 1.3 . 1.2 1.1 1.2 . 1.1 1.1 . .
+  - failed: . 0 . 0 . . 0 0 0 . . 0 . 0 0 0 . 0 0 . .
 
 ## Jobs (sampled runs with job detail)
 

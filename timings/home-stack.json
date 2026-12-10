@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/home-stack",
- "collected_at": "2026-12-09T16:51:15Z",
+ "collected_at": "2026-12-10T03:07:25Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/checks.yml": {
@@ -10,6 +10,346 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 48444135038,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-10T00:56:32Z",
+       "duration_s": 80,
+       "head_sha": "ce406425e33a775510c2892ebc0e328dfd8e03e0",
+       "jobs": [
+        {
+         "name": "caddy",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:34Z",
+         "completed_at": "2026-12-10T00:57:51Z",
+         "duration_s": 77,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build Caddy",
+           "conclusion": "success",
+           "duration_s": 66
+          },
+          {
+           "number": 4,
+           "name": "Check the modules",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Post Build Caddy",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "compose",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:34Z",
+         "completed_at": "2026-12-10T00:56:43Z",
+         "duration_s": 9,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Render the compose file",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Check the Tinyauth setup",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Check the deploy provides every required variable",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:34Z",
+         "completed_at": "2026-12-10T00:56:45Z",
+         "duration_s": 11,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "yamllint",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "actionlint",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:37Z",
+         "completed_at": "2026-12-10T00:58:02Z",
+         "duration_s": 85,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
+      {
+       "id": 48444067202,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-10T00:56:02Z",
+       "duration_s": 18,
+       "head_sha": "e138a36beb9fe80095ccc4eb7ba88cca89624bf6",
+       "jobs": [
+        {
+         "name": "caddy",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:04Z",
+         "completed_at": "2026-12-10T00:56:18Z",
+         "duration_s": 14,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build Caddy",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Check the modules",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 7,
+           "name": "Post Build Caddy",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "compose",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:04Z",
+         "completed_at": "2026-12-10T00:56:16Z",
+         "duration_s": 12,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Render the compose file",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Check the Tinyauth setup",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Check the deploy provides every required variable",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:04Z",
+         "completed_at": "2026-12-10T00:56:20Z",
+         "duration_s": 16,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "yamllint",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 4,
+           "name": "actionlint",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:06Z",
+         "completed_at": "2026-12-10T00:56:31Z",
+         "duration_s": 25,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
       {
        "id": 47976377540,
        "event": "pull_request",
@@ -3086,168 +3426,7 @@
        "run_attempt": 1,
        "created_at": "2026-11-29T12:23:54Z",
        "duration_s": 16,
-       "head_sha": "03a16c0c97b72b36b0d7bc3748b5645cf202bb78",
-       "jobs": [
-        {
-         "name": "caddy",
-         "conclusion": "success",
-         "started_at": "2026-11-29T12:23:56Z",
-         "completed_at": "2026-11-29T12:24:10Z",
-         "duration_s": 14,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build Caddy",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Check the modules",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Post Build Caddy",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "compose",
-         "conclusion": "success",
-         "started_at": "2026-11-29T12:23:56Z",
-         "completed_at": "2026-11-29T12:24:05Z",
-         "duration_s": 9,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Render the compose file",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Check the Tinyauth setup",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Check the deploy provides every required variable",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-11-29T12:23:56Z",
-         "completed_at": "2026-11-29T12:24:07Z",
-         "duration_s": 11,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "yamllint",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "actionlint",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-11-29T12:23:58Z",
-         "completed_at": "2026-11-29T12:24:16Z",
-         "duration_s": 18,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "03a16c0c97b72b36b0d7bc3748b5645cf202bb78"
       },
       {
        "id": 46259893665,
@@ -3256,159 +3435,7 @@
        "run_attempt": 2,
        "created_at": "2026-11-29T11:59:04Z",
        "duration_s": 18,
-       "head_sha": "a5b74e86c9432207359e3222e8fc3e92b07e4068",
-       "jobs": [
-        {
-         "name": "caddy",
-         "conclusion": "success",
-         "started_at": "2026-11-29T11:59:06Z",
-         "completed_at": "2026-11-29T11:59:19Z",
-         "duration_s": 13,
-         "queue_s": 0,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build Caddy",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Check the modules",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 7,
-           "name": "Post Build Caddy",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "compose",
-         "conclusion": "success",
-         "started_at": "2026-11-29T12:02:33Z",
-         "completed_at": "2026-11-29T12:02:43Z",
-         "duration_s": 10,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Render the compose file",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Check the Tinyauth setup",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Check the deploy provides every required variable",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-11-29T12:02:33Z",
-         "completed_at": "2026-11-29T12:02:47Z",
-         "duration_s": 14,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "yamllint",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 4,
-           "name": "actionlint",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "a5b74e86c9432207359e3222e8fc3e92b07e4068"
       },
       {
        "id": 44946781209,
@@ -3535,34 +3562,9 @@
        "created_at": "2026-11-11T14:49:10Z",
        "duration_s": 17,
        "head_sha": "f40ab9772e1f3d0e55e8b39a39517a52e0f543e2"
-      },
-      {
-       "id": 43040968855,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-11T14:41:52Z",
-       "duration_s": 20,
-       "head_sha": "951b2ece5ccc996901e02fba321e281762613bfc"
-      },
-      {
-       "id": 42980842649,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-11T07:37:24Z",
-       "duration_s": 18,
-       "head_sha": "7182f4e0644479049e7a1f692516256cd306493b"
       }
      ],
      "daily": {
-      "2026-11-19": {
-       "runs": 1,
-       "successes": 1,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 17
-      },
       "2026-11-21": {
        "runs": 2,
        "successes": 2,
@@ -3611,6 +3613,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 18
+      },
+      "2026-12-10": {
+       "runs": 2,
+       "successes": 2,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 49
       }
      }
     }
@@ -3623,6 +3632,120 @@
    "contexts": {
     "push": {
      "recent": [
+      {
+       "id": 48444360180,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-10T00:58:09Z",
+       "duration_s": 53,
+       "head_sha": "0c61ad7c58f96eff63ce6169979f1487f0402683",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:58:11Z",
+         "completed_at": "2026-12-10T00:59:01Z",
+         "duration_s": 50,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Fetch the secrets from OpenBao",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Deploy",
+           "conclusion": "success",
+           "duration_s": 42
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 48444142660,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-10T00:56:35Z",
+       "duration_s": 43,
+       "head_sha": "25af6ba02ab5a05638a6355a4258f4e2f5a5b60c",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-10T00:56:51Z",
+         "completed_at": "2026-12-10T00:57:18Z",
+         "duration_s": 27,
+         "queue_s": 15,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Fetch the secrets from OpenBao",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Deploy",
+           "conclusion": "success",
+           "duration_s": 18
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 47977253778,
        "event": "push",
@@ -4788,67 +4911,7 @@
        "run_attempt": 1,
        "created_at": "2026-11-16T14:30:30Z",
        "duration_s": 36,
-       "head_sha": "95d387e890b9b376aedeabb2ce6d74ae9e60837c",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-11-16T14:30:32Z",
-         "completed_at": "2026-11-16T14:31:05Z",
-         "duration_s": 33,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Fetch the secrets from Vaultwarden",
-           "conclusion": "success",
-           "duration_s": 23
-          },
-          {
-           "number": 5,
-           "name": "Deploy",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 9,
-           "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "95d387e890b9b376aedeabb2ce6d74ae9e60837c"
       },
       {
        "id": 43793619853,
@@ -4857,67 +4920,7 @@
        "run_attempt": 1,
        "created_at": "2026-11-16T02:40:44Z",
        "duration_s": 119,
-       "head_sha": "02d5d7b1332a4276d08c9d8eeb2d8c0981ffde98",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-11-16T02:41:22Z",
-         "completed_at": "2026-11-16T02:42:42Z",
-         "duration_s": 80,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Fetch the secrets from Vaultwarden",
-           "conclusion": "success",
-           "duration_s": 31
-          },
-          {
-           "number": 5,
-           "name": "Deploy",
-           "conclusion": "success",
-           "duration_s": 41
-          },
-          {
-           "number": 9,
-           "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "02d5d7b1332a4276d08c9d8eeb2d8c0981ffde98"
       },
       {
        "id": 43793597627,
@@ -5080,15 +5083,6 @@
        "created_at": "2026-11-11T02:46:55Z",
        "duration_s": 41,
        "head_sha": "001df4c0c535939f4234dac9648000df8b26f517"
-      },
-      {
-       "id": 42948071760,
-       "event": "push",
-       "conclusion": "failure",
-       "run_attempt": 1,
-       "created_at": "2026-11-11T02:44:33Z",
-       "duration_s": 10,
-       "head_sha": "8a4f22f0a50f183988cc5d5cf8135cd3ab2ddc7b"
       }
      ],
      "daily": {
@@ -5140,6 +5134,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 65
+      },
+      "2026-12-10": {
+       "runs": 2,
+       "successes": 2,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 48
       }
      }
     },
@@ -6503,13 +6504,6 @@
       }
      ],
      "daily": {
-      "2026-11-19": {
-       "runs": 15,
-       "successes": 15,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 45
-      },
       "2026-11-21": {
        "runs": 8,
        "successes": 8,
