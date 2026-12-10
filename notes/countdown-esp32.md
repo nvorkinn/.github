@@ -13,6 +13,10 @@ boards are flashed by USB, so a release is the end of the GitHub path; rollback 
 submodule (headers only: firmware reads only its cpp/), moved by `bump-countdown-api.yml` (since 2026-12-07), a rewrite
 rather than a copy of countdown's (force-pushes the branch, no push trigger). No lib_deps (all libs in lib/), no
 linters. provision/ is a small uv project (no Python pin, tag-pinned actions). README setup works on a fresh copy.
+Runtime: setup() joins Wi-Fi (saved net 5 min, then set-up portal 5 min, then ESP.restart), registers, then loop() polls
+the broker (10 s HTTP timeouts, 60 s retry, Retry-After capped at 1 h). Each poll carries up to 50 log lines and an
+`esp32` metrics line (uptime_s, free_heap, min_free_heap, free_psram, wifi_rssi, reset_reason, logs_dropped);
+countdown-server forwards them to VictoriaLogs/VictoriaMetrics. No task watchdog: every panel wait is bounded.
 
 ## Decisions
 
@@ -27,6 +31,11 @@ linters. provision/ is a small uv project (no Python pin, tag-pinned actions). R
   total, not worth the extra config.
 
 ## Recent findings
+
+- **runtime-and-observability** (2026-12-10): every recovery path is bounded and logged; no crash/hang PRs; no
+  secrets logged. Gap: the `esp32_*` metrics reach VictoriaMetrics but countdown-server's only dashboard
+  (screens.json, 11 queries) reads none of them. Post-setup Wi-Fi relies on driver auto-reconnect only (unproven,
+  no incident). Issue: runtime-and-observability report of 2026-12-10.
 
 - **structure-and-build-tooling** (2026-12-10): 9 bump PRs in 3 days, each a hand click (auto-merge 10-158 s after
   opening); 8/9 changed nothing under cpp/. Same fix as countdown #420 (auto-merge, shared workflow). README:379 and

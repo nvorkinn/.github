@@ -128,8 +128,10 @@ entries rather than adding.
   seconds after opening means the owner's action gates nothing the checks don't (countdown's submodule bumps: 0.5 min).
 - **Where the estate's telemetry goes.** countdown-server runs Fluent Bit (tails every container's json-file log on its
   host, OTLP on 127.0.0.1:4318), VictoriaLogs and VictoriaMetrics (vmui dashboards in `victoria-metrics/dashboards`);
-  countdown's pool exports metrics there. No alert rules (vmalert or other) in any readable repo, so "who learns it's
-  down" is answered by dashboards only; check before proposing a new tool (rejected in media-stack, countdown, countdown-server).
+  countdown's pool and countdown-esp32's boards (via the broker) export metrics there. No alert rules (vmalert or other)
+  in any readable repo, so "who learns it's down" is answered by dashboards only; check before proposing a new tool
+  (rejected in media-stack, countdown, countdown-server). Check that each emitted series is on a dashboard: list the
+  dashboard `expr`s and grep the estate for the metric names (esp32's 7 fields appeared on none, 12-10).
 - **Cache pressure.** `gh api repos/<r>/actions/cache/usage` plus the oldest `last_accessed_at` in
   `actions/caches`: an oldest access well under 7 days means size eviction. Before calling it harmful, look for misses
   in step times (bimodal build or install steps); countdown-server at 10.9 GB showed none.
