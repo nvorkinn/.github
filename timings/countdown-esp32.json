@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/countdown-esp32",
- "collected_at": "2026-12-10T17:17:26Z",
+ "collected_at": "2026-12-10T17:48:52Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/firmware.yml": {
@@ -10,6 +10,272 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 48607958823,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-10T17:45:09Z",
+       "duration_s": 172,
+       "head_sha": "ebc0e1d7e8b7a783b5fb37fe9da7af8e27ad1309",
+       "jobs": [
+        {
+         "name": "build (prod)",
+         "conclusion": "success",
+         "started_at": "2026-12-10T17:45:11Z",
+         "completed_at": "2026-12-10T17:47:58Z",
+         "duration_s": 167,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Install PlatformIO",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 6,
+           "name": "Build firmware",
+           "conclusion": "success",
+           "duration_s": 141
+          },
+          {
+           "number": 7,
+           "name": "Collect binaries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 14,
+           "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build (dev)",
+         "conclusion": "success",
+         "started_at": "2026-12-10T17:45:12Z",
+         "completed_at": "2026-12-10T17:48:01Z",
+         "duration_s": 169,
+         "queue_s": 3,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Install PlatformIO",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 6,
+           "name": "Build firmware",
+           "conclusion": "success",
+           "duration_s": 138
+          },
+          {
+           "number": 7,
+           "name": "Collect binaries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 14,
+           "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 17
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "test",
+         "conclusion": "success",
+         "started_at": "2026-12-10T17:45:12Z",
+         "completed_at": "2026-12-10T17:45:52Z",
+         "duration_s": 40,
+         "queue_s": 3,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Install PlatformIO and gcovr",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 6,
+           "name": "Run unit tests",
+           "conclusion": "success",
+           "duration_s": 22
+          },
+          {
+           "number": 7,
+           "name": "Measure coverage",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Upload coverage to Codecov",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 14,
+           "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-10T17:45:21Z",
+         "completed_at": "2026-12-10T17:48:13Z",
+         "duration_s": 172,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
       {
        "id": 48483843616,
        "event": "pull_request",
@@ -5071,264 +5337,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-04T03:07:31Z",
        "duration_s": 152,
-       "head_sha": "5e420c7f02d8f73c03e42038296f5d934139ac1c",
-       "jobs": [
-        {
-         "name": "build (dev)",
-         "conclusion": "success",
-         "started_at": "2026-12-04T03:07:33Z",
-         "completed_at": "2026-12-04T03:10:03Z",
-         "duration_s": 150,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Install PlatformIO",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 6,
-           "name": "Build firmware",
-           "conclusion": "success",
-           "duration_s": 118
-          },
-          {
-           "number": 7,
-           "name": "Collect binaries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 14,
-           "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "build (prod)",
-         "conclusion": "success",
-         "started_at": "2026-12-04T03:07:33Z",
-         "completed_at": "2026-12-04T03:10:00Z",
-         "duration_s": 147,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Install PlatformIO",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 6,
-           "name": "Build firmware",
-           "conclusion": "success",
-           "duration_s": 126
-          },
-          {
-           "number": 7,
-           "name": "Collect binaries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 14,
-           "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test",
-         "conclusion": "success",
-         "started_at": "2026-12-04T03:07:33Z",
-         "completed_at": "2026-12-04T03:08:25Z",
-         "duration_s": 52,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Install PlatformIO and gcovr",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 6,
-           "name": "Run unit tests",
-           "conclusion": "success",
-           "duration_s": 36
-          },
-          {
-           "number": 7,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Upload coverage to Codecov",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 14,
-           "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-04T03:07:38Z",
-         "completed_at": "2026-12-04T03:10:11Z",
-         "duration_s": 153,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "5e420c7f02d8f73c03e42038296f5d934139ac1c"
       },
       {
        "id": 47256783971,
@@ -5500,15 +5509,6 @@
        "created_at": "2026-10-26T18:33:04Z",
        "duration_s": 158,
        "head_sha": "26f46dbe8fbca52b920633d9cefa60d8318f0ed2"
-      },
-      {
-       "id": 40159401207,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-10-25T03:45:43Z",
-       "duration_s": 122,
-       "head_sha": "856a658e66b464da1c0eb6e9f05691648dcf9cc2"
       }
      ],
      "daily": {
@@ -5569,8 +5569,8 @@
        "median_s": 157
       },
       "2026-12-10": {
-       "runs": 9,
-       "successes": 9,
+       "runs": 10,
+       "successes": 10,
        "failures": 0,
        "reruns": 0,
        "median_s": 160
