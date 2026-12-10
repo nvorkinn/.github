@@ -10,7 +10,9 @@ ESP32 e-paper firmware (PlatformIO, espressif32 pinned at 8.0.0, Arduino core 3.
 firmware.yml `workflow_call` (version names files only) and publishes 8 binaries + SHA256SUMS; no secrets. No OTA:
 boards are flashed by USB, so a release is the end of the GitHub path; rollback = flash an older release's app-only file.
 `provision.yml` tests provision/ (path-filtered, rare). Global PR Status pattern in place. vendor/countdown-api is a
-submodule (headers only).
+submodule (headers only: firmware reads only its cpp/), moved by `bump-countdown-api.yml` (since 2026-12-07), a rewrite
+rather than a copy of countdown's (force-pushes the branch, no push trigger). No lib_deps (all libs in lib/), no
+linters. provision/ is a small uv project (no Python pin, tag-pinned actions). README setup works on a fresh copy.
 
 ## Decisions
 
@@ -26,6 +28,10 @@ submodule (headers only).
 
 ## Recent findings
 
+- **structure-and-build-tooling** (2026-12-10): 9 bump PRs in 3 days, each a hand click (auto-merge 10-158 s after
+  opening); 8/9 changed nothing under cpp/. Same fix as countdown #420 (auto-merge, shared workflow). README:379 and
+  wifi.html:9 point at countdown-server/authentik-assets, deleted 2026-11-08. Fresh-copy `pio test -e native`: 148/148,
+  17 s. Issue: structure-and-build-tooling report of 2026-12-10.
 - **tests-and-checks** (2026-12-10): build jobs cache only `~/.platformio/.cache` (archives, 1.1 GB), so every run
   unpacks 4.2 GB of toolchains: 53-68 s per build job (10/10 jobs); #60 (12-10) caches the unpacked packages instead. 0 failures in 21 days. PIO core installed
   unpinned (`pip install --upgrade platformio`), no breakage seen. Issue: tests-and-checks report of 2026-12-10.

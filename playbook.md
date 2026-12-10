@@ -136,5 +136,11 @@ entries rather than adding.
 - **What an image carries, over time.** `docker buildx imagetools inspect <img>:<tag> --raw` (index, then per-arch
   manifest) gives compressed layer sizes; `--format '{{json .Image}}'` gives history to find a step's layer. Comparing
   the releases either side of a commit dates a size change without builds.
+- **Submodule bumps: does the consumer read the change?** `gh api repos/<upstream>/compare/<old>...<new>` per bump PR
+  (ranges in the PR bodies), counting files under the path the consumer uses: countdown-esp32 reads only countdown-api's
+  `cpp/`, and 8 of 9 bumps (12-08..10) touched nothing there. The bump workflow exists in 4 repos and esp32's is a
+  rewrite, not a copy (countdown #420 proposes one shared workflow with auto-merge).
+- **Cross-repo "keep identical" pointers.** `gh api 'repos/<r>/git/trees/HEAD?recursive=1'` shows whether the named
+  path still exists; esp32's README pointed at countdown-server's `authentik-assets/`, deleted a month earlier.
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.
