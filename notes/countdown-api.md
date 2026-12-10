@@ -10,7 +10,9 @@ which vendor it as a submodule; every push to main dispatches a bump to each (`d
 (openapi-generator, Java). Public repo, so runner minutes are free. Uses Global PR Status (all-checks lists Create
 Global PR Status, CI, Regenerate). CI is one job `build` (~45 s): generated-code check, tsc, node tests, Biome, Ruff,
 pytest (one C++ compile in `test_cpp.py`), wheel build and import. Regenerate (PR, path-filtered on contract inputs)
-pushes regenerated code to the PR branch; Pages publishes the reference on push to main. No releases.
+pushes regenerated code to the PR branch. No releases or tags: a push to main is the release. It runs Pages (one
+job, ~22 s, publishes the Scalar reference, read only via README) and Dispatch submodule bumps (fine-grained PAT
+`COUNTDOWN_API_BUMP_TOKEN`, ~8 s) to the 4 consumers, whose bump PRs need a hand merge. Rollback = revert on main.
 
 ## Decisions
 
@@ -23,6 +25,11 @@ pushes regenerated code to the PR branch; Pages publishes the reference on push 
   schema check; not worth a dependency after that fix.
 
 ## Recent findings
+
+- **releases-and-deployment** (2026-12-10): Pages failed 6/61 pushes in 21 days, all in `deploy-pages` on GitHub's
+  side (5x "No artifacts named github-pages" ~0.5 s after a good upload, 1x "Deployment failed"); none re-run, so 4
+  contract changes went unpublished 10 min-17 h. Dispatch 57/58 ok (1 run stuck queued since 12-07, harmless).
+  Issue: releases-and-deployment report of 2026-12-10.
 
 - **tests-and-checks** (2026-12-09): `test_each_schema_is_json_schema_2020_12` re-checks the whole `$defs` per def
   (145 x 0.24 s, 95% of pytest locally; quadratic in def count). Regenerate's 3 pushes (since 11-10) never got CI:
