@@ -45,7 +45,10 @@ entries rather than adding.
 - **Tool versions Renovate can see.** A version no manager reads stays put silently: use a regex `customManagers`
   entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json had none). Biome config points `$schema` at
   `./node_modules/@biomejs/biome/configuration_schema.json` (countdown-server), not a versioned URL, which needs
-  `biome migrate` after every bump. uv and Python come from `.tool-versions` (countdown, countdown-server).
+  `biome migrate` after every bump. uv and Python come from `.tool-versions` (countdown, countdown-server, countdown-api);
+setup-uv without `version-file` takes the latest uv. Renovate's pre-commit manager is off by default, so a remote
+hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hook, so uv.lock is its one pin
+(openapi-codegen's remote hook sat at 0.17.0 against 0.17.6).
 - **`uv sync --no-dev` drops only `dev`.** With `default-groups` naming more groups (lint), an image install needs
   `--no-default-groups`; countdown-server's broker image carried the lint tools (+34 MB compressed per arch).
 
