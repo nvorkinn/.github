@@ -13,7 +13,8 @@ default setup (runs on PRs, ~48 s). Global PR Status pattern in place (all-check
 CI, CodeQL, GHAS; approves). `release.yml` on hand-pushed `v*` tags (or dispatch): verify tag on main, build with
 the version stamped from the tag, try the wheel, attach wheel/sdist/SHA256SUMS (no clobber). Consumers (countdown-api,
 countdown via its lock) take the git tag, not the wheel, since countdown-api #112 (11-21, Dependabot couldn't fetch
-release files); Renovate bumps the tag there. Mostly Renovate PRs; merges are human-paced (minutes to hours).
+release files); Renovate bumps the tag there. countdown-api generates only the models (`only=["models"]`,
+generate.py:250), so the client and blueprint runtimes (runtime/*_base.py) run nowhere in the estate. Mostly Renovate PRs; merges are human-paced (minutes to hours).
 
 ## Decisions
 
@@ -37,3 +38,7 @@ release files); Renovate bumps the tag there. Mostly Renovate PRs; merges are hu
   pre-commit manager is off) vs 0.17.6 in uv.lock, no lint difference on HEAD yet; the three uv siblings use local
   `uv run --frozen` hooks and .tool-versions. README Install still recommends the release wheel over the git tag that
   every consumer uses, and names pi-dashboard/auth-broker (renamed). Issue filed.
+- **runtime-and-observability** (2026-12-10): no change needed. Library; nothing deployed or scheduled. The client
+  runtime defaults to a 30 s timeout with no retries; the blueprint runtime catches only ApiHTTPError and logs once
+  (key names only). Neither is used by any estate repo (tree check of all 9), and no incident issues or PRs. Revisit if
+  a repo starts generating clients or blueprints. Report filed closed.
