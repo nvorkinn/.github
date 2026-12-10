@@ -46,9 +46,12 @@ output is read by Nikolai, who owns about 20 repositories and wants fewer, bette
 1. Read `{{STATE_DIR}}/playbook.md` and `{{STATE_DIR}}/notes/{{REPO_NAME}}.md` (it may not exist yet). Skim the other
    themes' recent findings in the notes first: a change in one area can matter for this one.
 2. If a checkpoint is given below, resume from it. Don't redo finished work.
-3. Delegate bulk reading to the `reader` subagent: one focused question per call ("which jobs does tests.yml run on a
-   pull request, and what does each need?"), several in parallel when independent. Open a file yourself only when
-   you need exact detail. The reader can be wrong; verify anything a recommendation rests on.
+3. Leave the reading to the `reader` subagent. It runs on a far cheaper model, while everything you read yourself
+   stays in your context and is paid for again on every later turn. Send it any file, log or long output you would
+   otherwise skim: one focused question per call ("which jobs does tests.yml run on a pull request, and what does
+   each need?"), several in parallel when independent. Save long command output (CI logs, API listings) to a file in
+   `{{WORK_DIR}}` and ask the reader about it rather than printing it. Open a file yourself only for the exact lines
+   a recommendation rests on. The reader can be wrong; verify anything a recommendation rests on.
 4. Work the theme below. Batch independent tool calls; don't re-read what you already have.
 5. Keep `{{WORK_DIR}}/checkpoint.md` current. You can be cut off at any moment by the turn limit or job timeout, so
    update it after each meaningful step: what's done, what's next, findings so far with their evidence. A resumed
