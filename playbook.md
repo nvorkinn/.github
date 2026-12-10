@@ -22,7 +22,9 @@ entries rather than adding.
   never re-saved. Only the job that installs the project saves (`save-cache: false` elsewhere, as countdown's
   lint.yml). Costly only when something builds from source (countdown on 3.15: lupa ~2.5 min every run, 0 MB entry);
   countdown-server's 0 MB main entry is harmless: bump-countdown-api.yml checks out without the submodule, so its key
-  differs. Check `actions/caches?key=setup-uv` sizes and compare keys with the test jobs' logs.
+  differs. Check `actions/caches?key=setup-uv` sizes and compare keys with the test jobs' logs. The key names the
+  runner's Python, not the `--python` a matrix job passes to `uv sync`, so matrix jobs share one entry unless
+  setup-uv gets `python-version` (openapi-codegen: 3.15 rebuilds PyYAML every run on a 40 KB hit).
 - **Python 3.15 and lupa.** lupa 2.8 (in countdown-server from `fakeredis[lua]`, which its tests need) has no x86_64
   manylinux wheel for 3.15 (2.9 is unreleased), so every setup-uv miss compiles it for ~2-2.5 min (countdown,
   countdown-server). The key changes with any pyproject.toml or uv.lock in the checkout, submodules included, but in
@@ -49,6 +51,9 @@ entries rather than adding.
 
 ## Reviewer methods
 
+- **Is anyone waiting on the check?** Before shortening a sub-minute check, compare Global PR Status time (it shows
+  as a job in the timings) with PR open-to-merge times; CodeQL default setup (~50 s) often bounds it. CodeQL runs
+  on push and weekly only in the-max-mix (#800) and countdown-server; on PRs in countdown and openapi-codegen.
 - **Finding flakes.** The timings file keeps only a run's latest attempt: Tests successes with `run_attempt > 1`, and
   single default-branch failures between successes, are the flake signal. `gh run view <id> --log-failed` names the
   test; `gh api repos/<r>/commits?path=<test>` shows whether it was fixed since.
