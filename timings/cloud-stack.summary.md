@@ -1,6 +1,6 @@
 # CI timings: nvorkinn/cloud-stack
 
-Collected 2026-12-10T18:21:04Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-11T19:40:38Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
@@ -10,19 +10,19 @@ Collected 2026-12-10T18:21:04Z; default branch `main`. Durations in minutes, wal
 | DNS | `.github/workflows/dns.yml` | ci | pull_request | 3 | 0 | 0.2 | 0.2 | too few runs |
 | DNS | `.github/workflows/dns.yml` | ci | push | 2 | 0 | 0.2 | 0.3 | too few runs |
 
-## Daily trend (oldest first, 2026-11-20 to 2026-12-10)
+## Daily trend (oldest first, 2026-11-21 to 2026-12-11)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Deploy (push)
-  - median: . . . . . . . . . . . 0.5 . . 0.4 0.5 0.4 . . 0.5 .
-  - failed: . . . . . . . . . . . 0 . . 0 0 0 . . 0 .
+  - median: . . . . . . . . . . 0.5 . . 0.4 0.5 0.4 . . 0.5 . .
+  - failed: . . . . . . . . . . 0 . . 0 0 0 . . 0 . .
 - DNS (pull_request)
-  - median: . . . . . . . . . . . 0.2 . . 0.2 . . . . . .
-  - failed: . . . . . . . . . . . 0 . . 0 . . . . . .
+  - median: . . . . . . . . . . 0.2 . . 0.2 . . . . . . .
+  - failed: . . . . . . . . . . 0 . . 0 . . . . . . .
 - DNS (push)
-  - median: . . . . . . . . . . . 0.2 . . . . . . . . .
-  - failed: . . . . . . . . . . . 0 . . . . . . . . .
+  - median: . . . . . . . . . . 0.2 . . . . . . . . . .
+  - failed: . . . . . . . . . . 0 . . . . . . . . . .
 
 ## Jobs (sampled runs with job detail)
 

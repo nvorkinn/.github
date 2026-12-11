@@ -1,6 +1,6 @@
 # CI timings: nvorkinn/server-config
 
-Collected 2026-12-10T18:21:04Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-11T19:40:38Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
@@ -10,19 +10,19 @@ Collected 2026-12-10T18:21:04Z; default branch `main`. Durations in minutes, wal
 | Test | `.github/workflows/test.yml` | ci | push | 12 | 0 | 1.0 | 1.3 | too few runs |
 | Release | `.github/workflows/release.yml` | release | other | 7 | 1 | 1.4 | 1.7 | too few runs |
 
-## Daily trend (oldest first, 2026-11-20 to 2026-12-10)
+## Daily trend (oldest first, 2026-11-21 to 2026-12-11)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Test (pull_request)
-  - median: . 4.4 . . . . . . . 2.3 2.0 1.3 . . 2.9 1.3 . . . . .
-  - failed: . 0 . . . . . . . 1 0 0 . . 0 0 . . . . .
+  - median: 4.4 . . . . . . . 2.3 2.0 1.3 . . 2.9 1.3 . . . . . .
+  - failed: 0 . . . . . . . 1 0 0 . . 0 0 . . . . . .
 - Test (push)
-  - median: . 2.2 . . . . . . . 1.3 1.1 1.1 . . 1.1 1.1 . . . . .
-  - failed: . 0 . . . . . . . 0 0 0 . . 0 0 . . . . .
+  - median: 2.2 . . . . . . . 1.3 1.1 1.1 . . 1.1 1.1 . . . . . .
+  - failed: 0 . . . . . . . 0 0 0 . . 0 0 . . . . . .
 - Release (other)
-  - median: . 1.7 . . . . . . . - 1.4 1.4 . . 1.4 . . . . . .
-  - failed: . 0 . . . . . . . 1 0 0 . . 0 . . . . . .
+  - median: 1.7 . . . . . . . - 1.4 1.4 . . 1.4 . . . . . . .
+  - failed: 0 . . . . . . . 1 0 0 . . 0 . . . . . . .
 
 ## Jobs (sampled runs with job detail)
 
