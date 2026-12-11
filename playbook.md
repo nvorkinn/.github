@@ -25,11 +25,10 @@ entries rather than adding.
   differs. Check `actions/caches?key=setup-uv` sizes and compare keys with the test jobs' logs. The key names the
   runner's Python, not the `--python` a matrix job passes to `uv sync`, so matrix jobs share one entry unless
   setup-uv gets `python-version` (openapi-codegen: 3.15 rebuilds PyYAML every run on a 40 KB hit).
-- **Python 3.15 and lupa.** lupa 2.8 (in countdown-server from `fakeredis[lua]`, which its tests need) has no x86_64
-  manylinux wheel for 3.15 (2.9 is unreleased), so every setup-uv miss compiles it for ~2-2.5 min (countdown,
-  countdown-server). The key changes with any pyproject.toml or uv.lock in the checkout, submodules included, but in
-  countdown-server only 1 of 52 submodule bumps changed it. When lupa ships wheels, run `uv lock --upgrade-package
-  lupa` by hand: Renovate won't propose it.
+- **Python 3.15 and lupa.** lupa 2.8 (from `fakeredis[lua]`) has no x86_64 manylinux wheel for 3.15 (2.9 is
+  unreleased), so every setup-uv miss compiles it for ~2-2.5 min (countdown). countdown-server dropped the extra for a
+  Python stand-in of its Lua script (6035764d): misses there now cost seconds. When lupa ships wheels, run
+  `uv lock --upgrade-package lupa` by hand: Renovate won't propose it.
 - **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency
   audits, stale spelling words) run on a schedule and notify the owner instead of blocking PRs.
 
@@ -143,6 +142,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   in any readable repo, so "who learns it's down" is answered by dashboards only; check before proposing a new tool
   (rejected in media-stack, countdown, countdown-server). Check that each emitted series is on a dashboard: list the
   dashboard `expr`s and grep the estate for the metric names (esp32's 7 fields appeared on none, 12-10).
+- **Buildx GHA cache: a stage that hit, then missed.** Each push export writes a numbered index entry
+  (`actions/caches?key=index-image-<name>`, `#N`); match created/last-accessed times to runs to see which index a build
+  read, and check the stage's blobs still exist before blaming eviction. countdown-server's pmtiles stage hit from an
+  index written by a full build and missed from one written by an all-cached build (cause unknown, 2026-12-11).
 - **Cache pressure.** `gh api repos/<r>/actions/cache/usage` plus the oldest `last_accessed_at` in
   `actions/caches`: an oldest access well under 7 days means size eviction. Before calling it harmful, look for misses
   in step times (bimodal build or install steps); countdown-server at 10.9 GB showed none.

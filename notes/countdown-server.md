@@ -9,11 +9,13 @@ The broker (Python, gunicorn, uv; `vendor/countdown-api` is the contract submodu
 2026-12-05) plus infra images (caddy arm64-only, fluent-bit, victoria-metrics/logs, sqlite-web). Public repo, so
 runner minutes are free.
 
-CI: `tests.yml` on PR and push to main: `test` in 3 pytest-shard shards (Redis via docker, Codecov), `ty` (+deptry),
-`image` matrix x5 (buildx with GHA cache scope `image-<name>`, Trivy blocking, config checks; broker also starts its
-services; buildx `cache-to` on push only since 90ee489f). Critical path is `test image (broker)` (~75 s, leads the
-slowest shard by ~5-15 s) on a setup-uv cache hit. The broker build
-fetches geodata (dbip, places, zctas, mta, LA Metro from gitlab.com) in per-file stages keyed on server ETags.
+CI: `tests.yml` on PR and push to main: `changes` (dorny/paths-filter; PRs run `e2e` (browser tests), `ty` (+deptry)
+and each image's build only for what they change, main runs everything), `test` in 3 pytest-shard shards (Redis via
+docker, Codecov), `image` matrix (buildx, GHA cache scope `image-<name>`, mode=max, `cache-to` on push only since
+90ee489f; Trivy blocking, config checks; broker also starts its services). Critical path is `test image (broker)`
+(~60-100 s on a cache hit, level with the slowest shard). The broker image builds the pmtiles CLI from pinned Go source
+(a0d8f813, 2026-12-11): the release binary carries 47 fixed HIGH CVEs (Dockerfile comment); on a miss that stage
+costs 85-98 s. The broker build fetches geodata in per-file stages keyed on server ETags.
 `lint.yml` = pre-commit (Biome via npm ci). CodeQL on push and weekly only. Claude Code Review on PRs (skips
 Renovate). Cloudflare plans on PRs touching infra/cloudflare. Global PR Status in place (all-checks waits for Tests,
 Cloudflare, Lint, Claude Code Review, GHAS). Concurrency cancels superseded PR runs. Release uses registry cache,
@@ -35,11 +37,9 @@ Build tooling: one uv.lock (`default-groups = ["dev", "lint"]`, lint tools run f
 Biome from package-lock.json, runner's preinstalled Node). uv 0.13.13 and Python 3.15 pinned in `.tool-versions`
 (#701, #704, 2026-12-08), read by setup-uv in CI and the image builds. Renovate (shared preset, no group rules)
 replaced Dependabot 2026-12-04 (#658); `cloneSubmodules` since 0fecbd92. CI's Redis is read from docker-compose.yml.
-tflint hook exists only locally. setup-uv cache: one key (Python + hash of every pyproject.toml/uv.lock, the
-submodule's included), saved by whichever of ty/shards/lint finishes first, all installing the same groups; works
-(hits after one miss). `fakeredis[lua]` pulls lupa 2.8, which has no x86_64 manylinux wheel on 3.15: every miss
-compiles it (~2-2.5 min). Tests run the real enqueue Lua script on fakeredis (test_render_jobs.py:147-158), so the
-extra is needed. bump-countdown-api.yml's setup-uv saves a 0 MB entry under another key (no submodule checkout).
+tflint hook exists only locally. setup-uv cache keyed on uv.lock alone (7d13e725, 2026-12-10). lupa is gone: tests run a
+Python stand-in for the enqueue script on fakeredis (6035764d, 2026-12-10), so a setup-uv miss now costs little (runs
+80-114 s, 80 MB entry). bump-countdown-api.yml's setup-uv saves a 0 MB entry under another key.
 
 ## Decisions
 
@@ -47,11 +47,11 @@ extra is needed. bump-countdown-api.yml's setup-uv saves a 0 MB entry under anot
 - Trivy blocks PRs; `.trivyignore` entries carry an expiry (tests.yml comment), as in countdown.
 - Production is promoted by hand when the owner chooses (4 promotes vs 84 releases in 21 days): design, not delay.
 - Bump PRs stay red until the server serves what the new contract adds (contract tests); that is the check working.
+  They are the largest share of PR failures (39 of 86 since 11-23), with Trivy blocks on newly published CVEs.
+- pmtiles is built from source, not taken as the release binary, for Trivy (Dockerfile:40-47).
 
 ## Rejected ideas
 
-- 2026-12-08 Narrowing setup-uv's `cache-dependency-glob` to the root uv.lock: 1 of 52 submodule-only bumps in 21
-  days changed the key; nearly all key changes come from the root lock. Dropping `fakeredis[lua]`: tests need it.
 - 2026-12-07 Push alerting / an uptime monitor for the broker: none in the estate (playbook); no incident here went
   unnoticed for lack of one. Re-raise only with an outage found late.
 
@@ -62,10 +62,11 @@ extra is needed. bump-countdown-api.yml's setup-uv saves a 0 MB entry under anot
   12-04 from countdown's prune on the shared host ("failed commit on ref ... ingest", which `retry_lost_lease` doesn't
   match). Rollback across a migration fails (Alembic CommandError, reproduced) after `_back_up` deleted the only
   pre-migration copy. Issue: releases-and-deployment report of 2026-12-05.
-- **tests-and-checks** (2026-12-08): Tests +208% / Lint +1186% flags are setup-uv misses after Python 3.15 (#704)
-  compiling lupa: miss runs 206-268 s vs hits 67-81 s, Lint pre-commit 118-166 s vs 6-9 s. ~26 key changes in 21 days
-  (11 Dependabot, now gone). No lupa release with cp315 wheels yet (2.9 unreleased). 12-08 failures real. Issue:
-  tests-and-checks report of 2026-12-08 (closed).
+- **tests-and-checks** (2026-12-11): lupa compile gone (6035764d). New slow mode: broker `Build image` rebuilding the
+  pmtiles stage (RUN 85-98 s; PR Tests 188-193 s vs 80-116 s). It hit reading index-image-broker #198 (written by a
+  full build) and missed twice reading #199 (written 15:21 by an all-cached build); blobs still present, Dockerfile and
+  golang digest unchanged; cause unknown. Cache 10.7 GB (>10 GB) but no eviction misses. No flakes (3 reruns/400).
+  Issue: tests-and-checks report of 2026-12-11.
 - **structure-and-build-tooling** (2026-12-06): Renovate has updated no Python dependency since replacing
   Dependabot: pep621 detects none of the unconstrained deps, and the filelock security fix failed ("artifact update
   failed"; `uv lock` needs the submodule, countdown has `cloneSubmodules: true`). Broker image ships the `lint` group
