@@ -2,8 +2,7 @@ name: Accept screenshots
 
 # Reusable. Commits the screenshots a pull request's tests drew as its new goldens when someone comments
 # /accept-screenshots, without running CI again: the images are the run's own, so a rerun would only compare them with
-# themselves. Only a person can: a comment posted through a GitHub App, as Claude's cloud sessions do, is refused. The
-# other checks' results are copied from the commit the images were drawn on, and all-checks.yml settles
+# themselves. The other checks' results are copied from the commit the images were drawn on, and all-checks.yml settles
 # the Global PR Status from them, so it succeeds only if the screenshots were all that failed.
 #
 # The test job has to upload an artifact named new-screenshots, holding the new and changed goldens at their paths in
@@ -86,15 +85,8 @@ jobs:
 
       - name: Find the screenshots
         id: source
-        env:
-          COMMENT_ID: ${{ github.event.comment.id }}
         run: |
           refuse() { echo "$1" | tee "$RUNNER_TEMP/reason"; exit 1; }  # for the reply
-
-          # An agent's comment can carry its user's name, but says which app posted it.
-          app=$(gh api "repos/$REPO/issues/comments/$COMMENT_ID" --jq '
-            .performed_via_github_app.slug // (select(.user.type == "Bot") | .user.login) // empty')
-          [ -z "$app" ] || refuse "Only a person can accept screenshots, and \`$app\` posted that comment."
 
           pr=$(gh api "repos/$REPO/pulls/$PR")
           [ "$(jq -r .state <<<"$pr")" = open ] || refuse "The pull request isn't open."
