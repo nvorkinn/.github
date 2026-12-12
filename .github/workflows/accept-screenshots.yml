@@ -1,0 +1,274 @@
+name: Accept screenshots
+
+# Reusable. Commits the screenshots a pull request's tests drew as its new goldens when someone adds the
+# accept-screenshots label, without running CI again: the images are the run's own, so a rerun would only compare them
+# with themselves. The other checks' results are copied from the commit the images were drawn on, and all-checks.yml
+# settles the Global PR Status from them, so it succeeds only if the screenshots were all that failed. The label is
+# removed at the end, so it can be added again.
+#
+# The test job has to upload an artifact named new-screenshots, holding the new and changed goldens at their paths in
+# the repository, and only when drawing them afresh (the test tool's update mode) passed. That shows that nothing but
+# the screenshots failed, and that none is missing from the artifact.
+#
+# Call it from a workflow in the consumer repository, and list that workflow in its All checks trigger: its runs are
+# among the pull request's own.
+#
+#   name: Accept screenshots
+#   on:
+#     pull_request:
+#       types: [ labeled ]
+#   permissions: {}
+#   jobs:
+#     accept-screenshots:
+#       if: github.event.label.name == 'accept-screenshots'
+#       permissions: { actions: read, checks: write, contents: write, pull-requests: write }
+#       uses: nvorkinn/.github/.github/workflows/accept-screenshots.yml@<release commit SHA>  # vX.Y.Z, never main
+#       with:
+#         workflow: tests.yml
+#         job: snapshots
+#         paths: ^tests/images/[^/]+\.png$
+on:
+  workflow_call:
+    inputs:
+      workflow:
+        description: The file name of the workflow whose job compares the screenshots.
+        required: true
+        type: string
+      job:
+        description: That job's name, as its check shows it.
+        required: true
+        type: string
+      paths:
+        description: A regex that the path of every accepted file has to match.
+        required: true
+        type: string
+      approve:
+        description: As all-checks.yml's input.
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  accept:
+    name: accept
+    runs-on: ubuntu-latest
+    # A fork's token can't push or reply.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 25
+    permissions:
+      actions: read  # find the tests' run and download its screenshots
+      checks: write  # copy the checks to the new commit
+      contents: write  # push the new commit
+      pull-requests: write  # reply, and remove the label
+    concurrency:
+      group: accept-screenshots-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    outputs:
+      sha: ${{ steps.checks.outputs.sha }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      # The commit the label was added to. If the branch has moved on since, the push fails.
+      SHA: ${{ github.event.pull_request.head.sha }}
+      ACCEPTED_BY: ${{ github.event.sender.login }}
+      WORKFLOW: ${{ inputs.workflow }}
+      JOB: ${{ inputs.job }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Find the screenshots
+        id: source
+        run: |
+          # Not a failure: this run is among the pull request's checks, so failing would turn it red.
+          refuse() { echo "$1" | tee "$RUNNER_TEMP/reason"; exit 0; }
+
+          run=$(gh api "repos/$REPO/actions/workflows/$WORKFLOW/runs?head_sha=$SHA&event=pull_request&per_page=100" \
+            --jq '.workflow_runs | max_by(.id) // empty')
+          [ -n "$run" ] || refuse "$WORKFLOW hasn't run on $SHA."
+          run_id=$(jq -r .id <<<"$run")
+          run_url=$(jq -r .html_url <<<"$run")
+          [ "$(jq -r .status <<<"$run")" = completed ] ||
+            refuse "[The tests]($run_url) are still running. Add the label again once they have finished."
+
+          started=$(gh api --paginate "repos/$REPO/actions/runs/$run_id/jobs?per_page=100" \
+            --jq '.jobs[] | select(.name == env.JOB and .conclusion == "failure") | .started_at')
+          [ -n "$started" ] ||
+            refuse "\`$JOB\` didn't fail in [the latest run]($run_url), so there is nothing to accept."
+          # An earlier attempt's screenshots stay listed after a rerun, so only those drawn since the job started count.
+          artifact=$(STARTED="$started" gh api "repos/$REPO/actions/runs/$run_id/artifacts?name=new-screenshots" \
+            --jq '[.artifacts[] | select((.expired | not) and .created_at >= env.STARTED)]
+                  | max_by(.id) | .id // empty')
+          [ -n "$artifact" ] ||
+            refuse "\`$JOB\` left no screenshots to accept in [the latest run]($run_url): something else failed in \
+          it, or they have expired."
+
+          {
+            echo "run_id=$run_id"
+            echo "run_url=$run_url"
+            echo "artifact=$artifact"
+          } >> "$GITHUB_OUTPUT"
+
+      # Their results are copied to the new commit, so each needs one. This workflow's own runs are left out.
+      - name: Wait for the commit's other checks
+        id: wait
+        if: steps.source.outputs.artifact
+        run: |
+          for _ in $(seq 45); do
+            runs=$(gh api --paginate "repos/$REPO/actions/runs?head_sha=$SHA&per_page=100" \
+              --jq '.workflow_runs[] | select(.status != "completed" and .name != env.GITHUB_WORKFLOW) | .name')
+            checks=$(gh api --paginate "repos/$REPO/commits/$SHA/check-runs?filter=latest&per_page=100" --jq '
+              .check_runs[] | select(.status != "completed" and .app.slug != "github-actions") | .name')
+            pending=$(printf '%s\n%s\n' "$runs" "$checks" | sed '/^$/d' | sort -u | paste -sd, -)
+            if [ -z "$pending" ]; then
+              echo "done=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Still running: $pending"
+            sleep 20
+          done
+          echo "Some checks on $SHA are still running after 15 minutes: $pending." | tee "$RUNNER_TEMP/reason"
+
+      # Nothing in it is run: the job can write to the repository.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: steps.wait.outputs.done
+        with:
+          ref: ${{ env.SHA }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        if: steps.wait.outputs.done
+        with:
+          artifact-ids: ${{ steps.source.outputs.artifact }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/new-screenshots
+
+      - name: Commit the screenshots
+        id: commit
+        if: steps.wait.outputs.done
+        env:
+          PATHS: ${{ inputs.paths }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          RUN_URL: ${{ steps.source.outputs.run_url }}
+        run: |
+          # Not a failure: this run is among the pull request's checks, so failing would turn it red.
+          refuse() { echo "$1" | tee "$RUNNER_TEMP/reason"; exit 0; }
+
+          while IFS= read -r -d '' file; do
+            [[ $file =~ $PATHS ]] || refuse "The screenshots include \`$file\`, which isn't a golden's path."
+          done < <(find "$RUNNER_TEMP/new-screenshots" ! -type d -printf '%P\0')
+          cp -R "$RUNNER_TEMP/new-screenshots/." .
+          git add --all
+          count=$(git diff --cached --name-only | wc -l)
+          [ "$count" -gt 0 ] || refuse "The screenshots are the same as the goldens on the branch."
+
+          # A push with GITHUB_TOKEN still creates the pull request's runs, waiting for approval; [skip ci] stops that.
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet --file=- <<EOF
+          Accept the new screenshots
+
+          Drawn by $RUN_URL on $SHA.
+          Accepted by $ACCEPTED_BY.
+
+          [skip ci]
+          EOF
+          git push --quiet "https://x-access-token:$GH_TOKEN@github.com/$REPO.git" "HEAD:refs/heads/$BRANCH" ||
+            refuse "The new screenshots couldn't be pushed to \`$BRANCH\`, probably because it has a newer commit."
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Copy the checks to the new commit
+        id: checks
+        if: steps.commit.outputs.sha
+        env:
+          RUN_ID: ${{ steps.source.outputs.run_id }}
+          NEW_SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          # As all-checks.yml sees them, less this run: the latest run of each workflow, and its checks and other apps'.
+          # A name shared by several checks is copied once, with the worst result, and so is a run that failed without
+          # any of its jobs failing (a workflow file GitHub couldn't read, say).
+          runs=$(gh api --paginate "repos/$REPO/actions/runs?head_sha=$SHA&per_page=100" |
+            jq -s '[.[].workflow_runs[] | select(.name != env.GITHUB_WORKFLOW)]
+                   | group_by([.workflow_id, .event]) | map(max_by(.id))')
+          gh api --paginate "repos/$REPO/commits/$SHA/check-runs?filter=latest&per_page=100" |
+            jq -sc --argjson runs "$runs" '
+              def ok: IN("success", "skipped", "neutral");
+              def run_id: (.html_url // "" | capture("/actions/runs/(?<id>[0-9]+)/") | .id | tonumber) // null;
+              [.[].check_runs[]
+                | select(.name | split(" / ")[-1] | IN("all-checks", "Global PR Status") | not)
+                | {name, conclusion, url: .html_url, run: run_id}
+                | select(.run == null or (.run | IN($runs[].id)))
+                | if .name == env.JOB and .run == (env.RUN_ID | tonumber)
+                  then . + {conclusion: "success", accepted: true} else . end] as $checks
+              | [$runs[] | select((.conclusion | ok | not) and (.id | tostring) != env.RUN_ID)
+                  | select(.id | IN($checks[] | select(.conclusion | ok | not) | .run) | not)
+                  | {name, conclusion, url: .html_url}] as $broken
+              | $checks + $broken | group_by(.name) | map(max_by(.conclusion | ok | not)) | .[]' > "$RUNNER_TEMP/checks"
+
+          while IFS= read -r check; do
+            jq --arg sha "$NEW_SHA" '{
+              name, head_sha: $sha, status: "completed", details_url: .url,
+              conclusion: (.conclusion | if IN("success", "skipped", "neutral", "cancelled", "timed_out") then .
+                                         else "failure" end),
+              output: {
+                title: (if .accepted then "Screenshots accepted by \(env.ACCEPTED_BY)"
+                        else "Copied from \(env.SHA[:7])" end),
+                summary: "This commit only changes screenshots, so no checks ran on it. The check itself: \(.url)"
+              }}' <<<"$check" |
+              gh api --method POST "repos/$REPO/check-runs" --input - --jq '"\(.name): \(.conclusion)"'
+          done < "$RUNNER_TEMP/checks"
+          gh api --method POST "repos/$REPO/check-runs" -f name='Global PR Status' -f head_sha="$NEW_SHA" \
+            -f status=in_progress --jq .id
+          {
+            echo "sha=$NEW_SHA"
+            echo "failing=$(jq -rs '
+              map(select(.conclusion | IN("success", "skipped", "neutral") | not) | "`\(.name)`") | join(", ")
+            ' "$RUNNER_TEMP/checks")"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Reply
+        if: always()
+        env:
+          COUNT: ${{ steps.commit.outputs.count }}
+          COMMIT: ${{ steps.commit.outputs.sha }}
+          CHECKED: ${{ steps.checks.outputs.sha }}
+          FAILING: ${{ steps.checks.outputs.failing }}
+          THIS_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$CHECKED" ]; then
+            body="Accepted $COUNT new or changed screenshot(s) in $COMMIT without running CI again. \
+          Pull the branch before you commit to it."
+            [ -z "$FAILING" ] || body+=" These checks had failed before and still count: $FAILING."
+          elif [ -n "$COMMIT" ]; then
+            body="Accepted $COUNT new or changed screenshot(s) in $COMMIT, but \
+          [its checks couldn't be set]($THIS_RUN). Push another commit to run CI."
+          elif [ -s "$RUNNER_TEMP/reason" ]; then
+            body="No screenshots accepted. $(cat "$RUNNER_TEMP/reason")"
+          else
+            body="No screenshots accepted: [something went wrong]($THIS_RUN)."
+          fi
+          gh api --method POST "repos/$REPO/issues/$PR/comments" -f body="$body" --jq .html_url ||
+            echo "::warning::Couldn't reply: $body"
+
+      - name: Remove the label
+        if: always()
+        env:
+          LABEL: ${{ github.event.label.name }}
+        run: gh api --method DELETE "repos/$REPO/issues/$PR/labels/$LABEL" --silent
+
+  settle:
+    name: settle
+    needs: accept
+    if: needs.accept.outputs.sha
+    permissions:
+      actions: read  # list the new commit's workflow runs
+      checks: write  # complete its Global PR Status check run
+      contents: read  # read its check runs
+      pull-requests: write  # approve the pull request when `approve` is set
+    uses: ./.github/workflows/all-checks.yml
+    with:
+      sha: ${{ needs.accept.outputs.sha }}
+      approve: ${{ inputs.approve }}

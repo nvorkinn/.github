@@ -38,6 +38,12 @@ on:
         required: false
         type: boolean
         default: false
+      sha:
+        description: >-
+          The commit whose check to settle, when the caller isn't triggered by workflow_run (accept-screenshots.yml).
+        required: false
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -55,10 +61,10 @@ jobs:
     # Runs for the same commit settle one at a time; a queued one replaces an older queued one, and the last to run
     # sees everything that finished before it.
     concurrency:
-      group: all-checks-${{ github.event.workflow_run.head_sha }}
+      group: all-checks-${{ inputs.sha || github.event.workflow_run.head_sha }}
       cancel-in-progress: false
     # CodeQL's default setup runs with the event "dynamic".
-    if: contains(fromJSON('["pull_request", "dynamic"]'), github.event.workflow_run.event)
+    if: inputs.sha || contains(fromJSON('["pull_request", "dynamic"]'), github.event.workflow_run.event)
     timeout-minutes: 5
     steps:
       - name: Settle the Global PR Status check
@@ -66,7 +72,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          SHA: ${{ github.event.workflow_run.head_sha }}
+          SHA: ${{ inputs.sha || github.event.workflow_run.head_sha }}
           WORKFLOW_NAME: ${{ github.workflow }}
           # The status check itself is in progress until this finishes. Reusable jobs can have "caller / " prefixes.
           IGNORED_CHECKS: '["all-checks","Global PR Status"]'
