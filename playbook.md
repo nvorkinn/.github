@@ -105,6 +105,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Are release files used?** `gh api repos/<r>/releases --jq '.[].assets[]|[.name,.download_count]'`, and grep the
   consumers' lockfiles for the source: openapi-codegen's wheels fell from 1094 downloads to 1-3 once countdown-api took
   the git tag instead (Dependabot couldn't fetch release files).
+- **Who really dispatched it?** A `workflow_dispatch` started by another repo's PAT shows the PAT owner as actor.
+  Match dispatch `created_at` to upstream run ends before calling a dispatch manual (home-stack: 33/33 were
+  github-dashboard's Release, 1-4 s before it ended).
 - **Merge-to-release lag.** A GitHub release's `created_at` is its tagged commit's date and `published_at` is when it
   was made, so `gh api repos/<r>/releases` plus the main commit list gives the wait for hand-made tags without logs.
 - **Compose `--wait` and one-shot services.** `docker compose up --wait` fails (rc=1, "exited (0)") when any service
