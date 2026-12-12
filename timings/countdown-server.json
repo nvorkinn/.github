@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/countdown-server",
- "collected_at": "2026-12-11T19:40:38Z",
+ "collected_at": "2026-12-12T03:28:30Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/claude-code-review.yml": {
@@ -10,6 +10,15 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 48913335298,
+       "event": "pull_request",
+       "conclusion": "skipped",
+       "run_attempt": 1,
+       "created_at": "2026-12-12T01:31:08Z",
+       "duration_s": 9,
+       "head_sha": "6e646953f4ef1d781b28d7f3bab43c10fa0f5fd5"
+      },
       {
        "id": 48852605278,
        "event": "pull_request",
@@ -1374,25 +1383,9 @@
        "created_at": "2026-12-10T03:27:45Z",
        "duration_s": 51,
        "head_sha": "45d188ea026190652e277a485eda6ab1469f213b"
-      },
-      {
-       "id": 48463764822,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-10T03:21:47Z",
-       "duration_s": 35,
-       "head_sha": "2150db7b8ab93cc1880757b6087c82a0200fa5b2"
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 24,
-       "successes": 16,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 34
-      },
       "2026-11-22": {
        "runs": 16,
        "successes": 16,
@@ -1532,6 +1525,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 43
+      },
+      "2026-12-12": {
+       "runs": 1,
+       "successes": 0,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": null
       }
      }
     }
@@ -1544,6 +1544,15 @@
    "contexts": {
     "other": {
      "recent": [
+      {
+       "id": 48862747815,
+       "event": "issues",
+       "conclusion": "skipped",
+       "run_attempt": 1,
+       "created_at": "2026-12-11T19:52:13Z",
+       "duration_s": 1,
+       "head_sha": "51af28b28996ea14de3b126628f3c88e5981c76a"
+      },
       {
        "id": 48854276519,
        "event": "pull_request_review_comment",
@@ -1894,25 +1903,9 @@
        "created_at": "2026-12-05T16:27:20Z",
        "duration_s": 1,
        "head_sha": "62199d3e401af0b524fb2cb1d55aada65bf35470"
-      },
-      {
-       "id": 47540186017,
-       "event": "issues",
-       "conclusion": "skipped",
-       "run_attempt": 1,
-       "created_at": "2026-12-05T16:07:49Z",
-       "duration_s": 1,
-       "head_sha": "419fa7c547764ead148c33ddd728e3ee69d30e26"
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 14,
-       "successes": 0,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": null
-      },
       "2026-11-22": {
        "runs": 12,
        "successes": 0,
@@ -2040,7 +2033,7 @@
        "median_s": null
       },
       "2026-12-11": {
-       "runs": 13,
+       "runs": 14,
        "successes": 0,
        "failures": 0,
        "reruns": 0,
@@ -6863,13 +6856,6 @@
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 2,
-       "successes": 2,
-       "failures": 0,
-       "reruns": 1,
-       "median_s": 38
-      },
       "2026-11-22": {
        "runs": 1,
        "successes": 1,
@@ -16734,6 +16720,87 @@
     "pull_request": {
      "recent": [
       {
+       "id": 48913335450,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-12T01:31:08Z",
+       "duration_s": 27,
+       "head_sha": "6e646953f4ef1d781b28d7f3bab43c10fa0f5fd5",
+       "jobs": [
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-12T01:31:11Z",
+         "completed_at": "2026-12-12T01:31:34Z",
+         "duration_s": 23,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Install Biome",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 5,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 6,
+           "name": "Run pre-commit",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": 48852605279,
        "event": "pull_request",
        "conclusion": "success",
@@ -18333,79 +18400,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-11T08:21:45Z",
        "duration_s": 25,
-       "head_sha": "3be171dad568bfbc0ada812453d1d62edebc9e8a",
-       "jobs": [
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-11T08:21:48Z",
-         "completed_at": "2026-12-11T08:22:09Z",
-         "duration_s": 21,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 4,
-           "name": "Install Biome",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 5,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Run pre-commit",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "3be171dad568bfbc0ada812453d1d62edebc9e8a"
       },
       {
        "id": 48715001810,
@@ -18577,25 +18572,9 @@
        "created_at": "2026-12-10T03:27:45Z",
        "duration_s": 25,
        "head_sha": "45d188ea026190652e277a485eda6ab1469f213b"
-      },
-      {
-       "id": 48463764943,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-10T03:21:47Z",
-       "duration_s": 24,
-       "head_sha": "2150db7b8ab93cc1880757b6087c82a0200fa5b2"
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 23,
-       "successes": 21,
-       "failures": 2,
-       "reruns": 0,
-       "median_s": 16
-      },
       "2026-11-22": {
        "runs": 15,
        "successes": 15,
@@ -18732,6 +18711,13 @@
       "2026-12-11": {
        "runs": 23,
        "successes": 23,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 27
+      },
+      "2026-12-12": {
+       "runs": 1,
+       "successes": 1,
        "failures": 0,
        "reruns": 0,
        "median_s": 27
@@ -20542,13 +20528,6 @@
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 15,
-       "successes": 14,
-       "failures": 1,
-       "reruns": 0,
-       "median_s": 14
-      },
       "2026-11-22": {
        "runs": 11,
        "successes": 11,
@@ -51856,13 +51835,6 @@
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 131
-      },
       "2026-11-22": {
        "runs": 7,
        "successes": 7,
@@ -52000,6 +51972,306 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 48913335351,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-12T01:31:08Z",
+       "duration_s": 90,
+       "head_sha": "6e646953f4ef1d781b28d7f3bab43c10fa0f5fd5",
+       "jobs": [
+        {
+         "name": "changes",
+         "conclusion": "success",
+         "started_at": "2026-12-12T01:31:11Z",
+         "completed_at": "2026-12-12T01:31:17Z",
+         "duration_s": 6,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "test (shard 0)",
+         "conclusion": "success",
+         "started_at": "2026-12-12T01:31:11Z",
+         "completed_at": "2026-12-12T01:32:26Z",
+         "duration_s": 75,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 4,
+           "name": "Install redis-server",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Test browser logic",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Run tests",
+           "conclusion": "success",
+           "duration_s": 58
+          },
+          {
+           "number": 8,
+           "name": "Upload coverage to Codecov",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 15,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "test (shard 1)",
+         "conclusion": "success",
+         "started_at": "2026-12-12T01:31:11Z",
+         "completed_at": "2026-12-12T01:32:23Z",
+         "duration_s": 72,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 4,
+           "name": "Install redis-server",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Test browser logic",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run tests",
+           "conclusion": "success",
+           "duration_s": 56
+          },
+          {
+           "number": 8,
+           "name": "Upload coverage to Codecov",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 15,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "test (shard 2)",
+         "conclusion": "success",
+         "started_at": "2026-12-12T01:31:11Z",
+         "completed_at": "2026-12-12T01:32:37Z",
+         "duration_s": 86,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 4,
+           "name": "Install redis-server",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Install dependencies",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 6,
+           "name": "Test browser logic",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run tests",
+           "conclusion": "success",
+           "duration_s": 70
+          },
+          {
+           "number": 8,
+           "name": "Upload coverage to Codecov",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 15,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "e2e",
+         "conclusion": "skipped",
+         "started_at": "2026-12-12T01:31:17Z",
+         "completed_at": "2026-12-12T01:31:17Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "test image",
+         "conclusion": "skipped",
+         "started_at": "2026-12-12T01:31:17Z",
+         "completed_at": "2026-12-12T01:31:17Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "ty",
+         "conclusion": "skipped",
+         "started_at": "2026-12-12T01:31:17Z",
+         "completed_at": "2026-12-12T01:31:17Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
       {
        "id": 48852605432,
        "event": "pull_request",
@@ -62969,644 +63241,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-10T04:14:47Z",
        "duration_s": 77,
-       "head_sha": "85e9170f11c2c3437048a8f5301c2eac00819c69",
-       "jobs": [
-        {
-         "name": "changes",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:50Z",
-         "completed_at": "2026-12-10T04:14:54Z",
-         "duration_s": 4,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 1
-          }
-         ]
-        },
-        {
-         "name": "test (shard 0)",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:50Z",
-         "completed_at": "2026-12-10T04:16:01Z",
-         "duration_s": 71,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Install redis-server",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Test browser logic",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 7,
-           "name": "Run tests",
-           "conclusion": "success",
-           "duration_s": 40
-          },
-          {
-           "number": 8,
-           "name": "Upload coverage to Codecov",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 15,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test (shard 1)",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:50Z",
-         "completed_at": "2026-12-10T04:16:00Z",
-         "duration_s": 70,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 4,
-           "name": "Install redis-server",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Test browser logic",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run tests",
-           "conclusion": "success",
-           "duration_s": 55
-          },
-          {
-           "number": 8,
-           "name": "Upload coverage to Codecov",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 15,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test (shard 2)",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:50Z",
-         "completed_at": "2026-12-10T04:15:56Z",
-         "duration_s": 66,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Install redis-server",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Test browser logic",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run tests",
-           "conclusion": "success",
-           "duration_s": 47
-          },
-          {
-           "number": 8,
-           "name": "Upload coverage to Codecov",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 15,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:52Z",
-         "completed_at": "2026-12-10T04:16:17Z",
-         "duration_s": 85,
-         "queue_s": 0,
-         "steps": []
-        },
-        {
-         "name": "e2e",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:56Z",
-         "completed_at": "2026-12-10T04:15:31Z",
-         "duration_s": 35,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 4,
-           "name": "Install dependencies",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Type check the browser tests",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run the browser tests",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 7,
-           "name": "Upload the report",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 14,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test image (broker)",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:56Z",
-         "completed_at": "2026-12-10T04:16:03Z",
-         "duration_s": 67,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "IP location data versions",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Read Python and uv versions",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Pending Debian upgrades",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 7,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 18
-          },
-          {
-           "number": 8,
-           "name": "Scan image",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 9,
-           "name": "Check config",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 10,
-           "name": "Start its services",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 11,
-           "name": "Start VictoriaLogs",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Check the vmui dashboards",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Scan image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 21,
-           "name": "Post Build image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 22,
-           "name": "Post Read Python and uv versions",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 23,
-           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "ty",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:56Z",
-         "completed_at": "2026-12-10T04:15:11Z",
-         "duration_s": 15,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Type check",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Check dependencies",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test image (caddy)",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:14:58Z",
-         "completed_at": "2026-12-10T04:15:37Z",
-         "duration_s": 39,
-         "queue_s": 4,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 4,
-           "name": "IP location data versions",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Read Python and uv versions",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Pending Debian upgrades",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Build image",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 8,
-           "name": "Scan image",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 9,
-           "name": "Check config",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Start its services",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Start VictoriaLogs",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Check the vmui dashboards",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Scan image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Post Build image",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 22,
-           "name": "Post Read Python and uv versions",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 23,
-           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "85e9170f11c2c3437048a8f5301c2eac00819c69"
       },
       {
        "id": 48469096465,
@@ -63652,25 +63287,9 @@
        "created_at": "2026-12-10T03:27:45Z",
        "duration_s": 88,
        "head_sha": "45d188ea026190652e277a485eda6ab1469f213b"
-      },
-      {
-       "id": 48463764810,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-10T03:21:47Z",
-       "duration_s": 84,
-       "head_sha": "2150db7b8ab93cc1880757b6087c82a0200fa5b2"
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 23,
-       "successes": 21,
-       "failures": 2,
-       "reruns": 0,
-       "median_s": 87
-      },
       "2026-11-22": {
        "runs": 15,
        "successes": 11,
@@ -63810,6 +63429,13 @@
        "failures": 11,
        "reruns": 0,
        "median_s": 106
+      },
+      "2026-12-12": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 90
       }
      }
     },
@@ -85301,13 +84927,6 @@
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 15,
-       "successes": 15,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 65
-      },
       "2026-11-22": {
        "runs": 11,
        "successes": 11,
@@ -90166,13 +89785,6 @@
       }
      ],
      "daily": {
-      "2026-11-21": {
-       "runs": 31,
-       "successes": 31,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 67
-      },
       "2026-11-22": {
        "runs": 26,
        "successes": 26,
