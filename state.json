@@ -121,5 +121,10 @@
       "last_reviewed": "2026-12-10T17:32:36Z"
     }
   },
-  "checkpoint": null
+  "checkpoint": {
+    "repo": "nvorkinn/home-stack",
+    "since": "2026-12-12T03:39:04Z",
+    "summary": "# Checkpoint: home-stack / structure-and-build-tooling\nDone: read playbook, notes, timings summary. Checkout at /home/runner/work/.github/.github (home-stack content, shallow 1 commit). Files: compose.yaml 638 lines, README 114, caddy/, dns/, .github/{workflows,scripts}, settings.env, secrets-map.json, renovate.json5 (preset v1.10.0, nothing own).\nNext: reader survey (README commands vs build, tool pins in workflows, dead files), git history via gh.\n- History (gh pr list merged, 60 PRs to #17, saved work/prs.tsv): compose.yaml in 48, README in 30; human compose PRs 39, 26 also touch README. #75 lone Renovate digest PR (docker-socket-proxy, 12-07) outside the group, merged 18 h later; cause not checked.\n- Readers launched: README vs files; tool pins; compose structure.\n- Dashboard #72 (saved work/dashboard.md): no problems listed; detects 14 compose images, 2 caddy base, actions, preset. 4 compose images tag-only, no digest: henrygd/beszel 0.21.2 (compose.yaml:252), beszel-agent (:290), rhasspy/wyoming-whisper 3.12.0 (:457), wyoming-piper 2.5.6 (:467); renovate.json5:5 says \"Images are pinned by tag and digest\". Preset v1.10.0 (work/preset-default.json) has no pinDigests. github-dashboard :main intentional (notes).",
+    "theme": "structure-and-build-tooling"
+  }
 }
