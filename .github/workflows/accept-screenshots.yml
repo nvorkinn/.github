@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     # A fork's token can't push or reply.
     if: github.event.pull_request.head.repo.full_name == github.repository
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       actions: read  # find the tests' run and download its screenshots
       checks: write  # copy the checks to the new commit
@@ -258,6 +258,22 @@ jobs:
         env:
           LABEL: ${{ github.event.label.name }}
         run: gh api --method DELETE "repos/$REPO/issues/$PR/labels/$LABEL" --silent
+
+      # CodeQL's default setup ignores [skip ci]. A run that a push with GITHUB_TOKEN started doesn't trigger All checks
+      # when it finishes, so the Global PR Status would stay open if it were settled before then.
+      - name: Wait for GitHub's own runs on the new commit
+        if: steps.checks.outputs.sha
+        env:
+          NEW_SHA: ${{ steps.checks.outputs.sha }}
+        run: |
+          for _ in $(seq 60); do
+            pending=$(gh api --paginate "repos/$REPO/actions/runs?head_sha=$NEW_SHA&per_page=100" \
+              --jq '.workflow_runs[] | select(.status != "completed") | .name')
+            [ -n "$pending" ] || exit 0
+            echo "Still running: $pending"
+            sleep 10
+          done
+          echo "::warning::Still running after 10 minutes: $pending"
 
   settle:
     name: settle
