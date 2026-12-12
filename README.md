@@ -2,7 +2,9 @@
 
 Shared by nvorkinn's repositories:
 
-- `.github/workflows/`: reusable workflows (the Global PR Status checks).
+- `.github/workflows/`: reusable workflows: the Global PR Status checks, and `accept-screenshots.yml`, which commits the
+  screenshots a pull request's tests drew as its new goldens when someone comments `/accept-screenshots`, without
+  running CI again. Its header says what the calling repository's test job has to upload.
 - `actions/openbao-secrets`: a composite action that fetches a deploy's secrets from OpenBao into `.env` files, from the
   repository's own secrets map. The job logs in to OpenBao (`openbao.vorkinn.org`) with its GitHub OIDC token as a JWT
   role, so it needs `permissions: id-token: write` and no secrets in GitHub. The map names each value as `<path>#<key>`
