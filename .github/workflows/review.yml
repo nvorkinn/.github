@@ -46,27 +46,47 @@ jobs:
           print(f"deadline={int(time.time()) + 60 * budget['job_timeout_minutes']}")
           EOF
 
-      # An app token covers one owner: this lists the reviewed repositories this repository's owner holds. Those of
-      # other owners (nvor-labs) are public, and collect_timings.py reads them without it.
+      # An app token covers one owner, so there is one per owner below, each for that owner's repositories in
+      # reviewer/repos.yml; collect_timings.py uses each repository's owner's token (reviewer/scripts/tokens.py). This
+      # lists them per owner, as comma-separated names. An owner with no token step is only warned about: its
+      # repositories are read without a token, which works for public ones only.
       - name: List the reviewed repositories
         id: repos
-        env:
-          OWNER: ${{ github.repository_owner }}
         run: |
           python - <<'EOF' >> "$GITHUB_OUTPUT"
-          import os, yaml
-          repos = [entry["repo"].split("/", 1) for entry in yaml.safe_load(open("reviewer/repos.yml"))["repos"]]
-          print(f"names={','.join(name for owner, name in repos if owner == os.environ['OWNER'])}")
+          import sys, yaml
+          owners = {"nvorkinn": [], "nvor-labs": []}  # one token step each below
+          for entry in yaml.safe_load(open("reviewer/repos.yml"))["repos"]:
+              owner, name = entry["repo"].split("/", 1)
+              if owner not in owners:
+                  print(f"::warning::No app token for {owner}; {owner}/{name} is read without one.", file=sys.stderr)
+              owners.setdefault(owner, []).append(name)
+          for owner, names in owners.items():
+              print(f"{owner.replace('-', '_')}={','.join(names)}")
           EOF
 
-      # Read-only, and only for the repositories in reviewer/repos.yml: collect_timings.py reads workflows and runs.
+      # Read-only, and only for nvorkinn's repositories in reviewer/repos.yml: collect_timings.py reads
+      # workflows and runs. Skipped when repos.yml lists none.
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
-        id: app
+        id: app-nvorkinn
+        if: steps.repos.outputs.nvorkinn != ''
         with:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ steps.repos.outputs.names }}
+          owner: nvorkinn
+          repositories: ${{ steps.repos.outputs.nvorkinn }}
+          permission-actions: read
+          permission-contents: read
+
+      # The same for nvor-labs.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        id: app-nvor-labs
+        if: steps.repos.outputs.nvor_labs != ''
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+          owner: nvor-labs
+          repositories: ${{ steps.repos.outputs.nvor_labs }}
           permission-actions: read
           permission-contents: read
 
@@ -77,7 +97,8 @@ jobs:
 
       - name: Collect timings
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN_NVORKINN: ${{ steps.app-nvorkinn.outputs.token }}
+          GH_TOKEN_NVOR_LABS: ${{ steps.app-nvor-labs.outputs.token }}
         run: |
           python reviewer/scripts/collect_timings.py --config reviewer/config.yml --repos reviewer/repos.yml \
             --out-dir "$RUNNER_TEMP/state/timings"

@@ -14,7 +14,8 @@ and writes repo, theme and reason to $GITHUB_OUTPUT when it is set. In order, it
 4. the cell with the highest score, days since its last review times its repository's recent activity.
 
 Only enabled themes are picked; --exclude skips cells (e.g. ones already reviewed tonight). Activity comes from the
-GitHub API with the token in GH_TOKEN or GITHUB_TOKEN, and is fetched only when it comes to scoring.
+GitHub API, each repository read with its owner's token, GH_TOKEN_<OWNER> (see tokens.py), else GH_TOKEN or
+GITHUB_TOKEN, and is fetched only when it comes to scoring.
 """
 
 import argparse
@@ -30,6 +31,7 @@ import yaml
 
 import state as state_module
 from state import cell_key, format_time, now_utc, parse_time, repo_name
+from tokens import Tokens, resolve
 
 API = "https://api.github.com"
 PER_PAGE = 100
@@ -63,7 +65,8 @@ class GitHub:
     """Minimal GitHub REST client: just what scoring needs."""
 
     def __init__(self, token=None):
-        self.token = token if token is not None else os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+        # A Tokens, or one token for every request; by default each repository's owner's token from the environment.
+        self.tokens = resolve(token) if token is not None else Tokens.from_env()
 
     def get(self, path, params=None):
         url = f"{API}/{path.lstrip('/')}"
@@ -77,8 +80,9 @@ class GitHub:
                 "User-Agent": "estate-reviewer",
             },
         )
-        if self.token:
-            request.add_header("Authorization", f"Bearer {self.token}")
+        token = self.tokens.for_path(path)
+        if token:
+            request.add_header("Authorization", f"Bearer {token}")
         with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
             return json.load(response)
 

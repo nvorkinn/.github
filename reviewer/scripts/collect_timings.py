@@ -29,7 +29,8 @@ collection time and created before that window is never counted. Workflows match
 or `ignore_workflows` (repos.yml), as fnmatch patterns on the path, are not fetched at all; disabled workflows neither.
 
 Category (`ci`, `release`, `other`) is decided per workflow in `classify_workflow`; repos.yml `ci_workflows` and
-`release_workflows` override it. The token is read from GH_TOKEN or GITHUB_TOKEN. Dependencies: stdlib + PyYAML.
+`release_workflows` override it. Each repository is read with its owner's token, GH_TOKEN_<OWNER> (see tokens.py), else
+GH_TOKEN or GITHUB_TOKEN. Dependencies: stdlib + PyYAML.
 """
 
 import argparse
@@ -49,6 +50,8 @@ from datetime import UTC, datetime, timedelta
 
 import yaml
 
+from tokens import Tokens, resolve
+
 API_ROOT = "https://api.github.com"
 PER_PAGE = 100
 SEARCH_CAP = 1000  # filtered run listings return at most this many results
@@ -66,7 +69,7 @@ class GitHubAPI:
     """Minimal GitHub REST client: GET JSON, count calls, respect rate limits."""
 
     def __init__(self, token, root=API_ROOT, sleep=time.sleep, max_retries=5, min_remaining=50, max_wait_s=900):
-        self.token = token
+        self.tokens = resolve(token)  # a Tokens, or one token (or None) for every request
         self.root = root
         self.sleep = sleep
         self.max_retries = max_retries
@@ -83,8 +86,9 @@ class GitHubAPI:
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "estate-reviewer-collect-timings",
         }
-        if self.token:
-            headers["Authorization"] = f"Bearer {self.token}"
+        token = self.tokens.for_path(path)
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
         for attempt in range(self.max_retries + 1):
             self.calls += 1
             try:
@@ -490,7 +494,7 @@ def main(argv=None, api=None, now=None):
             parser.error(f"{args.repo} is not in {args.repos}")
 
     if api is None:
-        api = GitHubAPI(os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))
+        api = GitHubAPI(Tokens.from_env())
     now = now or datetime.now(UTC).replace(microsecond=0)
     os.makedirs(args.out_dir, exist_ok=True)
 
