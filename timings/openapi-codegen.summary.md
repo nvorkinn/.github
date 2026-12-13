@@ -1,12 +1,12 @@
 # CI timings: nvorkinn/openapi-codegen
 
-Collected 2026-12-13T07:06:39Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-13T08:02:31Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 28 | 0 | 0.8 | 1.2 | -2% |
+| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 29 | 0 | 0.8 | 1.2 | -2% |
 | CI | `.github/workflows/ci.yml` | ci | pull_request | 13 | 0 | 0.4 | 0.5 | +4% |
 | CI | `.github/workflows/ci.yml` | ci | push | 13 | 0 | 0.4 | 0.5 | +0% |
 | Release | `.github/workflows/release.yml` | release | other | 2 | 0 | 0.4 | 0.5 | too few runs |
