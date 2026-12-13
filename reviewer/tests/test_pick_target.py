@@ -192,6 +192,11 @@ class PickTest(unittest.TestCase):
         result = self.pick(current)
         self.assertEqual((result["repo"], result["theme"], result["reason"]), (MEDIA, TESTS, "checkpoint"))
 
+    def test_checkpoint_resumes_under_the_new_owner_after_a_move(self):
+        current = state.checkpoint(state.empty_state(), "nvorkinn/the-max-mix", TESTS, "half", when=NOW)
+        result = self.pick(current)
+        self.assertEqual((result["repo"], result["theme"], result["reason"]), (MAX_MIX, TESTS, "checkpoint"))
+
     def test_checkpoint_on_excluded_or_disabled_cell_is_ignored(self):
         current = state.checkpoint(state.empty_state(), MEDIA, TESTS, "half", when=NOW)
         self.assertEqual(self.pick(current, excluded=[f"{MEDIA}:{TESTS}"])["reason"], "never-reviewed")

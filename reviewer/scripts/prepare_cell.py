@@ -74,7 +74,7 @@ def main(argv=None):
     models = config["models"]
 
     checkpoint = state_module.load(args.state_dir).get("checkpoint") or {}
-    resuming = checkpoint.get("repo") == args.repo and checkpoint.get("theme") == args.theme
+    resuming = state_module.is_checkpoint_for(checkpoint, args.repo, args.theme)
     values = {
         "REPO": args.repo,
         "REPO_NAME": repo_name(args.repo),
