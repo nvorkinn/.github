@@ -1,37 +1,37 @@
 # CI timings: nvorkinn/media-stack
 
-Collected 2026-12-12T03:28:30Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-13T07:06:39Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Deploy | `.github/workflows/deploy.yml` | release | push | 6 | 1 | 0.2 | 1.0 | too few runs |
-| Deploy | `.github/workflows/deploy.yml` | release | other | 2 | 0 | 0.7 | 1.1 | too few runs |
+| Deploy | `.github/workflows/deploy.yml` | release | push | 7 | 1 | 0.2 | 0.4 | too few runs |
+| Deploy | `.github/workflows/deploy.yml` | release | other | 3 | 0 | 0.8 | 1.1 | too few runs |
 
-## Daily trend (oldest first, 2026-11-22 to 2026-12-12)
+## Daily trend (oldest first, 2026-11-23 to 2026-12-13)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Deploy (push)
-  - median: . . . . . . . . . 0.2 . . . 0.2 . 1.0 . . . . .
-  - failed: . . . . . . . . . 1 . . . 0 . 0 . . . . .
+  - median: . . . . . . . . 0.2 . . . 0.2 . 1.0 . . . . 0.4 .
+  - failed: . . . . . . . . 1 . . . 0 . 0 . . . . 0 .
 - Deploy (other)
-  - median: . . . . . . . . . 1.1 . . 0.2 . . . . . . . .
-  - failed: . . . . . . . . . 0 . . 0 . . . . . . . .
+  - median: . . . . . . . . 1.1 . . 0.2 . . . . . . . 0.8 .
+  - failed: . . . . . . . . 0 . . 0 . . . . . . . 0 .
 
 ## Jobs (sampled runs with job detail)
 
-### Deploy (push, 5 successful runs)
+### Deploy (push, 6 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| deploy | 5 | 0.2 | 0.9 | 2 |
+| deploy | 6 | 0.2 | 0.3 | 2 |
 
-### Deploy (other, 2 successful runs)
+### Deploy (other, 3 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| deploy | 2 | 0.6 | 1.0 | 2 |
+| deploy | 3 | 0.8 | 1.0 | 2 |
 
-Slowest steps of deploy: Deploy 0.4 (p90 0.9).
+Slowest steps of deploy: Deploy 0.6 (p90 0.9).
