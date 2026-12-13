@@ -10,7 +10,7 @@ entries rather than adding.
   nvorkinn/.github. Branch protection requires only that check, so path-filtered workflows can skip without blocking
   PRs. Corollaries: path filters and job skipping are safe in repos that use it; every workflow that runs on PRs must
   be listed in the caller's `workflow_run` trigger, or the check can settle before it finishes. Reference:
-  nvorkinn/the-max-mix.
+  nvor-labs/the-max-mix.
 - **Post-check work off the required path.** Reports and screenshot uploads run in a separate workflow triggered by
   `workflow_run` after the tests finish (the-max-mix `e2e-publish.yml`), so they never delay the required check.
 - **Scheduled checks stay out of all-checks.** Checks that can fail for reasons unrelated to the PR (dependency

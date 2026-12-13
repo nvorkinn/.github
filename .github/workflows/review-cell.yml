@@ -91,18 +91,21 @@ jobs:
           EOF
           cat "$GITHUB_OUTPUT"
 
+      # An app token covers one owner: this lists the reviewed repositories this repository's owner holds. Those of
+      # other owners (nvor-labs) are public, and pick_target.py reads them without it.
       - name: List the reviewed repositories
         id: repos
         if: steps.budget.outputs.go == 'true'
+        env:
+          OWNER: ${{ github.repository_owner }}
         run: |
           python - <<'EOF' >> "$GITHUB_OUTPUT"
-          import yaml
-          names = [entry["repo"].split("/", 1)[1] for entry in yaml.safe_load(open("reviewer/repos.yml"))["repos"]]
-          print(f"names={','.join(names)}")
+          import os, yaml
+          repos = [entry["repo"].split("/", 1) for entry in yaml.safe_load(open("reviewer/repos.yml"))["repos"]]
+          print(f"names={','.join(name for owner, name in repos if owner == os.environ['OWNER'])}")
           EOF
 
-      # Read-only, for the repositories in reviewer/repos.yml: pick_target.py reads their commits and pull requests,
-      # and the chosen one is checked out with it.
+      # Read-only, for the repositories in reviewer/repos.yml: pick_target.py reads their commits and pull requests.
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
         id: app
         if: steps.budget.outputs.go == 'true'
@@ -132,19 +135,37 @@ jobs:
           python reviewer/scripts/pick_target.py --config reviewer/config.yml --repos reviewer/repos.yml \
             --state-dir "$STATE" "${args[@]}"
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: steps.pick.outputs.repo != ''
-        with:
-          repository: ${{ steps.pick.outputs.repo }}
-          token: ${{ steps.app.outputs.token }}
-          persist-credentials: false
-
       - name: Name the chosen repository
         id: target
         if: steps.pick.outputs.repo != ''
         env:
           REPO: ${{ steps.pick.outputs.repo }}
-        run: echo "name=${REPO#*/}" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "owner=${REPO%%/*}" >> "$GITHUB_OUTPUT"
+          echo "name=${REPO#*/}" >> "$GITHUB_OUTPUT"
+
+      # The Action runs Claude in auto permission mode, which lets it run commands beyond --allowedTools (it uses gh to
+      # read CI logs and PR history), and sets up git and gh with this token. A read-only token for the target alone
+      # makes "report only" hold whatever the agent runs. The target is checked out with it too.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        id: read
+        if: steps.pick.outputs.repo != ''
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+          owner: ${{ steps.target.outputs.owner }}
+          repositories: ${{ steps.target.outputs.name }}
+          permission-contents: read
+          permission-actions: read
+          permission-issues: read
+          permission-pull-requests: read
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: steps.pick.outputs.repo != ''
+        with:
+          repository: ${{ steps.pick.outputs.repo }}
+          token: ${{ steps.read.outputs.token }}
+          persist-credentials: false
 
       # Files the report: issues (and labels) on the chosen repository only.
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
@@ -153,7 +174,7 @@ jobs:
         with:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
+          owner: ${{ steps.target.outputs.owner }}
           repositories: ${{ steps.target.outputs.name }}
           permission-issues: write
 
@@ -199,22 +220,6 @@ jobs:
             --repo "$REPO" --theme "$THEME" --turns "$TURNS" --open-issue-file "$WORK/open-issue.md"
           delimiter="PROMPT_$(openssl rand -hex 8)"
           { echo "prompt<<$delimiter"; cat "$WORK/prompt.md"; echo "$delimiter"; } >> "$GITHUB_OUTPUT"
-
-      # The Action runs Claude in auto permission mode, which lets it run commands beyond --allowedTools (it uses gh to
-      # read CI logs and PR history), and sets up git and gh with this token. A read-only token for the target alone
-      # makes "report only" hold whatever the agent runs.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
-        id: read
-        if: steps.pick.outputs.repo != ''
-        with:
-          client-id: ${{ vars.APP_CLIENT_ID }}
-          private-key: ${{ secrets.PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ steps.target.outputs.name }}
-          permission-contents: read
-          permission-actions: read
-          permission-issues: read
-          permission-pull-requests: read
 
       - name: Review
         id: claude

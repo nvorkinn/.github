@@ -46,13 +46,17 @@ jobs:
           print(f"deadline={int(time.time()) + 60 * budget['job_timeout_minutes']}")
           EOF
 
+      # An app token covers one owner: this lists the reviewed repositories this repository's owner holds. Those of
+      # other owners (nvor-labs) are public, and collect_timings.py reads them without it.
       - name: List the reviewed repositories
         id: repos
+        env:
+          OWNER: ${{ github.repository_owner }}
         run: |
           python - <<'EOF' >> "$GITHUB_OUTPUT"
-          import yaml
-          names = [entry["repo"].split("/", 1)[1] for entry in yaml.safe_load(open("reviewer/repos.yml"))["repos"]]
-          print(f"names={','.join(names)}")
+          import os, yaml
+          repos = [entry["repo"].split("/", 1) for entry in yaml.safe_load(open("reviewer/repos.yml"))["repos"]]
+          print(f"names={','.join(name for owner, name in repos if owner == os.environ['OWNER'])}")
           EOF
 
       # Read-only, and only for the repositories in reviewer/repos.yml: collect_timings.py reads workflows and runs.
