@@ -18,7 +18,9 @@ Shared by nvorkinn's repositories:
   target repository. Its state, notes and playbook live on the `reviewer-state` branch, started from `reviewer/seed/`.
   Needs a GitHub App installed on the reviewed repositories, with read access to code, Actions and pull requests and
   write access to issues: its Client ID in the variable `APP_CLIENT_ID` and its private key in the secret
-  `PRIVATE_KEY`. Also needs the secret `CLAUDE_CODE_OAUTH_TOKEN`.
+  `PRIVATE_KEY`. An app token covers one owner, so both workflows mint one per owner in `repos.yml` (nvorkinn and
+  nvor-labs) and the scripts use each repository's owner's token (`scripts/tokens.py`); a new owner needs its own
+  token step in both. Also needs the secret `CLAUDE_CODE_OAUTH_TOKEN`.
 - `default.json`: the shared Renovate preset. Each repository's Renovate config extends it, pinned to a release, with
   `"extends": ["github>nvorkinn/.github#vX.Y.Z"]`, and adds only what is its own (a different schedule, versions that
   move by hand). It sets one daily `chore(deps): update dependencies` PR per repository, plus a weekly `Lock file
