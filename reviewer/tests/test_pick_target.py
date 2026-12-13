@@ -18,7 +18,7 @@ import state
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 CONFIG = pick_target.load_yaml(os.path.join(ROOT, "reviewer", "config.yml"))
 NOW = datetime.datetime(2026, 12, 1, 3, 17, tzinfo=datetime.UTC)
-MAX_MIX = "nvorkinn/the-max-mix"
+MAX_MIX = "nvor-labs/the-max-mix"
 MEDIA = "nvorkinn/media-stack"
 REPOS = [{"repo": MAX_MIX}, {"repo": MEDIA}]
 TESTS = "tests-and-checks"
