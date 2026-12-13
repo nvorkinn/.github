@@ -2,7 +2,7 @@
 """Reads and writes state.json on the reviewer's state branch (checked out at --state-dir).
 
     {"cells": {"<repo-name>/<theme>": {"last_reviewed": "2026-12-01T03:40:00Z", "issue": 123}},
-     "checkpoint": {"repo": "nvorkinn/x", "theme": "...", "since": "...Z", "summary": "..."} | null}
+     "checkpoint": {"repo": "owner/x", "theme": "...", "since": "...Z", "summary": "..."} | null}
 
 A missing state.json is empty state. Commands:
 
@@ -45,6 +45,11 @@ def cell_key(repo, theme):
     return f"{repo_name(repo)}/{theme}"
 
 
+def is_checkpoint_for(checkpoint, repo, theme):
+    """Whether the checkpoint is this cell's. Compared by bare name, like cell keys, so it survives an owner move."""
+    return bool(checkpoint) and cell_key(checkpoint.get("repo") or "", checkpoint.get("theme")) == cell_key(repo, theme)
+
+
 def empty_state():
     return {"cells": {}, "checkpoint": None}
 
@@ -79,7 +84,7 @@ def complete(state, repo, theme, issue=None, when=None):
     if issue is not None:
         cell["issue"] = issue
     checkpoint = state.get("checkpoint")
-    if checkpoint and checkpoint.get("repo") == repo and checkpoint.get("theme") == theme:
+    if is_checkpoint_for(checkpoint, repo, theme):
         state["checkpoint"] = None
     return state
 
@@ -88,7 +93,7 @@ def checkpoint(state, repo, theme, summary, when=None):
     """Records a review left unfinished, so the next night resumes it. A repeated checkpoint keeps its `since`."""
     previous = state.get("checkpoint")
     since = format_time(when or now_utc())
-    if previous and previous.get("repo") == repo and previous.get("theme") == theme and previous.get("since"):
+    if is_checkpoint_for(previous, repo, theme) and previous.get("since"):
         since = previous["since"]
     state["checkpoint"] = {"repo": repo, "theme": theme, "since": since, "summary": summary}
     return state

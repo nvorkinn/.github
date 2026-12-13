@@ -56,7 +56,7 @@ class MainTest(unittest.TestCase):
                 "--target-dir",
                 target,
                 "--repo",
-                "nvorkinn/x",
+                "nvor-labs/x",  # moved owner since the checkpoint: it still resumes
                 "--theme",
                 "tests-and-checks",
                 "--turns",

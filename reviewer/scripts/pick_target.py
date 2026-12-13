@@ -203,10 +203,11 @@ def pick(config, repos, state, state_dir, excluded=(), activity=None, now=None):
         return {"repo": repo, "theme": theme, "reason": reason, "score": score, "details": details}
 
     checkpoint = state.get("checkpoint")
-    if checkpoint and (checkpoint.get("repo"), checkpoint.get("theme")) in candidates:
+    # Matched by bare name, so a checkpoint taken before a repository moved owner resumes under its new owner.
+    resumable = [(repo, theme) for repo, theme in candidates if state_module.is_checkpoint_for(checkpoint, repo, theme)]
+    if resumable:
         return result(
-            checkpoint["repo"],
-            checkpoint["theme"],
+            *resumable[0],
             "checkpoint",
             None,
             f"resuming the review checkpointed at {checkpoint.get('since')}",

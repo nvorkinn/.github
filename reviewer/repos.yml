@@ -9,7 +9,7 @@ repos:
       - .github/workflows/e2e-publish.yml   # E2E reports and screenshots: a post-check job, not a release
     ignore_workflows:
       - .github/workflows/pr-screenshots-cleanup.yml   # housekeeping when a PR closes, not a check
-  - repo: nvorkinn/media-stack
+  - repo: nvor-labs/media-stack
   - repo: nvorkinn/countdown
     release_workflows:
       - .github/workflows/promote.yml   # the production deploy, started by hand
@@ -29,8 +29,8 @@ repos:
     ignore_workflows:
       - .github/workflows/bump-countdown-api.yml   # opens the submodule bump PR, not a check
   - repo: nvorkinn/openapi-codegen
-  - repo: nvorkinn/home-stack
-  - repo: nvorkinn/cloud-stack
-  - repo: nvorkinn/server-config
+  - repo: nvor-labs/home-stack
+  - repo: nvor-labs/cloud-stack
+  - repo: nvor-labs/server-config
   - repo: nvorkinn/github-dashboard
   - repo: nvorkinn/nrk-fetcher

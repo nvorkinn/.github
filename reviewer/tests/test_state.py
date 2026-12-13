@@ -51,6 +51,19 @@ class StateTest(unittest.TestCase):
             {"repo": REPO, "theme": "tests-and-checks", "since": "2026-12-01T03:40:00Z", "summary": "two"},
         )
 
+    def test_checkpoint_follows_a_repository_to_a_new_owner(self):
+        current = state.checkpoint(state.empty_state(), "nvorkinn/home-stack", "tests-and-checks", "one", when=WHEN)
+        moved = "nvor-labs/home-stack"
+        self.assertTrue(state.is_checkpoint_for(current["checkpoint"], moved, "tests-and-checks"))
+        self.assertFalse(state.is_checkpoint_for(current["checkpoint"], moved, "releases-and-deployment"))
+        state.checkpoint(current, moved, "tests-and-checks", "two", when=WHEN + datetime.timedelta(days=1))
+        self.assertEqual(
+            current["checkpoint"],
+            {"repo": moved, "theme": "tests-and-checks", "since": "2026-12-01T03:40:00Z", "summary": "two"},
+        )
+        state.complete(current, moved, "tests-and-checks", when=WHEN)
+        self.assertIsNone(current["checkpoint"])
+
     def test_cli_round_trip(self):
         summary = os.path.join(self.dir, "summary.md")
         with open(summary, "w") as handle:
