@@ -1,36 +1,36 @@
 # CI timings: nvorkinn/openapi-codegen
 
-Collected 2026-12-13T08:02:31Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-14T03:32:39Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 29 | 0 | 0.8 | 1.2 | -2% |
-| CI | `.github/workflows/ci.yml` | ci | pull_request | 13 | 0 | 0.4 | 0.5 | +4% |
+| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 31 | 0 | 0.8 | 1.2 | -4% |
+| CI | `.github/workflows/ci.yml` | ci | pull_request | 15 | 0 | 0.4 | 0.5 | -24% |
 | CI | `.github/workflows/ci.yml` | ci | push | 13 | 0 | 0.4 | 0.5 | +0% |
 | Release | `.github/workflows/release.yml` | release | other | 2 | 0 | 0.4 | 0.5 | too few runs |
 | GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 2 | 0 | 0.5 | 0.5 | too few runs |
 
-## Daily trend (oldest first, 2026-11-23 to 2026-12-13)
+## Daily trend (oldest first, 2026-11-24 to 2026-12-14)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - CodeQL (other)
-  - median: . . . . . . 0.9 . . . . 0.9 0.8 0.8 . 0.8 . . 0.8 . 0.9
-  - failed: . . . . . . 0 . . . . 0 0 0 . 0 . . 0 . 0
+  - median: . . . . . 0.9 . . . . 0.9 0.8 0.8 . 0.8 . . 0.8 . 0.9 0.8
+  - failed: . . . . . 0 . . . . 0 0 0 . 0 . . 0 . 0 0
 - CI (pull_request)
-  - median: . . . . . . . . . . . 0.4 0.4 0.4 . 0.5 . . 0.4 . 0.4
-  - failed: . . . . . . . . . . . 0 0 0 . 0 . . 0 . 0
+  - median: . . . . . . . . . . 0.4 0.4 0.4 . 0.5 . . 0.4 . 0.4 0.3
+  - failed: . . . . . . . . . . 0 0 0 . 0 . . 0 . 0 0
 - CI (push)
-  - median: . . . . . . . . . . . 0.4 0.5 0.4 . 0.4 . . 0.4 . 0.5
-  - failed: . . . . . . . . . . . 0 0 0 . 0 . . 0 . 0
+  - median: . . . . . . . . . . 0.4 0.5 0.4 . 0.4 . . 0.4 . 0.5 .
+  - failed: . . . . . . . . . . 0 0 0 . 0 . . 0 . 0 .
 - Release (other)
-  - median: . . . . . . . . . . . 0.5 0.4 . . . . . . . .
-  - failed: . . . . . . . . . . . 0 0 . . . . . . . .
+  - median: . . . . . . . . . . 0.5 0.4 . . . . . . . . .
+  - failed: . . . . . . . . . . 0 0 . . . . . . . . .
 - GitHub Advanced Security (other)
-  - median: . . . . . . . . . . . 0.5 0.5 . . . . . . . .
-  - failed: . . . . . . . . . . . 0 0 . . . . . . . .
+  - median: . . . . . . . . . . 0.5 0.5 . . . . . . . . .
+  - failed: . . . . . . . . . . 0 0 . . . . . . . . .
 
 ## Jobs (sampled runs with job detail)
 
@@ -44,7 +44,7 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 Slowest steps of Analyze (python): Perform CodeQL Analysis 0.5 (p90 0.5); Initialize CodeQL 0.1 (p90 0.2).
 
-Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.4); Initialize CodeQL 0.1 (p90 0.2).
+Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.3 (p90 0.4); Initialize CodeQL 0.1 (p90 0.2).
 
 ### CI (pull_request, 20 successful runs)
 

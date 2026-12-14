@@ -1,36 +1,36 @@
 # CI timings: nvorkinn/nrk-fetcher
 
-Collected 2026-12-13T08:02:31Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-14T03:32:39Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 5 | 0 | 0.2 | 0.3 | too few runs |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 5 | 0 | 1.1 | 1.2 | too few runs |
-| Lint | `.github/workflows/lint.yml` | ci | push | 4 | 0 | 0.2 | 0.3 | too few runs |
-| Tests | `.github/workflows/tests.yml` | ci | push | 4 | 0 | 1.1 | 1.3 | too few runs |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 4 | 0 | 0.2 | 0.3 | too few runs |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 4 | 0 | 1.1 | 1.2 | too few runs |
+| Lint | `.github/workflows/lint.yml` | ci | push | 3 | 0 | 0.2 | 0.3 | too few runs |
 | Release | `.github/workflows/release.yml` | release | other | 3 | 0 | 1.7 | 1.9 | too few runs |
+| Tests | `.github/workflows/tests.yml` | ci | push | 3 | 0 | 1.1 | 1.3 | too few runs |
 
-## Daily trend (oldest first, 2026-11-23 to 2026-12-13)
+## Daily trend (oldest first, 2026-11-24 to 2026-12-14)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Lint (pull_request)
-  - median: 0.2 . . . . . . 0.2 . . . 0.6 0.2 . . . . . . . .
-  - failed: 0 . . . . . . 0 . . . 0 0 . . . . . . . .
+  - median: . . . . . . 0.2 . . . 0.6 0.2 . . . . . . . . .
+  - failed: . . . . . . 0 . . . 0 0 . . . . . . . . .
 - Tests (pull_request)
-  - median: 1.1 . . . . . . 1.2 . . . 1.6 1.2 . . . . . . . .
-  - failed: 0 . . . . . . 0 . . . 0 0 . . . . . . . .
+  - median: . . . . . . 1.2 . . . 1.6 1.2 . . . . . . . . .
+  - failed: . . . . . . 0 . . . 0 0 . . . . . . . . .
 - Lint (push)
-  - median: 0.2 . . . . . . 0.2 . . . 0.2 0.4 . . . . . . . .
-  - failed: 0 . . . . . . 0 . . . 0 0 . . . . . . . .
-- Tests (push)
-  - median: 1.1 . . . . . . 1.1 . . . 1.3 0.9 . . . . . . . .
-  - failed: 0 . . . . . . 0 . . . 0 0 . . . . . . . .
+  - median: . . . . . . 0.2 . . . 0.2 0.4 . . . . . . . . .
+  - failed: . . . . . . 0 . . . 0 0 . . . . . . . . .
 - Release (other)
-  - median: . . . . . 1.6 . 1.9 . . . 1.7 . . . . . . . . .
-  - failed: . . . . . 0 . 0 . . . 0 . . . . . . . . .
+  - median: . . . . 1.6 . 1.9 . . . 1.7 . . . . . . . . . .
+  - failed: . . . . 0 . 0 . . . 0 . . . . . . . . . .
+- Tests (push)
+  - median: . . . . . . 1.1 . . . 1.3 0.9 . . . . . . . . .
+  - failed: . . . . . . 0 . . . 0 0 . . . . . . . . .
 
 ## Jobs (sampled runs with job detail)
 
@@ -64,16 +64,6 @@ Slowest steps of test: Run uv run pytest 0.1 (p90 0.1).
 | actionlint | 7 | 0.1 | 0.1 | 2 |
 | hadolint | 7 | 0.1 | 0.1 | 2 |
 
-### Tests (push, 7 successful runs)
-
-| Job | Runs | Median | p90 | Median queue (s) |
-|---|---|---|---|---|
-| image | 7 | 1.0 | 1.2 | 2 |
-| test | 7 | 0.2 | 0.3 | 2 |
-| check | 7 | 0.1 | 0.2 | 2 |
-
-Slowest steps of image: Build 0.9 (p90 1.0); Start and check 0.1 (p90 0.1).
-
 ### Release (other, 3 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
@@ -83,3 +73,13 @@ Slowest steps of image: Build 0.9 (p90 1.0); Start and check 0.1 (p90 0.1).
 | tag | 3 | 0.1 | 0.1 | 2 |
 
 Slowest steps of image: Build 0.8 (p90 1.0); Build and push 0.3 (p90 0.3); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.2).
+
+### Tests (push, 7 successful runs)
+
+| Job | Runs | Median | p90 | Median queue (s) |
+|---|---|---|---|---|
+| image | 7 | 1.0 | 1.2 | 2 |
+| test | 7 | 0.2 | 0.3 | 2 |
+| check | 7 | 0.1 | 0.2 | 2 |
+
+Slowest steps of image: Build 0.9 (p90 1.0); Start and check 0.1 (p90 0.1).
