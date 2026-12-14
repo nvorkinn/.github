@@ -16,6 +16,9 @@ actor reads nvorkinn but nothing is manual; compose runs the dashboard's mutable
 Secrets from OpenBao since 2026-12-01 (was Vaultwarden). Renovate shared preset since 2026-12-04. `passport/`
 (since #89, 2026-12-13): Kotlin/Gradle embassy slot watcher, compose service `embassy-watcher` built on deploy;
 Dockerfile `test` stage runs its tests in checks.yml, so runners need no JDK.
+Runtime: every service `unless-stopped`, no limits or logging options; only pocket-id has a healthcheck. The watcher
+(5 min loop, OkHttp callTimeout 60 s/30 s, Xmx128m) alerts via Home Assistant on state changes only. No alert rules in
+the repo; Beszel alert config lives in its DB. Host Docker config is in server-config (404 to the reviewer's token).
 
 ## Decisions
 
@@ -31,12 +34,17 @@ Dockerfile `test` stage runs its tests in checks.yml, so runners need no JDK.
   1-8 min; adds local tooling the repo doesn't have. Re-raise if lint failures start costing PRs real time.
 - 2026-12-11 path filter on the caddy job: ~13 s on a self-hosted runner, no hosted minutes, and the slow case
   (Dockerfile change) must run anyway.
-- 2026-12-12 `compose up --wait` in deploy.sh: ephemeral runners exit after every job, so it can fail spuriously;
-  no deploy left a broken container in 21 d. Re-raise if one does.
+- 2026-12-12 `compose up --wait` over every service in deploy.sh: ephemeral runners exit after every job, so it can
+  fail spuriously. Re-raised 12-14 in narrower form (wait only on services with a healthcheck) after the Pocket ID v3
+  crash-loop deployed green.
 - 2026-12-12 auto-retry of Deploy on Docker-daemon errors: 1 in 42 runs (below the estate's "more than once").
 
 ## Recent findings
 
+- **runtime-and-observability** (2026-12-14): Pocket ID v2.19.3 -> v3.0.0 (#81, 12-12 03:31) crash-looped on a
+  data-dir owner; Deploy 48925557371 green; two more green before #83 (08:51), hand-fix time unknown. Repro (compose 5.1.3):
+  `up --wait --no-recreate` on a healthchecked crash-looper fails in ~4 s, on one without a healthcheck returns 0;
+  0.6 s when healthy. Watcher design sound. See the runtime-and-observability issue.
 - **structure-and-build-tooling** (2026-12-14): layout, README commands and secrets/settings all consistent, no dead
   files. 4 compose images tag-only (beszel, beszel-agent, whisper, piper) though renovate.json5 says digests; preset
   has no pinDigests. 4 workflow env pins no manager reads (DNSControl 5.7.2 vs 5.12.0). passport's Renovate detection

@@ -117,6 +117,11 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   exits, even with exit 0 and `restart: "no"`, and `docker compose wait <svc>` fails ("no containers") once the
   container has exited (both reproduced, compose 5.1.3). To check a one-shot service in a deploy, `docker logs --follow
   <c>` then `docker wait <c>` give its output and exit code whether it is still running or not.
+  `up --wait --no-recreate --no-build <svc...>` after the normal `up -d`, naming only services with a healthcheck
+  (`config --format json | jq '.services|to_entries[]|select(.value.healthcheck)|.key'`), sidesteps one-shots and
+  ephemeral runners: a crash-looping service with a healthcheck fails it in ~4 s, one without returns rc=0 (it is
+  sampled between restarts), a healthy one costs 0.6 s (reproduced, compose 5.1.3). home-stack's Pocket ID v3
+  crash-loop (12-12) deployed green (up to three runs before the hand fix) without it.
 - **Rollback by older tag vs forward-only migrations.** "Promote an older tag" is a rollback only if the old code
   starts on the newer schema. Read what startup does with an unknown revision and reproduce it against the pinned
   migration library (Alembic 1.20.1 raises `CommandError: Can't locate revision`); check backup rotation that runs
