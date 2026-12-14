@@ -13,7 +13,9 @@ Checks. Deploy = OpenBao OIDC secrets + `deploy.sh` (`compose up -d --build --re
 afterwards by a helper container); no registry, tags or releases here. Every `workflow_dispatch` Deploy is
 github-dashboard's Release (v* tags only since its 2ea2c7f4, 12-05) via a fine-grained PAT owned by nvorkinn, so the
 actor reads nvorkinn but nothing is manual; compose runs the dashboard's mutable `:main` with `pull_policy: always`.
-Secrets from OpenBao since 2026-12-01 (was Vaultwarden). Renovate shared preset since 2026-12-04.
+Secrets from OpenBao since 2026-12-01 (was Vaultwarden). Renovate shared preset since 2026-12-04. `passport/`
+(since #89, 2026-12-13): Kotlin/Gradle embassy slot watcher, compose service `embassy-watcher` built on deploy;
+Dockerfile `test` stage runs its tests in checks.yml, so runners need no JDK.
 
 ## Decisions
 
@@ -34,6 +36,11 @@ Secrets from OpenBao since 2026-12-01 (was Vaultwarden). Renovate shared preset 
 - 2026-12-12 auto-retry of Deploy on Docker-daemon errors: 1 in 42 runs (below the estate's "more than once").
 
 ## Recent findings
+
+- **structure-and-build-tooling** (2026-12-14): layout, README commands and secrets/settings all consistent, no dead
+  files. 4 compose images tag-only (beszel, beszel-agent, whisper, piper) though renovate.json5 says digests; preset
+  has no pinDigests. 4 workflow env pins no manager reads (DNSControl 5.7.2 vs 5.12.0). passport's Renovate detection
+  unverified (Dashboard predates #89). See the structure-and-build-tooling issue.
 
 - **tests-and-checks** (2026-12-11): Checks 14-25 s per PR, 53-66 s when caddy's Dockerfile changes; DNS 8-9 s
   since OpenBao (was 32-40 s). Failures: 4 yamllint findings, 1 OpenBao role claim (#69, migration), 1 Docker daemon

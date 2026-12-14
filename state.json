@@ -68,6 +68,10 @@
       "issue": 82,
       "last_reviewed": "2026-12-12T03:36:38Z"
     },
+    "home-stack/structure-and-build-tooling": {
+      "issue": 90,
+      "last_reviewed": "2026-12-14T03:39:24Z"
+    },
     "home-stack/tests-and-checks": {
       "issue": 79,
       "last_reviewed": "2026-12-11T19:55:42Z"
@@ -121,10 +125,5 @@
       "last_reviewed": "2026-12-10T17:32:36Z"
     }
   },
-  "checkpoint": {
-    "repo": "nvorkinn/home-stack",
-    "since": "2026-12-12T03:39:04Z",
-    "summary": "# Checkpoint: home-stack / structure-and-build-tooling\n(Run 3; work dir reset again, prior checkpoint restored from prompt.)\nDone: read playbook, notes, timings summary. Files: compose.yaml, README, caddy/, dns/, .github/{workflows,scripts}, settings.env, secrets-map.json, .yamllint.yml, renovate.json5 (preset v1.11.0, nothing own).\n- History: 60 merged PRs; compose.yaml in 48, README in 30; human compose PRs 39, 26 also touch README.\n- 4 compose images tag-only, no digest: beszel 0.21.2 (compose.yaml:252), beszel-agent (:290), wyoming-whisper 3.12.0 (:457), wyoming-piper 2.5.6 (:467); renovate.json5 comment says \"pinned by tag and digest\". #19/#68 bodies: \"tag only (Docker Hub wasn't reachable)\", #68 expected bot to add digest; preset has no pinDigests, so never. Digests (imagetools 12-13): beszel sha256:b0be90bd..., agent sha256:34325422..., whisper sha256:02221f39..., piper sha256:a86442a1...\n- #75 = group PR with single update; not a finding.\n- Workflow env pins invisible to Renovate: DNSCONTROL_VERSION 5.7.2 (dns.yml:25; upstream 5.12.0 12-08), ACTIONLINT 1.7.12 (checks.yml:19 current), YAMLLINT 1.38.0 (:20 current), PYTHON_IMAGE python:3.13-slim@09a17cad (:22; current digest 168d3a5d). Precedent: countdown-server/countdown/countdown-api customManagers regex.\nNext (run 3): readers README-vs-files and compose dead weight; then skeptic, notes, report.\n- Run 3 verified: renovate.json5 (comment \"pinned by tag and digest\", lines 2-8); compose undigested images at :250,:288,:455,:465 (+home-caddy local, dashboard :main intentional); checks.yml:19-22 env pins; dns.yml:25 DNSCONTROL 5.7.2 set 2026-11-07 (9277405d) never bumped since (commits?path=dns.yml: only Renovate action bumps). countdown-server renovate.json5 has TF_VERSION regex customManager (precedent).\n- Timings (summary lines 9-12,37-42): Checks PR median 0.3 min (30 runs), jobs 0.2 each; yamllint step 0.1; DNS 0.2 (10). Tool installs not a cost; pins are maintenance-only.",
-    "theme": "structure-and-build-tooling"
-  }
+  "checkpoint": null
 }
