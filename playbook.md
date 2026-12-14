@@ -90,7 +90,8 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Repos with no CI.** Missing CI is not a finding by itself. List the follow-up fix PRs (merged soon after
   another and touching the same files) and ask which ones a static check would have failed; propose a check only if
   several would have. Compose stacks deployed to a test server usually fail at runtime, which a static check can't
-  see; to test a lint check, run the estate's pinned linter on the pre-fix commit.
+  see (cloud-stack: its one Deploy failure in 38 was a bind mount over an SSH Docker context, which
+  `compose config` passes); to test a lint check, run the estate's pinned linter on the pre-fix commit.
 - **Checking local setup and scheduled checks.** Copy the checkout without `.git` into the work dir (no submodules,
   like a fresh clone without `--recurse-submodules`), `npm ci --ignore-scripts` there (~6 s), then run the README's
   commands and the scheduled checks (`npm audit --package-lock-only`, stale-word checks). This tests the docs and
