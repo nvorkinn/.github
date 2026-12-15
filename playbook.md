@@ -19,8 +19,11 @@ entries rather than adding.
   1-17 s in countdown-server; the-max-mix saves `.eslintcache` from main only.
 - **One setup-uv saver per cache key.** setup-uv saves by default, and its key (lockfile hash + Python) is the same in
   every job, so the first job to finish wins; a job that never runs `uv sync` saves an empty entry, and an exact hit is
-  never re-saved. Only the job that installs the project saves (`save-cache: false` elsewhere, as countdown's
-  lint.yml). Costly only when something builds from source (countdown on 3.15: lupa ~2.5 min every run, 0 MB entry);
+  never re-saved. Only the job that installs the project saves (`save-cache: false` elsewhere). Costly only when
+  something builds from source (countdown on 3.15: lupa ~2.5 min every run, 0 MB entry). countdown's fix (#440) is the
+  reference when it matters: `actions/cache` with a `restore-keys` fallback, saved by the test job only after
+  `uv cache prune --ci` (9 MB entry, 2 s install on a hit, relocks hit the fallback); a uv bump in its key still
+  starts cold, but the snapshot image rebuilds alongside, so that costs at most ~40 s;
   countdown-server's 0 MB main entry is harmless: bump-countdown-api.yml checks out without the submodule, so its key
   differs. Check `actions/caches?key=setup-uv` sizes and compare keys with the test jobs' logs. The key names the
   runner's Python, not the `--python` a matrix job passes to `uv sync`, so matrix jobs share one entry unless

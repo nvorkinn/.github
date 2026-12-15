@@ -14,9 +14,14 @@ Dockerfile, uv.lock, pyprojects>` when main has published it (only push builds/p
 (`dev/snapshots.Dockerfile`, layer cache scope `snapshots`, written on push only). `test` runs pytest against Redis
 from its image (no apt since #430). Image jobs build the Dockerfiles, smoke-test, and run a blocking Trivy scan (the
 only scan). `lint.yml` is one job since #427/#428: `uv sync`, then ruff, ty, deptry, pre-commit, actionlint, zizmor,
-shellcheck, hadolint; setup-uv restore-only there. All three setup-uv jobs in tests.yml share one cache key (default
-save). Python 3.15 since #434 (2026-12-08); `lupa` (fakeredis[lua], needed: render_queue Lua scripts run on fakeredis
-in tests) has no cp315 wheel, so it builds from source (~2.5 min) in `uv sync` and the snapshot image. Global PR Status pattern in place (all-checks waits for Tests, Lint, CodeQL, GHAS). Releases: tag made by
+shellcheck, hadolint. uv cache (#440, 12-10): `actions/cache` keyed `uv-<os>-<arch>-<hash .tool-versions>-<hash
+uv.lock>`, fallback without uv.lock, saved by `test` only after `uv cache prune --ci` (~9 MB), restored by Lint; image
+jobs, bump and release run setup-uv without cache, release without `uv sync` (4a5b709b). Python 3.15 since #434
+(2026-12-08); `lupa` (fakeredis[lua], needed: render_queue Lua scripts run on fakeredis in tests) has no cp315 wheel,
+so it builds from source (~2.5-3 min) on a uv cache miss and in every snapshot image build. `bikes.yml` (Go provider,
+path-filtered) and `accept-screenshots.yml` (label) since 12-11/12. Global PR Status pattern in place (all-checks
+waits for Tests, Lint, CodeQL, GHAS, Bikes provider, Accept screenshots); CodeQL Analyze (python) ends within ~6 s of
+`test` on PRs. Releases: tag made by
 hand (`gh release create`, often seconds after a countdown-server release) -> `release.yml` builds per-arch images
 (registry cache), tags by version, attests, deploys dev (~2.3 min). `promote.yml` (dispatch + `approve-prod`) deploys
 prod by the same tag, no rebuild; rollback = promote an older tag. Deploys run from the runner over
@@ -49,6 +54,10 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
 
 ## Rejected ideas
 
+- 2026-12-15 Dropping `.tool-versions` from the uv cache fallback key: saves at most 42 s on uv-bump PRs, because the
+  snapshot image rebuilds in parallel for 206-265 s, and nobody waits on those PRs. Re-raise if uv bumps stop touching
+  the Dockerfile.
+
 - 2026-12-05 Trivy off the PR path onto a schedule: 8/19 PR failures in 21 days were new CVEs on bot PRs, but the owner
   fixed them in 26 min when present (longer waits were overnight/idle), the blocking is the recorded design, and
   release has no scan to take over the gate. Re-raise only if scan failures start costing active waiting time.
@@ -60,10 +69,11 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
 
 ## Recent findings
 
-- **tests-and-checks** (2026-12-08): before 3.15, PR Tests 63-67 s (GHCR snapshot pull 35-42 s), Lint ~20 s. Since
-  #434, `uv sync` compiles lupa every run (test 144-162 s, lint 130-183 s): providers-image saves an empty uv cache
-  first (0 MB, same key), test's save fails "Unable to reserve", the empty hit is never re-saved. 12-07/08 failures all
-  real; render-queue fix 39536634 landed, unproven. Issue: tests-and-checks report of 2026-12-08.
+- **tests-and-checks** (2026-12-15): no change needed. The 3.15 uv-cache regression is fixed by #440 (PR Tests 60-106 s,
+  Lint 20-33 s since). Slow runs left are snapshot rebuilds (206-267 s) on Renovate uv.lock/uv bumps. uv bumps also
+  miss the uv cache (`.tool-versions` in key), at most 42 s more because the snapshot rebuild runs in parallel;
+  nobody waits (merged 29 min-2.5 h after opening). Failures 12-11..14 all real or deliberate. Render-queue fix
+  39536634 still unproven. Issue: tests-and-checks report of 2026-12-15 (closed).
 - **structure-and-build-tooling** (2026-12-05): layout and pins sound; `uv sync --frozen` 0 s median in CI. Every
   submodule bump PR needs a hand action (27 in 3 weeks; auto-merge enabled a median 0.5 min after opening). Fresh clone
   without submodule fails `uv sync` (reproduced); pyproject-runner and pyyaml unused. Bump workflow copied in 3 repos,
