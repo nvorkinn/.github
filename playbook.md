@@ -126,6 +126,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   ephemeral runners: a crash-looping service with a healthcheck fails it in ~4 s, one without returns rc=0 (it is
   sampled between restarts), a healthy one costs 0.6 s (reproduced, compose 5.1.3). home-stack's Pocket ID v3
   crash-loop (12-12) deployed green (up to three runs before the hand fix) without it.
+  Don't rely on `--wait-timeout`: expiring while a container is still `starting` (inside `start_period`) exits 0 with
+  no message (reproduced twice, compose 5.1.3); only `unhealthy` fails it, so keep `start_period` + `retries` x
+  `interval` inside the job. OpenBao: `bao status` with `BAO_ADDR=http://127.0.0.1:8200` exits 2 sealed, 0 unsealed
+  (2.7.3, reproduced), a ready healthcheck for any repo running it.
 - **Rollback by older tag vs forward-only migrations.** "Promote an older tag" is a rollback only if the old code
   starts on the newer schema. Read what startup does with an unknown revision and reproduce it against the pinned
   migration library (Alembic 1.20.1 raises `CommandError: Can't locate revision`); check backup rotation that runs

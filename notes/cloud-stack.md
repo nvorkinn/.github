@@ -9,7 +9,9 @@ runs on every push to main (no path filter) over an SSH Docker context and force
 time, because Compose misses inline-config changes. `openbao/` (mapping.tsv, roles.json, policies) is applied by hand
 with `configure.sh`; no workflow reads it. `dns.yml` (DNSControl 5.7.2 from the GitHub release, unpinned by cache)
 previews on PRs touching `dns/**` or itself and pushes from main. No Global PR Status, no other PR checks; branch
-protection unreadable with the reviewer token (403). Renovate: shared preset only.
+protection unreadable with the reviewer token (403). Renovate: shared preset only. OpenBao has no healthcheck and Deploy
+doesn't wait for unseal; `backup.sh` (host crontab 03:17 UTC, copied by hand) stops OpenBao nightly for the copy.
+OpenBao consumers: countdown, countdown-server, home-stack, media-stack, the-max-mix. Caddy runs mutable `2.11-alpine`.
 
 ## Decisions
 
@@ -20,10 +22,16 @@ protection unreadable with the reviewer token (403). Renovate: shared preset onl
 - 2026-12-14 PR check for compose.yaml (`docker compose config`): the only Deploy failure in 38 runs (11-08, #5) was a
   bind mount over the SSH context, which config passes; fixed in 3 min by #6. Re-raise if a config-level fault reaches main.
 - 2026-12-14 mapping.tsv/roles.json consistency check: fix-ups (#19, #20, #22) were role-binding semantics no lint sees.
+- 2026-12-15 path filter on Deploy: 21/24 deploys changed nothing it uses, but each costs a ~4 s OpenBao restart and no
+  estate failure coincided with one. Re-raise if a consumer's secrets fetch fails during a cloud-stack deploy.
 - 2026-12-14 caching the DNSControl binary: install step 1-5 s, 0 failures in 10 runs.
 
 ## Recent findings
 
 - **tests-and-checks** (2026-12-14): DNS is the only check, 6-12 s, 0 failures; PRs merge in a median 3.0 min (37 PRs).
   No change advised (issue filed closed). For releases: 21/37 PRs change nothing Deploy uses, yet each merge
-  recreates OpenBao (no observed failures elsewhere; unmeasured).
+  recreates OpenBao (see releases-and-deployment).
+- **releases-and-deployment** (2026-12-15): merge -> running = Deploy, 24 runs/21 d, 0 failures, median 0.5 min; no build,
+  no tags. OpenBao down ~4.2 s per deploy (Recreate -> Started, run 49170060882), job ends 2.5 s later unchecked.
+  `bao status` healthcheck + `--wait` reproduced (sealed fails in ~15 s). Rollback = revert + push. See the
+  releases-and-deployment issue.
