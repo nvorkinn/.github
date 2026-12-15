@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/the-max-mix",
- "collected_at": "2026-12-14T03:32:39Z",
+ "collected_at": "2026-12-15T03:30:10Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/accept-screenshots.yml": {
@@ -574,6 +574,75 @@
     "other": {
      "recent": [
       {
+       "id": 49440670638,
+       "event": "schedule",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-15T01:43:17Z",
+       "duration_s": 24,
+       "head_sha": "ec42c38bd66f23f059b0df60f1f74fe11a0f346e",
+       "jobs": [
+        {
+         "name": "audit",
+         "conclusion": "success",
+         "started_at": "2026-12-15T01:43:20Z",
+         "completed_at": "2026-12-15T01:43:40Z",
+         "duration_s": 20,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Run npm audit --audit-level=moderate",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Run npm audit --audit-level=moderate",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": 47917941948,
        "event": "workflow_dispatch",
        "conclusion": "success",
@@ -684,6 +753,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 15
+      },
+      "2026-12-15": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 24
       }
      }
     }
@@ -1898,13 +1974,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 16
-      },
       "2026-11-26": {
        "runs": 1,
        "successes": 1,
@@ -3223,13 +3292,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 14
-      },
       "2026-11-26": {
        "runs": 1,
        "successes": 1,
@@ -6147,13 +6209,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 143,
-       "successes": 143,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 68
-      },
       "2026-11-25": {
        "runs": 11,
        "successes": 11,
@@ -8929,13 +8984,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 36,
-       "successes": 36,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 122
-      },
       "2026-11-25": {
        "runs": 4,
        "successes": 4,
@@ -11657,13 +11705,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 188,
-       "successes": 187,
-       "failures": 1,
-       "reruns": 0,
-       "median_s": 31
-      },
       "2026-11-25": {
        "runs": 15,
        "successes": 14,
@@ -19139,15 +19180,7 @@
        ]
       }
      ],
-     "daily": {
-      "2026-11-24": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 91
-      }
-     }
+     "daily": {}
     }
    }
   },
@@ -21399,13 +21432,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 49,
-       "successes": 29,
-       "failures": 1,
-       "reruns": 0,
-       "median_s": 144
-      },
       "2026-11-25": {
        "runs": 13,
        "successes": 11,
@@ -26138,13 +26164,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 8,
-       "successes": 7,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 269
-      },
       "2026-11-25": {
        "runs": 4,
        "successes": 3,
@@ -27777,13 +27796,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 9,
-       "successes": 9,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 8
-      },
       "2026-11-25": {
        "runs": 10,
        "successes": 9,
@@ -28032,15 +28044,7 @@
        ]
       }
      ],
-     "daily": {
-      "2026-11-24": {
-       "runs": 1,
-       "successes": 1,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 334
-      }
-     }
+     "daily": {}
     }
    }
   },
@@ -34009,13 +34013,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 143,
-       "successes": 71,
-       "failures": 72,
-       "reruns": 0,
-       "median_s": 84
-      },
       "2026-11-25": {
        "runs": 11,
        "successes": 10,
@@ -40068,13 +40065,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 36,
-       "successes": 33,
-       "failures": 3,
-       "reruns": 0,
-       "median_s": 86
-      },
       "2026-11-25": {
        "runs": 4,
        "successes": 3,
@@ -49442,13 +49432,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 8,
-       "successes": 8,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 40
-      },
       "2026-11-25": {
        "runs": 3,
        "successes": 3,
@@ -49573,6 +49556,15 @@
     "other": {
      "recent": [
       {
+       "id": 49448441521,
+       "event": "schedule",
+       "conclusion": "failure",
+       "run_attempt": 1,
+       "created_at": "2026-12-15T02:38:34Z",
+       "duration_s": 16,
+       "head_sha": "ec42c38bd66f23f059b0df60f1f74fe11a0f346e"
+      },
+      {
        "id": 47908390689,
        "event": "schedule",
        "conclusion": "success",
@@ -49677,6 +49669,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 28
+      },
+      "2026-12-15": {
+       "runs": 1,
+       "successes": 0,
+       "failures": 1,
+       "reruns": 0,
+       "median_s": null
       }
      }
     }
@@ -57234,13 +57233,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 143,
-       "successes": 107,
-       "failures": 36,
-       "reruns": 9,
-       "median_s": 61
-      },
       "2026-11-25": {
        "runs": 11,
        "successes": 10,
@@ -65025,13 +65017,6 @@
       }
      ],
      "daily": {
-      "2026-11-24": {
-       "runs": 36,
-       "successes": 32,
-       "failures": 4,
-       "reruns": 0,
-       "median_s": 62
-      },
       "2026-11-25": {
        "runs": 4,
        "successes": 4,
