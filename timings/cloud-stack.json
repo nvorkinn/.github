@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/cloud-stack",
- "collected_at": "2026-12-15T03:30:10Z",
+ "collected_at": "2026-12-16T03:22:07Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/deploy.yml": {
@@ -10,6 +10,261 @@
    "contexts": {
     "push": {
      "recent": [
+      {
+       "id": 49657190654,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-15T21:55:50Z",
+       "duration_s": 31,
+       "head_sha": "a3d0cb3cbdafc3fd2d775b21ba0cb778f425f31d",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-15T21:55:53Z",
+         "completed_at": "2026-12-15T21:56:20Z",
+         "duration_s": 27,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 22
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 49651996885,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-15T21:29:26Z",
+       "duration_s": 23,
+       "head_sha": "4cc064adf798866042502509410e092ebeb38b21",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-15T21:29:29Z",
+         "completed_at": "2026-12-15T21:29:48Z",
+         "duration_s": 19,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 49632771246,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-15T19:53:38Z",
+       "duration_s": 26,
+       "head_sha": "28cef493d80f2f86b808e2a829289fede899e39f",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-15T19:53:40Z",
+         "completed_at": "2026-12-15T19:54:03Z",
+         "duration_s": 23,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 19
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 49599248833,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-15T17:12:05Z",
+       "duration_s": 32,
+       "head_sha": "1702b0c7e9ad736d2f48cc7ce5be2c2d1dae5f48",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-15T17:12:09Z",
+         "completed_at": "2026-12-15T17:12:36Z",
+         "duration_s": 27,
+         "queue_s": 3,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 22
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 49577592518,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-15T15:34:08Z",
+       "duration_s": 26,
+       "head_sha": "ede168faa93ece72d7c1fbaa2e97b56023a3a039",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-15T15:34:11Z",
+         "completed_at": "2026-12-15T15:34:33Z",
+         "duration_s": 22,
+         "queue_s": 3,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 18
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 49170060882,
        "event": "push",
@@ -782,49 +1037,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T22:20:09Z",
        "duration_s": 31,
-       "head_sha": "3b8b8cba4f7dc682d021a6c23a448ee824be7d49",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-01T22:20:12Z",
-         "completed_at": "2026-12-01T22:20:40Z",
-         "duration_s": 28,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "3b8b8cba4f7dc682d021a6c23a448ee824be7d49"
       },
       {
        "id": 46706332377,
@@ -833,61 +1046,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T17:42:45Z",
        "duration_s": 35,
-       "head_sha": "cd4507aa099c1094c0c270405ec4f3f95456a021",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-01T17:42:48Z",
-         "completed_at": "2026-12-01T17:43:19Z",
-         "duration_s": 31,
-         "queue_s": 3,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Install sops",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Decrypt secrets",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 25
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "cd4507aa099c1094c0c270405ec4f3f95456a021"
       },
       {
        "id": 46693545158,
@@ -896,61 +1055,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T16:38:04Z",
        "duration_s": 23,
-       "head_sha": "c89e6ecf63e6c520e259adb2a01224925f2f83c3",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-01T16:38:06Z",
-         "completed_at": "2026-12-01T16:38:27Z",
-         "duration_s": 21,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Install sops",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Decrypt secrets",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "c89e6ecf63e6c520e259adb2a01224925f2f83c3"
       },
       {
        "id": 46689789584,
@@ -959,61 +1064,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T16:19:35Z",
        "duration_s": 36,
-       "head_sha": "d4e8baabd6fc2d80f7b176584049a466a6767c2c",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-01T16:19:38Z",
-         "completed_at": "2026-12-01T16:20:10Z",
-         "duration_s": 32,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Install sops",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Decrypt secrets",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 25
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "d4e8baabd6fc2d80f7b176584049a466a6767c2c"
       },
       {
        "id": 46687032363,
@@ -1022,61 +1073,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T16:05:50Z",
        "duration_s": 27,
-       "head_sha": "f4a60f47fd97e3a0320e55457c53cbda995d4798",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-01T16:05:53Z",
-         "completed_at": "2026-12-01T16:06:17Z",
-         "duration_s": 24,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Install sops",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Decrypt secrets",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 20
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@v4",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "f4a60f47fd97e3a0320e55457c53cbda995d4798"
       },
       {
        "id": 46682660019,
@@ -1212,24 +1209,6 @@
        "created_at": "2026-11-08T16:18:33Z",
        "duration_s": 15,
        "head_sha": "c5e6be6bf0377a0b8e4883b2bd167fe7c1af27cc"
-      },
-      {
-       "id": 42497842198,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-08T16:02:39Z",
-       "duration_s": 15,
-       "head_sha": "cef304723a9e79e3128913b3b97aaa0ad0d6a6f0"
-      },
-      {
-       "id": 42496545872,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-08T15:47:00Z",
-       "duration_s": 27,
-       "head_sha": "c065874398e0de7c6e37ede81591ff21ec7fc2c0"
       }
      ],
      "daily": {
@@ -1274,6 +1253,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 24
+      },
+      "2026-12-15": {
+       "runs": 5,
+       "successes": 5,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 26
       }
      }
     }
