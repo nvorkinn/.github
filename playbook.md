@@ -45,7 +45,7 @@ entries rather than adding.
   A uv source in a submodule needs `cloneSubmodules: true` or `uv lock` fails (countdown has it and got the filelock
   fix; countdown-server's failed). Check the Dashboard's detected pep621 entries and Repository Problems, not just PRs.
 - **Tool versions Renovate can see.** A version no manager reads stays put silently: use a regex `customManagers`
-  entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json had none). Biome config points `$schema` at
+  entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json and cloud-stack's DNSCONTROL_VERSION had none). Biome config points `$schema` at
   `./node_modules/@biomejs/biome/configuration_schema.json` (countdown-server), not a versioned URL, which needs
   `biome migrate` after every bump. uv and Python come from `.tool-versions` (countdown, countdown-server, countdown-api);
 setup-uv without `version-file` takes the latest uv. Renovate's pre-commit manager is off by default, so a remote
@@ -180,6 +180,11 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   (ranges in the PR bodies), counting files under the path the consumer uses: countdown-esp32 reads only countdown-api's
   `cpp/`, and 8 of 9 bumps (12-08..10) touched nothing there. The bump workflow exists in 4 repos and esp32's is a
   rewrite, not a copy (countdown #420 proposes one shared workflow with auto-merge).
+- **Files that change together.** For each data file, count merged PRs that also touch the README
+  (`gh pr list --state merged --json number,files`): a README listing entries of a data file gets edited with it
+  (cloud-stack: 6/8 roles.json PRs). State the rule in the README and leave the list to the file.
+- **Scripts copied to a host by hand.** List the script's change PRs after its install date; the repo can't show the
+  host copy, so name the check (`ssh host diff`, the log tail) rather than assuming it is current.
 - **Cross-repo "keep identical" pointers.** `gh api 'repos/<r>/git/trees/HEAD?recursive=1'` shows whether the named
   path still exists; esp32's README pointed at countdown-server's `authentik-assets/`, deleted a month earlier.
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
