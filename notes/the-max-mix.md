@@ -36,9 +36,10 @@ CI (`.github/workflows/`):
   change or weekly.
 - Releases (since 2026-12-08, #882/#875/#894): a hand-pushed `vX.Y.Z-beta` tag runs `release.yml` (check tag on main,
   `bundle.yml` with the dev config, pre-release, then moves the rolling `beta` pre-release's bundle.txt). Promote
-  (`promote.yml`, dispatch with the beta tag) re-signs the same bundle with production `config.json` (no rebuild),
-  makes tag `vX.Y.Z` latest, then builds the flash-image cards in the same bundle job and publishes them to the rolling
-  `flash-image` pre-release after the release. A stable `v*` push is refused. No web deploy any more (79030a9f): each
+  (`promote.yml`, one job since 2b498caa, dispatch with the beta tag) re-signs the same bundle with production
+  `config.json` (no rebuild), creates tag `vX.Y.Z` with GITHUB_TOKEN via `git/refs`, publishes it as a draft then
+  latest (2f786a3f), then builds the flash-image cards and publishes them to the rolling `flash-image` pre-release.
+  A stable `v*` push is refused. Repo moved nvorkinn -> nvor-labs on 2026-12-13. No web deploy any more (79030a9f): each
   Pi serves the app from its bundle. Channel comes from the countdown.run registry (stable reads
   releases/latest/download/bundle.txt, beta releases/download/beta/bundle.txt); `dev`/`branch-*` only via kiosk.env
   on test Pis, fed by `image.yml`. Every Pi installs nightly (04:30 + up to 10 min) with a 20 s restart countdown;
@@ -47,7 +48,9 @@ CI (`.github/workflows/`):
   path used once (12-08, 21 s), stable never. Promote refuses a beta whose stable tag exists, so a run that fails after
   `publish` made the tag needs the tag removed by hand.
 - Signing key from OpenBao via GitHub OIDC (since 2026-12-01; fetch 1-2 s); the summary's "Vaultwarden" row is the old
-  step name. Publish jobs alone hold `contents: write` and run no repo code.
+  step name. Since b634a2a4/2b498caa the jobs that run `image/build.sh` (Release's bundle, Promote) also hold
+  `contents: write`, on purpose: passing the 1.1 GB bundle as artifacts took up to 4 min. GH_TOKEN goes only to gh
+  steps, checkout has `persist-credentials: false`.
 - Weekly, not PR checks: `audit.yml`, `stale-words.yml`. `ansible.yml` is gone (last run 2026-11-24); its runs still sit
   in the timings window.
 - Repo is public: hosted-runner minutes are free, so cost here means concurrency, not money.
@@ -70,8 +73,8 @@ CI (`.github/workflows/`):
   choice): time from release to a Pi is up to a day by design.
 - `image.yml` moves a channel's tag before uploading and retries a failed move once after 30 s, keeping the error
   (1dab7706, #846), rather than moving it last and non-fatally.
-- Beta then promote (2026-12-08, #882): stable releases only via Promote from a beta; flash image built inside
-  Promote's bundle job to skip a second download (#894), so the stable release now waits for the cards.
+- Beta then promote (2026-12-08, #882): stable releases only via Promote from a beta, in one job that publishes the
+  release before building the cards (2b498caa), so neither waits on artifact transfers.
 - Playwright runs without retries (`e2e/playwright.config.ts`): a flaky test fails the job instead of hiding. Don't
   propose retries; fix the test.
 
@@ -96,11 +99,12 @@ CI (`.github/workflows/`):
   20261207 Node 24.23.0, since 12-09) a PR whose Node differs from the main run that saved `.eslintcache` relints all
   (lint step p50 71 s, n=7, vs 16.5 s, n=44), making Lint last by 30-62 s. 12-10 PR failures were real feature-branch
   failures, not flakes. See the tests-and-checks issue.
-- releases-and-deployment, 2026-12-08: path rebuilt overnight to beta tag -> Release (182-275 s, n=5) -> Promote by
-  hand (merge to stable bundle.txt 7.6-14.5 min, n=4); nightly install still sets time to a Pi. 2 failures, both
-  operator (stable tag pushed, dispatch before tag existed). A beta tag push re-marks the newest stable latest
-  (release.yml:126-129), undoing a stable rollback. promote.yml comments say the release doesn't wait for the cards; it
-  does (+~100 s, n=1). Old server/README item fixed. See the releases-and-deployment issue (#838).
+- releases-and-deployment, 2026-12-16: 38 betas, 28 promotions since 12-08 (betas p50 3.4 min; dispatch to stable
+  latest p50 1.7 min; commit to stable p50 12.8 min, n=28). Every successful Promote tagged main's HEAD; the one that
+  promoted an 11.7 h-old beta (12-10, run 48601692892) got HTTP 403 creating the stable tag, 3 attempts, with 5 workflow
+  files changed on main since (hypothesis: GITHUB_TOKEN can't create a ref whose workflows differ from main). Beta
+  push still re-marks the newest stable latest (release.yml:176-181); no rollback run yet. Promote comments fixed.
+  Release 12-13 attempt 1: OpenBao role still bound to the old repo name, re-run ok. See issue #838.
 - structure-and-build-tooling, 2026-12-05: layout settled since the 11-27 restructure; Renovate and Node pins match the
   estate. README local setup omits the submodule init (fresh-clone build fails, reproduced); 42 of 347 cspell words
   unused, so the weekly Stale words run (failed 11-30) fails again until pruned; Audit passes `moderate` on today's

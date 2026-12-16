@@ -136,6 +136,11 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   before it (countdown-server's deleted the only pre-migration copy).
   Also look for steps that "repair" GitHub's latest release by re-marking the newest stable one: they silently undo a
   rollback that marked an older release latest (the-max-mix `release.yml` on every beta tag push).
+- **Tags made with GITHUB_TOKEN on an older commit.** Compare each workflow-made tag's commit with the run's
+  `head_sha`: the-max-mix's Promote succeeded 28/28 at main's HEAD and got `Resource not accessible by integration
+  (HTTP 403)` from `POST git/refs` 3/3 on a beta 11 commits behind, with 5 workflow files changed (hypothesis:
+  GITHUB_TOKEN can't create a ref whose workflows differ from the default branch's). Matters wherever a release tags a
+  soaked or older commit.
 - **Is the release build the tested one?** Download the push run's artifact for the tagged commit (`gh run download`)
   and the release assets, then `cmp -l`: countdown-esp32's differ only by the `__DATE__`/`__TIME__` string and the
   hashes over it (69 bytes), so the rebuild is equivalent and promoting the artifact buys only minutes.
