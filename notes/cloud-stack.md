@@ -26,9 +26,16 @@ OpenBao consumers: countdown, countdown-server, home-stack, media-stack, the-max
   estate failure coincided with one. Re-raise if a consumer's secrets fetch fails during a cloud-stack deploy.
 - 2026-12-16 dropping `.env` from .gitignore: unreferenced since SOPS left (#23), but guards a local secrets file.
 - 2026-12-14 caching the DNSControl binary: install step 1-5 s, 0 failures in 10 runs.
+- 2026-12-17 OpenBao audit device: stdout audit fills json-file logs (host rotation unknown) and a blocked audit device
+  stops requests; no incident needed one.
 
 ## Recent findings
 
+- **runtime-and-observability** (2026-12-17): nothing reports a failed nightly backup or a post-backup unseal:
+  output only to host `backup.log` (README:65), OpenBao absent -> silent skip exit 0 (backup.sh:26-34), unseal after
+  `docker start` unchecked (:32); bucket expires at 30 d. `/v1/sys/health` public (200, 0.33 s). Consumer fetch has
+  timeouts/retries; 1 consumer run in the 03:17 window since 12-01 (ok). No audit device, no telemetry. See the
+  runtime-and-observability issue.
 - **tests-and-checks** (2026-12-14): DNS is the only check, 6-12 s, 0 failures; PRs merge in a median 3.0 min (37 PRs).
   No change advised (issue filed closed). For releases: 21/37 PRs change nothing Deploy uses, yet each merge
   recreates OpenBao (see releases-and-deployment).

@@ -183,6 +183,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Files that change together.** For each data file, count merged PRs that also touch the README
   (`gh pr list --state merged --json number,files`): a README listing entries of a data file gets edited with it
   (cloud-stack: 6/8 roles.json PRs). State the rule in the README and leave the list to the file.
+- **Host cron jobs with expiring output.** A cron job that logs only to a host file is unobserved; if its target expires
+  objects (cloud-stack's backup bucket: 30 d), a silent stop deletes the last good copy within that window. Ask what
+  would fail if it stopped, and check from a scheduled workflow (GitHub emails the owner): the artifact's age, and for
+  OpenBao the public `/v1/sys/health` (200 unsealed, no token).
 - **Scripts copied to a host by hand.** List the script's change PRs after its install date; the repo can't show the
   host copy, so name the check (`ssh host diff`, the log tail) rather than assuming it is current.
 - **Cross-repo "keep identical" pointers.** `gh api 'repos/<r>/git/trees/HEAD?recursive=1'` shows whether the named
