@@ -1,73 +1,73 @@
 # CI timings: nvor-labs/countdown-server
 
-Collected 2026-12-16T03:22:07Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-17T03:21:23Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 313 | 1 | 0.6 | 0.9 | -11% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 301 | 1 | 0.5 | 0.7 | +0% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 301 | 80 | 1.6 | 1.9 | +13% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 164 | 2 | 0.5 | 0.6 | +21% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 164 | 5 | 1.6 | 2.3 | +5% |
-| Claude Code | `.github/workflows/claude.yml` | other | other | 151 | 0 | - | - | too few runs |
+| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 308 | 1 | 0.6 | 0.9 | -11% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 296 | 1 | 0.5 | 0.7 | +0% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 296 | 78 | 1.6 | 1.9 | +13% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 163 | 2 | 0.5 | 0.6 | +21% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 163 | 5 | 1.6 | 2.3 | +5% |
+| Claude Code | `.github/workflows/claude.yml` | other | other | 147 | 0 | - | - | too few runs |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 124 | 1 | 0.4 | 0.5 | +5% |
 | CodeQL | `.github/workflows/codeql.yml` | ci | push | 124 | 0 | 1.2 | 1.4 | -7% |
-| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 116 | 0 | 1.1 | 1.4 | too few runs |
-| Release | `.github/workflows/release.yml` | release | other | 52 | 2 | 2.4 | 3.5 | +22% |
-| Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 21 | 1 | 0.6 | 0.8 | +9% |
+| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 111 | 0 | 1.1 | 1.4 | too few runs |
+| Release | `.github/workflows/release.yml` | release | other | 51 | 2 | 2.4 | 3.5 | +22% |
 | Promote | `.github/workflows/promote.yml` | release | other | 20 | 0 | 2.1 | 3.9 | -20% |
+| Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 19 | 1 | 0.6 | 0.8 | +9% |
 | CodeQL | `.github/workflows/codeql.yml` | ci | other | 2 | 0 | 1.1 | 1.1 | too few runs |
 | Tests | `.github/workflows/tests.yml` | ci | other | 1 | 1 | - | - | too few runs |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | other | 0 | 0 | 13.2 | 147.4 | too few runs |
 
-## Daily trend (oldest first, 2026-11-26 to 2026-12-16)
+## Daily trend (oldest first, 2026-11-27 to 2026-12-17)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Claude Code Review (pull_request)
-  - median: 0.6 0.6 0.6 0.7 0.7 0.7 - 0.6 0.6 0.6 0.7 0.8 0.7 0.6 0.6 0.7 0.9 0.6 - 0.6 .
-  - failed: 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 .
+  - median: 0.6 0.6 0.7 0.7 0.7 - 0.6 0.6 0.6 0.7 0.8 0.7 0.6 0.6 0.7 0.9 0.6 - 0.6 . .
+  - failed: 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 . .
 - Lint (pull_request)
-  - median: 0.2 0.2 0.2 0.2 0.2 0.2 0.3 0.4 0.4 0.4 0.3 0.4 2.3 0.5 0.4 0.5 0.4 0.4 0.4 0.5 .
-  - failed: 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 .
+  - median: 0.2 0.2 0.2 0.2 0.2 0.3 0.4 0.4 0.4 0.3 0.4 2.3 0.5 0.4 0.5 0.4 0.4 0.4 0.5 . .
+  - failed: 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 . .
 - Tests (pull_request)
-  - median: 1.3 1.3 1.2 1.2 1.3 1.2 1.6 1.4 1.2 1.4 1.4 1.4 3.6 1.9 1.4 1.8 1.5 2.0 1.7 1.6 .
-  - failed: 2 4 14 8 0 2 0 5 6 8 0 0 3 11 3 11 0 1 0 2 .
+  - median: 1.3 1.2 1.2 1.3 1.2 1.6 1.4 1.2 1.4 1.4 1.4 3.6 1.9 1.4 1.8 1.5 2.0 1.7 1.6 . .
+  - failed: 4 14 8 0 2 0 5 6 8 0 0 3 11 3 11 0 1 0 2 . .
 - Lint (push)
-  - median: 0.2 0.2 0.2 0.2 0.2 0.3 . 0.3 0.4 0.3 0.3 0.3 1.6 0.5 0.5 0.4 0.4 0.5 . 0.5 .
-  - failed: 0 0 0 0 0 0 . 0 0 0 0 2 0 0 0 0 0 0 . 0 .
+  - median: 0.2 0.2 0.2 0.2 0.3 . 0.3 0.4 0.3 0.3 0.3 1.6 0.5 0.5 0.4 0.4 0.5 . 0.5 . .
+  - failed: 0 0 0 0 0 . 0 0 0 0 2 0 0 0 0 0 0 . 0 . .
 - Tests (push)
-  - median: 1.6 1.4 1.3 1.4 1.5 1.2 . 1.7 1.2 1.4 1.4 1.8 2.4 1.5 1.7 2.6 2.1 2.1 . 1.6 .
-  - failed: 0 0 0 0 0 0 . 1 0 1 0 2 0 0 0 1 0 0 . 0 .
+  - median: 1.4 1.3 1.4 1.5 1.2 . 1.7 1.2 1.4 1.4 1.8 2.4 1.5 1.7 2.6 2.1 2.1 . 1.6 . .
+  - failed: 0 0 0 0 0 . 1 0 1 0 2 0 0 0 1 0 0 . 0 . .
 - Claude Code (other)
-  - median: - - - - - - . 1.1 0.9 - - - - - - - - - . - .
-  - failed: 0 0 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 .
+  - median: - - - - - . 1.1 0.9 - - - - - - - - - . - . .
+  - failed: 0 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . .
 - Cloudflare (push)
-  - median: . . . . . 0.4 . 0.3 0.3 0.3 0.3 0.4 0.4 0.3 0.4 0.4 0.4 0.3 . 0.4 .
-  - failed: . . . . . 0 . 0 0 0 0 1 0 0 0 0 0 0 . 0 .
+  - median: . . . . 0.4 . 0.3 0.3 0.3 0.3 0.4 0.4 0.3 0.4 0.4 0.4 0.3 . 0.4 . .
+  - failed: . . . . 0 . 0 0 0 0 1 0 0 0 0 0 0 . 0 . .
 - CodeQL (push)
-  - median: . . . . . 1.1 . 1.2 1.2 1.1 1.2 1.1 1.2 1.2 1.3 1.3 1.2 1.2 . 1.2 .
-  - failed: . . . . . 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 .
+  - median: . . . . 1.1 . 1.2 1.2 1.1 1.2 1.1 1.2 1.2 1.3 1.3 1.2 1.2 . 1.2 . .
+  - failed: . . . . 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . .
 - CodeQL (other)
-  - median: 1.1 1.1 1.1 1.1 1.2 1.1 . . . . . . . . . . . . . . .
-  - failed: 0 0 0 0 0 0 . . . . . . . . . . . . . . .
+  - median: 1.1 1.1 1.1 1.2 1.1 . . . . . . . . . . . . . . . .
+  - failed: 0 0 0 0 0 . . . . . . . . . . . . . . . .
 - Release (other)
-  - median: 2.0 1.9 2.0 1.8 5.2 2.4 . 2.4 1.9 2.3 . 2.2 2.1 3.1 2.4 2.0 3.3 3.4 3.1 2.9 2.8
-  - failed: 0 0 0 0 0 0 . 0 0 0 . 0 0 0 0 2 0 0 0 0 0
-- Cloudflare (pull_request)
-  - median: 0.4 . . 0.7 . 0.4 . . 0.3 0.4 0.4 0.4 0.3 . . . . 0.5 0.4 0.4 .
-  - failed: 0 . . 0 . 0 . . 1 0 0 0 0 . . . . 0 0 0 .
+  - median: 1.9 2.0 1.8 5.2 2.4 . 2.4 1.9 2.3 . 2.2 2.1 3.1 2.4 2.0 3.3 3.4 3.1 2.9 2.8 .
+  - failed: 0 0 0 0 0 . 0 0 0 . 0 0 0 0 2 0 0 0 0 0 .
 - Promote (other)
-  - median: . . . . . 2.4 . . . . . . 2.4 2.4 1.9 2.9 2.1 2.1 . 1.7 1.7
-  - failed: . . . . . 0 . . . . . . 0 0 0 0 0 0 . 0 0
+  - median: . . . . 2.4 . . . . . . 2.4 2.4 1.9 2.9 2.1 2.1 . 1.7 1.7 .
+  - failed: . . . . 0 . . . . . . 0 0 0 0 0 0 . 0 0 .
+- Cloudflare (pull_request)
+  - median: . . 0.7 . 0.4 . . 0.3 0.4 0.4 0.4 0.3 . . . . 0.5 0.4 0.4 . .
+  - failed: . . 0 . 0 . . 1 0 0 0 0 . . . . 0 0 0 . .
 - CodeQL (other)
-  - median: . . . . . . . . . . . 1.1 . . . . . . 1.1 . .
-  - failed: . . . . . . . . . . . 0 . . . . . . 0 . .
+  - median: . . . . . . . . . . 1.1 . . . . . . 1.1 . . .
+  - failed: . . . . . . . . . . 0 . . . . . . 0 . . .
 - Tests (other)
-  - median: . . - . . . . . . . . . . . . . . . . . .
-  - failed: . . 1 . . . . . . . . . . . . . . . . . .
+  - median: . - . . . . . . . . . . . . . . . . . . .
+  - failed: . 1 . . . . . . . . . . . . . . . . . . .
 - Cloudflare (other)
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
@@ -214,6 +214,16 @@ Slowest steps of build countdown-server (amd64): Build and push by digest 0.7 (p
 
 Slowest steps of build countdown-server (arm64): Build and push by digest 0.6 (p90 1.3); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.1); Pending Debian upgrades 0.1 (p90 0.1).
 
+### Promote (other, 20 successful runs)
+
+| Job | Runs | Median | p90 | Median queue (s) |
+|---|---|---|---|---|
+| deploy (prod) / deploy (prod, docker context) | 20 | 1.3 | 2.2 | 3 |
+| check | 20 | 0.1 | 0.2 | 2 |
+| approve production | 20 | 0.1 | 0.1 | 11 |
+
+Slowest steps of deploy (prod) / deploy (prod, docker context): Deploy through the host's Docker daemon 1.2 (p90 1.9).
+
 ### Cloudflare (pull_request, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
@@ -227,16 +237,6 @@ Slowest steps of build countdown-server (arm64): Build and push by digest 0.6 (p
 Slowest steps of plan (dev): Fetch the credentials from Vaultwarden 0.3 (p90 0.4); Plan 0.1 (p90 0.2).
 
 Slowest steps of plan (prod): Fetch the credentials from Vaultwarden 0.3 (p90 0.4); Plan 0.1 (p90 0.1).
-
-### Promote (other, 20 successful runs)
-
-| Job | Runs | Median | p90 | Median queue (s) |
-|---|---|---|---|---|
-| deploy (prod) / deploy (prod, docker context) | 20 | 1.3 | 2.2 | 3 |
-| check | 20 | 0.1 | 0.2 | 2 |
-| approve production | 20 | 0.1 | 0.1 | 11 |
-
-Slowest steps of deploy (prod) / deploy (prod, docker context): Deploy through the host's Docker daemon 1.2 (p90 1.9).
 
 ### CodeQL (other, 2 successful runs)
 
