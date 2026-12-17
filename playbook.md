@@ -10,7 +10,9 @@ entries rather than adding.
   nvorkinn/.github. Branch protection requires only that check, so path-filtered workflows can skip without blocking
   PRs. Corollaries: path filters and job skipping are safe in repos that use it; every workflow that runs on PRs must
   be listed in the caller's `workflow_run` trigger, or the check can settle before it finishes. Reference:
-  nvorkinn/the-max-mix.
+  nvorkinn/the-max-mix. In nvor-labs (GitHub Free) only public repos can require it: on a private repo
+  `rules/branches/main` answers 403 "Upgrade to GitHub Pro" and the check is advisory (server-config #59 merged before
+  it finished). Check that before relying on the corollaries.
 - **Post-check work off the required path.** Reports and screenshot uploads run in a separate workflow triggered by
   `workflow_run` after the tests finish (the-max-mix `e2e-publish.yml`), so they never delay the required check.
 - **Main writes caches, PRs only read them.** A PR's cache is restorable only by that PR, and most PRs run once
