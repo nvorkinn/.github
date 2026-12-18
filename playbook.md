@@ -56,6 +56,12 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   `config:recommended` updates existing digests but never adds one: an image added tag-only (e.g. when the registry
   was unreachable) stays tag-only (home-stack: 4 images). Grep `image:` lines without `@sha256`; estate-wide
   `docker:pinDigests` would also pin intentionally mutable tags (home-stack's dashboard `:main`).
+- **After a repo transfer, check Renovate still runs.** server-config and the-max-mix (moved to nvor-labs 12-13) had
+  no Renovate PR or Dashboard edit after 12-13 ~00:50, while the other nvor-labs repos got Monday's PRs. Compare the
+  Dashboard's last edit (GraphQL `userContentEdits`) with siblings'; the Dashboard's Mend link names the old owner.
+- **Base-image bumps don't move hardcoded codenames.** A bot bump of `FROM ubuntu` left `noble` apt repos in
+  server-config's 26.04 test image, so its pre-downloaded Docker .debs (`~ubuntu.24.04~noble`) never match.
+  Read the codename from `/etc/os-release` (`VERSION_CODENAME`) in the same RUN.
 - **`uv sync --no-dev` drops only `dev`.** With `default-groups` naming more groups (lint), an image install needs
   `--no-default-groups`; countdown-server's broker image carried the lint tools (+34 MB compressed per arch).
 

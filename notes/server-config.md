@@ -7,14 +7,20 @@ Memory for the estate reviewer, not documentation. Keep it short; replace stale 
 Ansible (Mitogen, uv-managed) for Nikolai's servers. Private repo, moved to the nvor-labs org around 2026-12-13
 (PR #57). PR checks: `test.yml` `lint` (ansible-lint) and `converge` (site.yml applied twice to a privileged systemd
 container, idempotence + folder/Docker checks), both on the self-hosted `nikolai-server` runners (2, from home-stack),
-inside `tests/Dockerfile` built on the host's Docker (debs pre-downloaded, weekly `WEEK` layer). Global PR Status
+inside `tests/Dockerfile` built on the host's Docker (Ubuntu 26.04, debs pre-downloaded, weekly `WEEK` layer). Global PR Status
 pattern (all-checks waits for Test). Release: Nikolai publishes a GitHub release by hand (v1.N.0, generated notes) -> `release.yml` (hosted
 ubuntu, OpenBao OIDC role bound to published releases, Tailscale OAuth from OpenBao) applies site.yml to nikolai-server
 and media-server (Katrine's); an unreachable host fails the run but the other is still applied. Release does not wait
 for Test; the hand publish is the de facto gate (no recorded decision). `ci.yml` still listed by the workflows API, file gone.
+Pins: Python in `.python-version` (3.13, also in ansible.cfg's Mitogen path), uv in tests/Dockerfile's image tag only
+(Release takes latest uv). Renovate: shared preset v1.8.0 + weekly schedule + own lockFileMaintenance; deps
+unconstrained in pyproject, uv.lock is the pin. `.yamllint.yml` is read by ansible-lint (tested). No local lint/test
+commands in the README; `uv run ansible-lint` works on a fresh copy (5 s).
 
 ## Decisions
 
+- Renovate leaves `.python-version` and the runner images to hand bumps (renovate.json5: untested Ansible on newer
+  Python).
 - Test image keeps .debs downloaded but not installed, so the playbook still installs from scratch (Dockerfile
   comment): the ~26 s of package installs in "Apply the playbook" is the test, not overhead.
 
@@ -35,3 +41,7 @@ for Test; the hand publish is the de facto gate (no recorded decision). `ci.yml`
 - **releases-and-deployment** (2026-12-18): Release ~70 s since OpenBao (6 runs, playbook 34-69 s); merge->publish
   median ~20 min (16 merges; max 57.7 h, #49). 7 failed attempts, all media-server unreachable at fact gathering
   (external). Rollback untested: none in history. Outcome none (report filed closed).
+- **structure-and-build-tooling** (2026-12-18): no Renovate activity since 12-13 00:44 (repo move); siblings got
+  PRs Mon 12-14, the-max-mix (moved same day) also silent; 12-07's weekly window was missed too, before the move.
+  tests/Dockerfile hardcodes `noble` repos on a 26.04 base since #22, so its Docker .debs never match (install 9-12 s).
+  Release uv unpinned (latest), test image 0.13.10. See the structure-and-build-tooling issue.
