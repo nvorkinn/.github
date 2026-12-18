@@ -70,7 +70,7 @@ run() {
 expect_no_values_printed() {
   local value
   for value in db-pass api-key-123 smtp-secret s.client-token header.payload.signature "line one"; do
-    if grep -vF '::add-mask::' "$work/stdout" | grep -qF -- "$value" || grep -qF -- "$value" "$work/stderr"; then
+    if grep -qF -- "$value" < <(grep -vF '::add-mask::' "$work/stdout") || grep -qF -- "$value" "$work/stderr"; then
       fail "printed $value"
     fi
   done
