@@ -8,8 +8,10 @@ Ansible (Mitogen, uv-managed) for Nikolai's servers. Private repo, moved to the 
 (PR #57). PR checks: `test.yml` `lint` (ansible-lint) and `converge` (site.yml applied twice to a privileged systemd
 container, idempotence + folder/Docker checks), both on the self-hosted `nikolai-server` runners (2, from home-stack),
 inside `tests/Dockerfile` built on the host's Docker (debs pre-downloaded, weekly `WEEK` layer). Global PR Status
-pattern (all-checks waits for Test). Release: hand-published GitHub release -> `release.yml` applies site.yml over
-Tailscale with OpenBao secrets.
+pattern (all-checks waits for Test). Release: Nikolai publishes a GitHub release by hand (v1.N.0, generated notes) -> `release.yml` (hosted
+ubuntu, OpenBao OIDC role bound to published releases, Tailscale OAuth from OpenBao) applies site.yml to nikolai-server
+and media-server (Katrine's); an unreachable host fails the run but the other is still applied. Release does not wait
+for Test; the hand publish is the de facto gate (no recorded decision). `ci.yml` still listed by the workflows API, file gone.
 
 ## Decisions
 
@@ -20,6 +22,9 @@ Tailscale with OpenBao secrets.
 
 - 2026-12-17 weekly scheduled prebuild of the test image: saves ~40 s on one PR a week (WEEK layer), adds a one-off
   trigger. Not advised.
+- 2026-12-18 in-job retry for media-server UNREACHABLE: outages lasted up to ~25 min (11-14) and ~28 h (11-29/30), a 90 s retry bridges neither.
+- 2026-12-18 Release step checking Test passed on the commit, and release on merge: 0/10 releases shipped untested code;
+  merge->publish median ~20 min. Not advised (one-off logic; hand gate for Katrine's server, as in media-stack).
 
 ## Recent findings
 
@@ -27,3 +32,6 @@ Tailscale with OpenBao secrets.
   0-2 s or 13-70 s; 12/20 PR runs rebuilt or re-unpacked the image). Rulesets are unavailable (private repo, free
   org), so Global PR Status no longer gates merges: #59 merged 2 min before its check finished. See the
   tests-and-checks issue.
+- **releases-and-deployment** (2026-12-18): Release ~70 s since OpenBao (6 runs, playbook 34-69 s); merge->publish
+  median ~20 min (16 merges; max 57.7 h, #49). 7 failed attempts, all media-server unreachable at fact gathering
+  (external). Rollback untested: none in history. Outcome none (report filed closed).

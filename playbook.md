@@ -119,6 +119,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   github-dashboard's Release, 1-4 s before it ended).
 - **Merge-to-release lag.** A GitHub release's `created_at` is its tagged commit's date and `published_at` is when it
   was made, so `gh api repos/<r>/releases` plus the main commit list gives the wait for hand-made tags without logs.
+  The timings keep only a run's last attempt: `actions/runs/<id>/attempts/<n>` gives each re-run's time and result, so
+  a hand-retried deploy shows how long the target was down (server-config: media-server unreachable ~28 h, 5 attempts).
+  Before calling a hand-published release untested, check the PR's Test on its final head too, not just the push run.
 - **Compose `--wait` and one-shot services.** `docker compose up --wait` fails (rc=1, "exited (0)") when any service
   exits, even with exit 0 and `restart: "no"`, and `docker compose wait <svc>` fails ("no containers") once the
   container has exited (both reproduced, compose 5.1.3). To check a one-shot service in a deploy, `docker logs --follow
