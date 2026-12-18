@@ -1,36 +1,36 @@
 # CI timings: nvor-labs/countdown-esp32
 
-Collected 2026-12-17T03:21:23Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-18T03:22:58Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Firmware | `.github/workflows/firmware.yml` | ci | pull_request | 57 | 0 | 1.8 | 2.7 | -30% |
+| Firmware | `.github/workflows/firmware.yml` | ci | pull_request | 56 | 0 | 1.8 | 2.7 | -30% |
 | Firmware | `.github/workflows/firmware.yml` | ci | push | 44 | 0 | 1.9 | 2.7 | -29% |
 | Release | `.github/workflows/release.yml` | release | other | 5 | 0 | 2.6 | 2.9 | too few runs |
 | Provisioning | `.github/workflows/provision.yml` | ci | pull_request | 2 | 0 | 0.2 | 0.3 | too few runs |
 | Provisioning | `.github/workflows/provision.yml` | ci | push | 2 | 0 | 0.3 | 0.7 | too few runs |
 
-## Daily trend (oldest first, 2026-11-27 to 2026-12-17)
+## Daily trend (oldest first, 2026-11-28 to 2026-12-18)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Firmware (pull_request)
-  - median: 2.2 . . . . . . 2.6 2.5 2.7 2.6 2.5 2.6 2.7 1.8 1.9 1.8 1.4 1.8 . .
-  - failed: 0 . . . . . . 0 0 0 0 0 0 0 0 0 0 0 0 . .
+  - median: . . . . . . 2.6 2.5 2.7 2.6 2.5 2.6 2.7 1.8 1.9 1.8 1.4 1.8 . . .
+  - failed: . . . . . . 0 0 0 0 0 0 0 0 0 0 0 0 . . .
 - Firmware (push)
-  - median: . 2.3 . . . . . 2.6 2.4 2.0 . 2.6 2.6 2.6 1.8 1.5 1.6 . 1.7 . .
-  - failed: . 0 . . . . . 0 0 0 . 0 0 0 0 0 0 . 0 . .
+  - median: 2.3 . . . . . 2.6 2.4 2.0 . 2.6 2.6 2.6 1.8 1.5 1.6 . 1.7 . . .
+  - failed: 0 . . . . . 0 0 0 . 0 0 0 0 0 0 . 0 . . .
 - Release (other)
-  - median: . . 2.7 . . . . 2.9 . . . . . . . 2.0 4.4 . 1.7 . .
-  - failed: . . 0 . . . . 0 . . . . . . . 0 0 . 0 . .
+  - median: . 2.7 . . . . 2.9 . . . . . . . 2.0 4.4 . 1.7 . . .
+  - failed: . 0 . . . . 0 . . . . . . . 0 0 . 0 . . .
 - Provisioning (pull_request)
-  - median: . . . . . . . 0.2 . . . . . . . . . 0.2 . . .
-  - failed: . . . . . . . 0 . . . . . . . . . 0 . . .
+  - median: . . . . . . 0.2 . . . . . . . . . 0.2 . . . .
+  - failed: . . . . . . 0 . . . . . . . . . 0 . . . .
 - Provisioning (push)
-  - median: . . . . . . . 0.2 . . . . . . . . . . 0.3 . .
-  - failed: . . . . . . . 0 . . . . . . . . . . 0 . .
+  - median: . . . . . . 0.2 . . . . . . . . . . 0.3 . . .
+  - failed: . . . . . . 0 . . . . . . . . . . 0 . . .
 
 ## Jobs (sampled runs with job detail)
 

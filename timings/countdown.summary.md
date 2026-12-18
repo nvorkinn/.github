@@ -1,60 +1,60 @@
 # CI timings: nvor-labs/countdown
 
-Collected 2026-12-17T03:21:23Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-18T03:22:58Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 245 | 0 | 1.2 | 1.5 | +6% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 158 | 15 | 0.5 | 0.6 | +33% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 158 | 23 | 1.4 | 4.1 | +13% |
-| GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 129 | 0 | 0.5 | 0.7 | -12% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 95 | 0 | 0.4 | 0.5 | +12% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 95 | 1 | 1.3 | 4.1 | +3% |
+| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 241 | 0 | 1.2 | 1.5 | +6% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 156 | 15 | 0.5 | 0.6 | +33% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 156 | 23 | 1.4 | 4.1 | +12% |
+| GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 127 | 0 | 0.5 | 0.7 | -12% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 93 | 0 | 0.4 | 0.5 | +12% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 93 | 1 | 1.3 | 4.1 | +3% |
 | Release | `.github/workflows/release.yml` | release | other | 32 | 0 | 2.4 | 4.5 | -20% |
 | Bikes provider | `.github/workflows/bikes.yml` | ci | pull_request | 18 | 0 | 1.0 | 1.1 | +16% |
 | Bikes provider | `.github/workflows/bikes.yml` | ci | push | 13 | 0 | 1.1 | 1.1 | +12% |
 | Promote | `.github/workflows/promote.yml` | release | other | 11 | 4 | 1.8 | 4.5 | too few runs |
 | Accept screenshots | `.github/workflows/accept-screenshots.yml` | ci | pull_request | 6 | 0 | 0.5 | 1.7 | too few runs |
 
-## Daily trend (oldest first, 2026-11-27 to 2026-12-17)
+## Daily trend (oldest first, 2026-11-28 to 2026-12-18)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - CodeQL (other)
-  - median: 1.3 1.1 1.1 1.3 1.1 . 1.0 1.2 1.1 1.1 1.1 1.2 1.2 1.2 1.2 1.1 1.2 1.2 1.2 . .
-  - failed: 0 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 0 0 . .
+  - median: 1.1 1.1 1.3 1.1 . 1.0 1.2 1.1 1.1 1.1 1.2 1.2 1.2 1.2 1.1 1.2 1.2 1.2 . . .
+  - failed: 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 0 0 . . .
 - Lint (pull_request)
-  - median: 0.2 0.2 0.2 0.3 0.2 . 0.2 0.2 0.2 0.2 0.2 2.9 3.1 0.6 0.4 0.5 0.4 0.4 0.5 . .
-  - failed: 0 0 0 0 0 . 0 0 0 0 3 0 0 0 0 5 0 2 5 . .
+  - median: 0.2 0.2 0.3 0.2 . 0.2 0.2 0.2 0.2 0.2 2.9 3.1 0.6 0.4 0.5 0.4 0.4 0.5 . . .
+  - failed: 0 0 0 0 . 0 0 0 0 3 0 0 0 0 5 0 2 5 . . .
 - Tests (pull_request)
-  - median: 1.1 1.2 1.0 1.2 1.2 . 1.2 1.6 1.3 1.2 1.3 2.6 4.3 4.0 1.2 1.2 1.3 3.6 1.4 . .
-  - failed: 0 0 2 0 1 . 0 2 2 0 6 2 0 0 2 5 0 0 1 . .
+  - median: 1.2 1.0 1.2 1.2 . 1.2 1.6 1.3 1.2 1.3 2.6 4.3 4.0 1.2 1.2 1.3 3.6 1.4 . . .
+  - failed: 0 2 0 1 . 0 2 2 0 6 2 0 0 2 5 0 0 1 . . .
 - GitHub Advanced Security (other)
-  - median: 0.4 0.5 0.6 0.5 0.5 . 0.5 0.5 0.6 0.5 0.6 0.7 0.6 0.5 0.5 0.6 0.5 . 0.5 . .
-  - failed: 0 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . .
+  - median: 0.5 0.6 0.5 0.5 . 0.5 0.5 0.6 0.5 0.6 0.7 0.6 0.5 0.5 0.6 0.5 . 0.5 . . .
+  - failed: 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . . .
 - Lint (push)
-  - median: 0.3 0.2 0.2 0.2 0.3 . 0.3 0.2 0.2 0.2 0.3 1.5 3.0 0.6 0.4 0.5 0.5 . 0.5 . .
-  - failed: 0 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . .
+  - median: 0.2 0.2 0.2 0.3 . 0.3 0.2 0.2 0.2 0.3 1.5 3.0 0.6 0.4 0.5 0.5 . 0.5 . . .
+  - failed: 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . . .
 - Tests (push)
-  - median: 1.1 1.2 1.1 1.2 1.2 . 1.3 1.7 1.3 1.2 1.3 3.1 4.8 3.1 1.2 1.4 1.1 . 1.3 . .
-  - failed: 0 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 1 . .
+  - median: 1.2 1.1 1.2 1.2 . 1.3 1.7 1.3 1.2 1.3 3.1 4.8 3.1 1.2 1.4 1.1 . 1.3 . . .
+  - failed: 0 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 1 . . .
 - Release (other)
-  - median: . 2.3 2.5 2.4 2.5 . 2.3 2.1 2.4 . 2.7 4.2 5.0 4.5 5.2 5.8 2.7 . 2.2 . .
-  - failed: . 0 0 0 0 . 0 0 0 . 0 0 0 0 0 0 0 . 0 . .
+  - median: 2.3 2.5 2.4 2.5 . 2.3 2.1 2.4 . 2.7 4.2 5.0 4.5 5.2 5.8 2.7 . 2.2 . . .
+  - failed: 0 0 0 0 . 0 0 0 . 0 0 0 0 0 0 0 . 0 . . .
 - Bikes provider (pull_request)
-  - median: . . . . . . . . . . . . . . 1.0 1.1 0.9 . 1.0 . .
-  - failed: . . . . . . . . . . . . . . 0 0 0 . 0 . .
+  - median: . . . . . . . . . . . . . 1.0 1.1 0.9 . 1.0 . . .
+  - failed: . . . . . . . . . . . . . 0 0 0 . 0 . . .
 - Bikes provider (push)
-  - median: . . . . . . . . . . . . . . 1.5 1.0 1.0 . 1.1 . .
-  - failed: . . . . . . . . . . . . . . 0 0 0 . 0 . .
+  - median: . . . . . . . . . . . . . 1.5 1.0 1.0 . 1.1 . . .
+  - failed: . . . . . . . . . . . . . 0 0 0 . 0 . . .
 - Promote (other)
-  - median: . . . . 1.7 . . . . . . 2.1 0.7 . 1.7 . 1.5 . 3.2 . .
-  - failed: . . . . 0 . . . . . . 0 0 . 0 . 0 . 4 . .
+  - median: . . . 1.7 . . . . . . 2.1 0.7 . 1.7 . 1.5 . 3.2 . . .
+  - failed: . . . 0 . . . . . . 0 0 . 0 . 0 . 4 . . .
 - Accept screenshots (pull_request)
-  - median: . . . . . . . . . . . . . . . 0.5 . . - . .
-  - failed: . . . . . . . . . . . . . . . 0 . . 0 . .
+  - median: . . . . . . . . . . . . . . 0.5 . . - . . .
+  - failed: . . . . . . . . . . . . . . 0 . . 0 . . .
 
 ## Jobs (sampled runs with job detail)
 

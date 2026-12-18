@@ -1,32 +1,32 @@
 # CI timings: nvor-labs/home-stack
 
-Collected 2026-12-17T03:21:23Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-18T03:22:58Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
 | Checks | `.github/workflows/checks.yml` | ci | pull_request | 37 | 3 | 0.3 | 1.3 | -5% |
-| Deploy | `.github/workflows/deploy.yml` | release | other | 29 | 1 | 0.4 | 0.8 | +10% |
+| Deploy | `.github/workflows/deploy.yml` | release | other | 28 | 1 | 0.4 | 0.8 | +10% |
 | Deploy | `.github/workflows/deploy.yml` | release | push | 27 | 0 | 0.7 | 1.1 | -69% |
 | DNS | `.github/workflows/dns.yml` | ci | pull_request | 13 | 1 | 0.2 | 0.7 | +25% |
 
-## Daily trend (oldest first, 2026-11-27 to 2026-12-17)
+## Daily trend (oldest first, 2026-11-28 to 2026-12-18)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Checks (pull_request)
-  - median: . . 0.3 . 0.3 . . 1.1 0.2 . 0.4 0.3 . 0.8 . 0.4 0.3 . 0.3 . .
-  - failed: . . 0 . 1 . . 0 2 . 0 0 . 0 . 0 0 . 0 . .
+  - median: . 0.3 . 0.3 . . 1.1 0.2 . 0.4 0.3 . 0.8 . 0.4 0.3 . 0.3 . . .
+  - failed: . 0 . 1 . . 0 2 . 0 0 . 0 . 0 0 . 0 . . .
 - Deploy (other)
-  - median: 0.8 - . . 0.8 . 0.3 0.3 0.3 . 0.3 0.3 . . . 0.3 0.3 . 0.4 . .
-  - failed: 0 1 . . 0 . 0 0 0 . 0 0 . . . 0 0 . 0 . .
+  - median: - . . 0.8 . 0.3 0.3 0.3 . 0.3 0.3 . . . 0.3 0.3 . 0.4 . . .
+  - failed: 1 . . 0 . 0 0 0 . 0 0 . . . 0 0 . 0 . . .
 - Deploy (push)
-  - median: . . 0.7 . 0.6 . . 0.6 0.7 . 0.5 1.1 . 0.8 . 1.0 0.2 . 0.3 . .
-  - failed: . . 0 . 0 . . 0 0 . 0 0 . 0 . 0 0 . 0 . .
+  - median: . 0.7 . 0.6 . . 0.6 0.7 . 0.5 1.1 . 0.8 . 1.0 0.2 . 0.3 . . .
+  - failed: . 0 . 0 . . 0 0 . 0 0 . 0 . 0 0 . 0 . . .
 - DNS (pull_request)
-  - median: . . 0.7 . 0.3 . . 0.2 0.2 . . 0.2 . . . . 0.2 . . . .
-  - failed: . . 0 . 1 . . 0 0 . . 0 . . . . 0 . . . .
+  - median: . 0.7 . 0.3 . . 0.2 0.2 . . 0.2 . . . . 0.2 . . . . .
+  - failed: . 0 . 1 . . 0 0 . . 0 . . . . 0 . . . . .
 
 ## Jobs (sampled runs with job detail)
 
