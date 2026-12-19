@@ -147,6 +147,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   before it (countdown-server's deleted the only pre-migration copy).
   Also look for steps that "repair" GitHub's latest release by re-marking the newest stable one: they silently undo a
   rollback that marked an older release latest (the-max-mix `release.yml` on every beta tag push).
+- **What is waiting for a hand release?** In tag-only repos, `compare/<latest tag>...main` lists unreleased files;
+  diff `package.json` `dependencies` (not dev) to see whether anything users run is waiting (github-dashboard 12-19:
+  two runtime patch bumps, 3 d). A slow push step with every layer CACHED is the registry: grep `pushing layers <s>`.
 - **Tags made with GITHUB_TOKEN on an older commit.** Compare each workflow-made tag's commit with the run's
   `head_sha`: the-max-mix's Promote succeeded 28/28 at main's HEAD and got `Resource not accessible by integration
   (HTTP 403)` from `POST git/refs` 3/3 on a beta 11 commits behind, with 5 workflow files changed (hypothesis:
