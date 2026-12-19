@@ -16,6 +16,9 @@ preset v1.13.0 since 12-04 (Dependabot before); no customManagers, so the lint t
 npm only (package-lock; Node 24 from `.node-version` + Dockerfile; engines `>=22.18` is the type-stripping floor).
 Biome + tsc + Vitest (happy-dom for the page, jsdom only for the DOMPurify tests, on purpose). Page deps sit in
 `dependencies`, so they ship in the runtime image too (npm ci layer 5.9 MB compressed).
+Runtime: relay `node relay/src/main.ts` in home-stack (`unless-stopped`); image HEALTHCHECK `/healthz` (process only).
+Logs/telemetry: JSON lines on stdout (on unless `TELEMETRY=off`); README says VictoriaLogs collects them (host unseen).
+Telegram notices are the relay's own alerting; nothing in readable repos alerts if the relay itself is down.
 
 ## Decisions
 
@@ -41,6 +44,9 @@ One entry per theme, replaced on each review of it.
   re-runs) -> home-stack deploy ~20 s (its notes). One 3.2 min run (v1.47.0) was GHCR `pushing layers` 120 s, external.
   Feature merges released within 0.4 min-6 h; Renovate merges wait (unreleased on 12-19: #161 @hono/node-server patch,
   #162 diff2html patch). Release build's runtime `npm ci` 0 vulns. No change needed; issue filed closed.
+- **runtime-and-observability** (2026-12-19): every outbound fetch has a 10 s timeout, retries bounded, in-memory sets
+  capped (runs 1000, telegram 500, SSE 256 unread), catches log repo + reason without secrets, SIGTERM drains. No
+  crash/outage PR or issue in 160 PRs. Host log cap is server-config's finding. No change needed; issue filed closed.
 - **structure-and-build-tooling** (2026-12-19): layout and README commands consistent. highlight.js direct dep dead
   since 091b03b8 (11-11, stylesheet import removed; diff2html has its own 11.12.0): removing it gives an identical
   dist (sha256) and 945/945 tests. zizmor pinned inline in lint.yml at 1.31.1 (latest 1.33.1, 11-22), unseen by
