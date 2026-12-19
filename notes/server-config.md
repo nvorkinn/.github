@@ -16,6 +16,9 @@ Pins: Python in `.python-version` (3.13, also in ansible.cfg's Mitogen path), uv
 (Release takes latest uv). Renovate: shared preset v1.8.0 + weekly schedule + own lockFileMaintenance; deps
 unconstrained in pyproject, uv.lock is the pin. `.yamllint.yml` is read by ansible-lint (tested). No local lint/test
 commands in the README; `uv run ansible-lint` works on a fresh copy (5 s).
+Runtime it sets on hosts: Docker daemon.json only on nikolai-server (live-restore, builder GC; no log options);
+media-server's runner (ephemeral, `unless-stopped`, no healthcheck; deploy queue 1-3 s in 14 runs); media drive mounted
+`nofail`. Host monitoring/alerting not in this repo (Beszel lives in home-stack).
 
 ## Decisions
 
@@ -41,6 +44,10 @@ commands in the README; `uv run ansible-lint` works on a fresh copy (5 s).
 - **releases-and-deployment** (2026-12-18): Release ~70 s since OpenBao (6 runs, playbook 34-69 s); merge->publish
   median ~20 min (16 merges; max 57.7 h, #49). 7 failed attempts, all media-server unreachable at fact gathering
   (external). Rollback untested: none in history. Outcome none (report filed closed).
+- **runtime-and-observability** (2026-12-19): neither host caps container logs (no daemon log-opts; home-stack and
+  media-stack set none per service; countdown/countdown-server set json-file 10m x3 per service). Docker 29 default
+  measured as json-file with empty config. No log/disk incident yet; #37 was build cache (17 GB). See the
+  runtime-and-observability issue.
 - **structure-and-build-tooling** (2026-12-18): no Renovate activity since 12-13 00:44 (repo move); siblings got
   PRs Mon 12-14, the-max-mix (moved same day) also silent; 12-07's weekly window was missed too, before the move.
   tests/Dockerfile hardcodes `noble` repos on a 26.04 base since #22, so its Docker .debs never match (install 9-12 s).

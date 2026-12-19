@@ -155,6 +155,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Is the release build the tested one?** Download the push run's artifact for the tagged commit (`gh run download`)
   and the release assets, then `cmp -l`: countdown-esp32's differ only by the `__DATE__`/`__TIME__` string and the
   hashes over it (69 bytes), so the rebuild is equivalent and promoting the artifact buys only minutes.
+- **Container log caps live on the host.** Docker's default is json-file with no rotation (Docker 29.4.2: LogConfig
+  `{}`). countdown and countdown-server cap per service (10m x3, 2 lines per service); home-stack and media-stack set
+  nothing and server-config's daemon.json has no `log-opts`. Daemon `log-opts` values must be strings (`max-file: 3`
+  as a number fails `dockerd --validate`) and reach only containers created after the change.
 - **Pruning digest-pinned images.** Images pulled as `repo:tag@sha256:...` list with tag `<none>` but are not
   dangling (reproduced, Docker 29), so `docker image prune -f` frees nothing; it takes `-a` (countdown-server).
 - **Deploy failures on a shared Docker host.** Image cleanup at the end of one deploy (countdown's `image rm` and
