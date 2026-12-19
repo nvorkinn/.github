@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/openapi-codegen",
- "collected_at": "2026-12-18T03:22:58Z",
+ "collected_at": "2026-12-19T03:22:04Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/ci.yml": {
@@ -4440,6 +4440,215 @@
     "push": {
      "recent": [
       {
+       "id": 50371080916,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-18T19:25:06Z",
+       "duration_s": 19,
+       "head_sha": "6f346323608225bc259879c4083a1f4d0956336f",
+       "jobs": [
+        {
+         "name": "test (3.14)",
+         "conclusion": "success",
+         "started_at": "2026-12-18T19:25:12Z",
+         "completed_at": "2026-12-18T19:25:23Z",
+         "duration_s": 11,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Install",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Lint",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Check formatting",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Test",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 13,
+           "name": "Post Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 14,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "test (3.15)",
+         "conclusion": "success",
+         "started_at": "2026-12-18T19:25:13Z",
+         "completed_at": "2026-12-18T19:25:25Z",
+         "duration_s": 12,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Install",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Lint",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Check formatting",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Test",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 13,
+           "name": "Post Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 14,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "wheel",
+         "conclusion": "success",
+         "started_at": "2026-12-18T19:25:13Z",
+         "completed_at": "2026-12-18T19:25:18Z",
+         "duration_s": 5,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Build and install the wheel",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Generate from the installed wheel",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Post Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": 49767684605,
        "event": "push",
        "conclusion": "success",
@@ -8417,207 +8626,7 @@
        "run_attempt": 1,
        "created_at": "2026-10-20T10:13:26Z",
        "duration_s": 23,
-       "head_sha": "eb36a66bd9f5a520e346ca2290c17d26aa5cf329",
-       "jobs": [
-        {
-         "name": "test (3.14)",
-         "conclusion": "success",
-         "started_at": "2026-10-20T10:13:29Z",
-         "completed_at": "2026-10-20T10:13:40Z",
-         "duration_s": 11,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@v5",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Install",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Lint",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Check formatting",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Test",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 13,
-           "name": "Post Run astral-sh/setup-uv@v5",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 14,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 15,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test (3.15)",
-         "conclusion": "success",
-         "started_at": "2026-10-20T10:13:29Z",
-         "completed_at": "2026-10-20T10:13:48Z",
-         "duration_s": 19,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@v5",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Install",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 5,
-           "name": "Lint",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Check formatting",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Test",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 13,
-           "name": "Post Run astral-sh/setup-uv@v5",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 14,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "wheel",
-         "conclusion": "success",
-         "started_at": "2026-10-20T10:13:30Z",
-         "completed_at": "2026-10-20T10:13:39Z",
-         "duration_s": 9,
-         "queue_s": 3,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@v5",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Build and install the wheel",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Generate from the installed wheel",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Run astral-sh/setup-uv@v5",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "eb36a66bd9f5a520e346ca2290c17d26aa5cf329"
       },
       {
        "id": 39339557358,
@@ -8793,6 +8802,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 21
+      },
+      "2026-12-18": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 19
       }
      }
     }
@@ -9679,6 +9695,157 @@
    "contexts": {
     "other": {
      "recent": [
+      {
+       "id": 50371079773,
+       "event": "dynamic",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-18T19:25:06Z",
+       "duration_s": 67,
+       "head_sha": "6f346323608225bc259879c4083a1f4d0956336f",
+       "jobs": [
+        {
+         "name": "Analyze (actions)",
+         "conclusion": "success",
+         "started_at": "2026-12-18T19:25:13Z",
+         "completed_at": "2026-12-18T19:25:40Z",
+         "duration_s": 27,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 5,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 17
+          },
+          {
+           "number": 7,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Post Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Analyze (python)",
+         "conclusion": "success",
+         "started_at": "2026-12-18T19:25:14Z",
+         "completed_at": "2026-12-18T19:26:13Z",
+         "duration_s": 59,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 5,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 43
+          },
+          {
+           "number": 7,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Post Setup proxy for registries",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50216015819,
        "event": "dynamic",
@@ -12636,149 +12803,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-04T23:30:55Z",
        "duration_s": 56,
-       "head_sha": "ae8af687e5c29297a1ad0f31cdd61b73516f5b69",
-       "jobs": [
-        {
-         "name": "Analyze (actions)",
-         "conclusion": "success",
-         "started_at": "2026-12-04T23:30:59Z",
-         "completed_at": "2026-12-04T23:31:44Z",
-         "duration_s": 45,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 5,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 26
-          },
-          {
-           "number": 7,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 1
-          }
-         ]
-        },
-        {
-         "name": "Analyze (python)",
-         "conclusion": "success",
-         "started_at": "2026-12-04T23:30:59Z",
-         "completed_at": "2026-12-04T23:31:50Z",
-         "duration_s": 51,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 5,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 27
-          },
-          {
-           "number": 7,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Post Setup proxy for registries",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 1
-          }
-         ]
-        }
-       ]
+       "head_sha": "ae8af687e5c29297a1ad0f31cdd61b73516f5b69"
       },
       {
        "id": 47447280166,
@@ -13006,11 +13031,11 @@
        "median_s": 52
       },
       "2026-12-18": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 2,
+       "successes": 2,
        "failures": 0,
        "reruns": 0,
-       "median_s": 74
+       "median_s": 70
       }
      }
     }
