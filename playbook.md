@@ -47,7 +47,7 @@ entries rather than adding.
   A uv source in a submodule needs `cloneSubmodules: true` or `uv lock` fails (countdown has it and got the filelock
   fix; countdown-server's failed). Check the Dashboard's detected pep621 entries and Repository Problems, not just PRs.
 - **Tool versions Renovate can see.** A version no manager reads stays put silently: use a regex `customManagers`
-  entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json and cloud-stack's DNSCONTROL_VERSION had none). Biome config points `$schema` at
+  entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json, cloud-stack's DNSCONTROL_VERSION and github-dashboard's lint tools, hadolint 2 minors behind, had none). Biome config points `$schema` at
   `./node_modules/@biomejs/biome/configuration_schema.json` (countdown-server), not a versioned URL, which needs
   `biome migrate` after every bump. uv and Python come from `.tool-versions` (countdown, countdown-server, countdown-api);
 setup-uv without `version-file` takes the latest uv. Renovate's pre-commit manager is off by default, so a remote
