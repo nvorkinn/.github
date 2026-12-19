@@ -113,7 +113,7 @@ jobs:
 
       # Read-only, and only for nvorkinn's repositories in reviewer/repos.yml: pick_target.py reads
       # commits and pull requests. Skipped when repos.yml lists none.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e  # v3.5.0
         id: app-nvorkinn
         if: steps.budget.outputs.go == 'true' && steps.repos.outputs.nvorkinn != ''
         with:
@@ -125,7 +125,7 @@ jobs:
           permission-pull-requests: read
 
       # The same for nvor-labs.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e  # v3.5.0
         id: app-nvor-labs
         if: steps.budget.outputs.go == 'true' && steps.repos.outputs.nvor_labs != ''
         with:
@@ -167,7 +167,7 @@ jobs:
       # The Action runs Claude in auto permission mode, which lets it run commands beyond --allowedTools (it uses gh to
       # read CI logs and PR history), and sets up git and gh with this token. A read-only token for the target alone
       # makes "report only" hold whatever the agent runs. The target is checked out with it too.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e  # v3.5.0
         id: read
         if: steps.pick.outputs.repo != ''
         with:
@@ -188,7 +188,7 @@ jobs:
           persist-credentials: false
 
       # Files the report: issues (and labels) on the chosen repository only.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e  # v3.5.0
         id: issues
         if: steps.pick.outputs.repo != ''
         with:
