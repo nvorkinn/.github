@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/home-stack",
- "collected_at": "2026-12-19T03:22:04Z",
+ "collected_at": "2026-12-19T14:46:50Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/checks.yml": {
@@ -5205,6 +5205,63 @@
     "other": {
      "recent": [
       {
+       "id": 50461917412,
+       "event": "workflow_dispatch",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-19T07:50:43Z",
+       "duration_s": 26,
+       "head_sha": "228f5e153a9f3d8b05ea6277e82c85e9c610a82f",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-19T07:50:47Z",
+         "completed_at": "2026-12-19T07:51:08Z",
+         "duration_s": 21,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Fetch the secrets from OpenBao",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Deploy",
+           "conclusion": "success",
+           "duration_s": 12
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": 49656406400,
        "event": "workflow_dispatch",
        "conclusion": "success",
@@ -6294,55 +6351,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-04T02:37:43Z",
        "duration_s": 20,
-       "head_sha": "7af71184f309bb5b4431a59278150395de0f5f94",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-04T02:37:46Z",
-         "completed_at": "2026-12-04T02:38:02Z",
-         "duration_s": 16,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Fetch the secrets from OpenBao",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Deploy",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "7af71184f309bb5b4431a59278150395de0f5f94"
       },
       {
        "id": 47250495377,
@@ -6514,15 +6523,6 @@
        "created_at": "2026-11-21T16:17:13Z",
        "duration_s": 45,
        "head_sha": "5217863e89f58257959cb9aeb3afa9615434e5a3"
-      },
-      {
-       "id": 44923639523,
-       "event": "workflow_dispatch",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-21T16:16:10Z",
-       "duration_s": 46,
-       "head_sha": "5217863e89f58257959cb9aeb3afa9615434e5a3"
       }
      ],
      "daily": {
@@ -6588,6 +6588,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 22
+      },
+      "2026-12-19": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 26
       }
      }
     }
