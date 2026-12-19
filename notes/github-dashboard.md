@@ -13,6 +13,9 @@ deploy.yml (fine-grained PAT HOME_STACK_DEPLOY_TOKEN, Actions rw on that repo on
 GitHub UI (minor bump each); the dispatch button has never run. home-stack's runs answer 404 to the reviewer token.
 `.github/actionlint.yaml` declares `ubuntu-26.04` (Release's runner) until actionlint knows the label. Renovate shared
 preset v1.13.0 since 12-04 (Dependabot before); no customManagers, so the lint tools' pinned versions don't move.
+npm only (package-lock; Node 24 from `.node-version` + Dockerfile; engines `>=22.18` is the type-stripping floor).
+Biome + tsc + Vitest (happy-dom for the page, jsdom only for the DOMPurify tests, on purpose). Page deps sit in
+`dependencies`, so they ship in the runtime image too (npm ci layer 5.9 MB compressed).
 
 ## Decisions
 
@@ -20,6 +23,9 @@ preset v1.13.0 since 12-04 (Dependabot before); no customManagers, so the lint t
   therefore wait for the next hand release (7.6 h-3 d measured); intended.
 
 ## Rejected ideas
+
+- Page-only deps to devDependencies: saves <=5.9 MB compressed per pull, breaks "dependencies = what users get" (12-19).
+- Renovate customManager for hadolint/actionlint: SHA-256 pins in lint.yml env would need a hand edit per bump (12-19).
 
 - Promote the Tests image instead of rebuilding in Release: the rebuild is ~14 s of a ~1.1 min hand-started run (12-19).
 
@@ -35,3 +41,7 @@ One entry per theme, replaced on each review of it.
   re-runs) -> home-stack deploy ~20 s (its notes). One 3.2 min run (v1.47.0) was GHCR `pushing layers` 120 s, external.
   Feature merges released within 0.4 min-6 h; Renovate merges wait (unreleased on 12-19: #161 @hono/node-server patch,
   #162 diff2html patch). Release build's runtime `npm ci` 0 vulns. No change needed; issue filed closed.
+- **structure-and-build-tooling** (2026-12-19): layout and README commands consistent. highlight.js direct dep dead
+  since 091b03b8 (11-11, stylesheet import removed; diff2html has its own 11.12.0): removing it gives an identical
+  dist (sha256) and 945/945 tests. zizmor pinned inline in lint.yml at 1.31.1 (latest 1.33.1, 11-22), unseen by
+  Renovate. See the issue filed this run.

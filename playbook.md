@@ -47,7 +47,9 @@ entries rather than adding.
   A uv source in a submodule needs `cloneSubmodules: true` or `uv lock` fails (countdown has it and got the filelock
   fix; countdown-server's failed). Check the Dashboard's detected pep621 entries and Repository Problems, not just PRs.
 - **Tool versions Renovate can see.** A version no manager reads stays put silently: use a regex `customManagers`
-  entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json, cloud-stack's DNSCONTROL_VERSION and github-dashboard's lint tools, hadolint 2 minors behind, had none). Biome config points `$schema` at
+  entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json, cloud-stack's DNSCONTROL_VERSION had none). Linters on PyPI (zizmor, actionlint-py) go in a requirements
+  file Renovate reads natively (nvorkinn/.github `.github/lint-requirements.txt`); curl'd binaries pinned with a SHA-256
+  (the-max-mix, github-dashboard's hadolint) would get a bump PR with a stale checksum, so they move by hand. Biome config points `$schema` at
   `./node_modules/@biomejs/biome/configuration_schema.json` (countdown-server), not a versioned URL, which needs
   `biome migrate` after every bump. uv and Python come from `.tool-versions` (countdown, countdown-server, countdown-api);
 setup-uv without `version-file` takes the latest uv. Renovate's pre-commit manager is off by default, so a remote
@@ -112,6 +114,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Journal priority filters.** systemd logs a service's stdout and stderr both at priority info (measured with
   `systemd-run`), so `journalctl -p warning` shows none of a program's own errors unless its lines carry `<N>`
   prefixes. Check this before trusting a status script or alert that filters by priority.
+- **Unused dependencies.** Grep imports including CSS and asset imports (`pkg/styles/x.css`, `?no-inline`), then
+  prove it: remove it on a fresh copy, rebuild and compare `sha256sum` of the output (github-dashboard's highlight.js,
+  left behind when its stylesheet import went: identical bundle, diff2html carries its own copy).
 - **Library behaviour claims.** Reproduce them against the pinned version: `npm install pkg@version` in a scratch dir
   under the work dir, and a short script in a separate dir that loads it by path. It takes about a minute and is more
   reliable than the reader or memory.
