@@ -27,11 +27,14 @@ CI (`.github/workflows/`):
   `image/` changes). All gated by the Global PR Status pattern (see playbook). A new PR commit cancels the previous
   Tests, Lint and Image runs. `e2e/README.md` holds the test map that decides unit vs visual vs e2e.
 - CodeQL runs weekly and on pushes to main, not on PRs (since 2026-12-01, #800).
-- `baseline-only.yml`: lets Tests and Lint skip everything but e2e when a push changes only screenshot baselines.
-- `e2e-publish.yml`: merges shard reports and posts screenshot diffs to `gh-pages` after Tests, off the required path.
+- `baseline-only.yml`: a gate job (`needs:`) before `tests`, `wizard` and both Lint jobs that skips them when a push
+  changes only screenshot baselines. Superseded in practice by `accept-screenshots.yml` (label, shared workflow,
+  commits baselines and copies checks without CI, 0eb016da 2026-12-12); `e2e/screenshots/` holds no files now.
+- `e2e-publish.yml`: publishes the e2e report and posts screenshot diffs to `gh-pages` after Tests, off the required path.
 - node_modules is cached keyed on `.nvmrc` and `package-lock.json`, shared by Tests, Lint and Stale words; Release
   only restores it. `.eslintcache` is saved by main pushes and restored by PRs, keyed on .nvmrc, lockfile and
-  tsconfig. ESLint also hashes the exact Node version into every cached entry, which the key doesn't name.
+  tsconfig and the exact Node version (`steps.node.outputs.node-version`, since #921), as ESLint drops entries on a
+  Node mismatch. A push to main always lints from scratch, on purpose (`lint.yml` comment).
 - Bundles (`bundle.yml`) build on `ubuntu-24.04-arm` with a cached Raspberry Pi OS base layer, rebuilt when its inputs
   change or weekly.
 - Releases (since 2026-12-08, #882/#875/#894): a hand-pushed `vX.Y.Z-beta` tag runs `release.yml` (check tag on main,
@@ -68,7 +71,8 @@ CI (`.github/workflows/`):
   traced report.
 - Tests runs `test:coverage` instead of `npm test`, so unit tests don't run twice.
 - ESLint cache key has no fallback across lockfile or tsconfig changes (`lint.yml` comment: type-aware rules depend on
-  what the key hashes). PRs that change the lockfile lint from scratch (~55-85 s).
+  what the key hashes). PRs that change the lockfile, tsconfig or ESLint config lint from scratch (Type-aware lint
+  82-124 s vs 26-54 s on a hit, 5 of 20 PR runs on 12-19/20). Rules profile flat (top rule 7.3%, 2026-12-20).
 - Pis update nightly only, on every channel, with an on-screen restart countdown (#844, 2026-12-05, Nikolai's
   choice): time from release to a Pi is up to a day by design.
 - `image.yml` moves a channel's tag before uploading and retries a failed move once after 30 s, keeping the error
@@ -94,11 +98,11 @@ CI (`.github/workflows/`):
 
 ## Recent findings
 
-- tests-and-checks, 2026-12-10: #917 (one e2e job, vitest 6 workers) cut Tests wall p50 68 -> 59 s (n=31 vs 9);
-  `tests` still last. PR push-to-last-required p50 79 s (n=27). New: on mixed runner images (20261111 Node 24.22.3,
-  20261207 Node 24.23.0, since 12-09) a PR whose Node differs from the main run that saved `.eslintcache` relints all
-  (lint step p50 71 s, n=7, vs 16.5 s, n=44), making Lint last by 30-62 s. 12-10 PR failures were real feature-branch
-  failures, not flakes. See the tests-and-checks issue.
+- tests-and-checks, 2026-12-20: #921's Node-version key fix works (8/8 sampled jobs Node 24.24.0; misses now only
+  on key changes). PR push-to-Global-PR-Status p50 96 s (n=20), `tests` last; Lint "+188%" flag is two key-change
+  misses among the latest three. baseline-only skipped 12/234 PR runs since 12-08, all before label accept (12-12),
+  0/97 after, yet delays `tests` start (p50 18 s vs 7 s). Flakes: PersonSwitcher fixed 55d0b42b (unproven),
+  sonos-listener timeout once on main 12-19 (cause unknown). See the tests-and-checks issue.
 - releases-and-deployment, 2026-12-16: 38 betas, 28 promotions since 12-08 (betas p50 3.4 min; dispatch to stable
   latest p50 1.7 min; commit to stable p50 12.8 min, n=28). Every successful Promote tagged main's HEAD; the one that
   promoted an 11.7 h-old beta (12-10, run 48601692892) got HTTP 403 creating the stable tag, 3 attempts, with 5 workflow

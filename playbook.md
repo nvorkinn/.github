@@ -83,10 +83,15 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   and the runner image (`Version:` in Set up job) with those of the run that saved the entry. A major-only version
   file (`.nvmrc` = 24) takes whatever patch the image carries, and runner images roll out over days, so jobs mix
   patches. ESLint's cache hashes `process.version` into every entry: a mismatch relints everything (the-max-mix,
-  71 s vs 16.5 s). Name the setup action's `node-version` output in the key rather than pinning the patch.
+  71 s vs 16.5 s). Name the setup action's `node-version` output in the key rather than pinning the patch (works:
+  after #921 the-max-mix PRs missed only on real key changes, 2026-12-20).
 - **Cache hit, slow install.** Check what the cached path holds: download archives still get unpacked every run.
   countdown-esp32 cached `~/.platformio/.cache` (1.1 GB) and spent 53-68 s per job unpacking 4.2 GB of toolchains;
   the unpacked tree compresses to the same 1.1 GB (zstd) and extracts in ~16 s. Grep the log for `Unpacking`.
+- **Gate jobs.** A job others `needs:` only to decide whether to skip costs a second runner wait on every run
+  (~10 s p50 on hosted runners, minutes in a burst at the Free plan's 20-job limit). Count how often it skips
+  (`actions/runs/<id>/jobs` conclusions) since the last change to the workflow it serves: the-max-mix's baseline-only
+  skipped 0 of 97 PR runs once screenshots were accepted by label.
 - **Regression flags.** The timings "Latest" column compares against a 14-day baseline, so a step deliberately added to a
   workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
 - **Bot pushes that never get checked.** A push made with `GITHUB_TOKEN` (actor `github-actions[bot]`) can leave
