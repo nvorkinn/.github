@@ -1,70 +1,70 @@
 # CI timings: nvor-labs/countdown-server
 
-Collected 2026-12-19T14:46:50Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-20T03:22:49Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 301 | 1 | 0.7 | 1.2 | -8% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 292 | 3 | 0.5 | 1.1 | -7% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 292 | 64 | 1.7 | 3.1 | +6% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 166 | 2 | 0.5 | 0.7 | +0% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 166 | 5 | 1.7 | 3.0 | +28% |
-| Claude Code | `.github/workflows/claude.yml` | other | other | 151 | 0 | - | - | too few runs |
+| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 280 | 1 | 0.7 | 1.2 | -8% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 272 | 3 | 0.5 | 1.1 | -9% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 272 | 56 | 1.7 | 3.1 | +6% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 157 | 2 | 0.5 | 0.7 | -7% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 157 | 5 | 1.7 | 3.0 | +22% |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 144 | 1 | 0.4 | 0.7 | +48% |
-| CodeQL | `.github/workflows/codeql.yml` | ci | push | 144 | 0 | 1.2 | 1.5 | +1% |
-| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 53 | 0 | 1.1 | 1.4 | too few runs |
-| Release | `.github/workflows/release.yml` | release | other | 48 | 2 | 2.5 | 3.5 | -11% |
-| Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 27 | 1 | 0.5 | 0.8 | +25% |
+| CodeQL | `.github/workflows/codeql.yml` | ci | push | 144 | 0 | 1.2 | 1.5 | +0% |
+| Claude Code | `.github/workflows/claude.yml` | other | other | 139 | 0 | - | - | too few runs |
+| Release | `.github/workflows/release.yml` | release | other | 41 | 2 | 2.5 | 3.5 | -26% |
 | Promote | `.github/workflows/promote.yml` | release | other | 26 | 0 | 2.1 | 3.9 | -6% |
+| Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 25 | 1 | 0.5 | 0.8 | +25% |
+| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 24 | 0 | 1.1 | 1.4 | too few runs |
 | CodeQL | `.github/workflows/codeql.yml` | ci | other | 2 | 0 | 1.1 | 1.1 | too few runs |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | other | 0 | 0 | 13.2 | 147.4 | too few runs |
 | Tests | `.github/workflows/tests.yml` | ci | other | 0 | 0 | - | - | too few runs |
 
-## Daily trend (oldest first, 2026-11-29 to 2026-12-19)
+## Daily trend (oldest first, 2026-11-30 to 2026-12-20)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Claude Code Review (pull_request)
-  - median: 0.7 0.7 0.7 - 0.6 0.6 0.6 0.7 0.8 0.7 0.6 0.6 0.7 0.9 0.6 - 0.6 . . 0.7 0.7
-  - failed: 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 . . 0 0
+  - median: 0.7 0.7 - 0.6 0.6 0.6 0.7 0.8 0.7 0.6 0.6 0.7 0.9 0.6 - 0.6 . . 0.7 0.7 .
+  - failed: 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 . . 0 0 .
 - Lint (pull_request)
-  - median: 0.2 0.2 0.2 0.3 0.4 0.4 0.4 0.3 0.4 2.3 0.5 0.4 0.5 0.4 0.4 0.4 0.5 . . 0.5 0.5
-  - failed: 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 . . 0 2
+  - median: 0.2 0.2 0.3 0.4 0.4 0.4 0.3 0.4 2.3 0.5 0.4 0.5 0.4 0.4 0.4 0.5 . . 0.5 0.5 .
+  - failed: 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 . . 0 2 .
 - Tests (pull_request)
-  - median: 1.2 1.3 1.2 1.6 1.4 1.2 1.4 1.4 1.4 3.6 1.9 1.4 1.8 1.5 2.0 1.7 1.6 . . 2.4 1.7
-  - failed: 8 0 2 0 5 6 8 0 0 3 11 3 11 0 1 0 2 . . 3 1
+  - median: 1.3 1.2 1.6 1.4 1.2 1.4 1.4 1.4 3.6 1.9 1.4 1.8 1.5 2.0 1.7 1.6 . . 2.4 1.7 .
+  - failed: 0 2 0 5 6 8 0 0 3 11 3 11 0 1 0 2 . . 3 1 .
 - Lint (push)
-  - median: 0.2 0.2 0.3 . 0.3 0.4 0.3 0.3 0.3 1.6 0.5 0.5 0.4 0.4 0.5 . 0.5 . . 0.5 0.4
-  - failed: 0 0 0 . 0 0 0 0 2 0 0 0 0 0 0 . 0 . . 0 0
+  - median: 0.2 0.3 . 0.3 0.4 0.3 0.3 0.3 1.6 0.5 0.5 0.4 0.4 0.5 . 0.5 . . 0.5 0.4 .
+  - failed: 0 0 . 0 0 0 0 2 0 0 0 0 0 0 . 0 . . 0 0 .
 - Tests (push)
-  - median: 1.4 1.5 1.2 . 1.7 1.2 1.4 1.4 1.8 2.4 1.5 1.7 2.6 2.1 2.1 . 1.6 . . 4.9 2.0
-  - failed: 0 0 0 . 1 0 1 0 2 0 0 0 1 0 0 . 0 . . 0 0
-- Claude Code (other)
-  - median: - - - . 1.1 0.9 - - - - - - - - - . - . . - -
-  - failed: 0 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . . 0 0
+  - median: 1.5 1.2 . 1.7 1.2 1.4 1.4 1.8 2.4 1.5 1.7 2.6 2.1 2.1 . 1.6 . . 4.9 2.0 .
+  - failed: 0 0 . 1 0 1 0 2 0 0 0 1 0 0 . 0 . . 0 0 .
 - Cloudflare (push)
-  - median: . . 0.4 . 0.3 0.3 0.3 0.3 0.4 0.4 0.3 0.4 0.4 0.4 0.3 . 0.4 . . 0.5 0.5
-  - failed: . . 0 . 0 0 0 0 1 0 0 0 0 0 0 . 0 . . 0 0
+  - median: . 0.4 . 0.3 0.3 0.3 0.3 0.4 0.4 0.3 0.4 0.4 0.4 0.3 . 0.4 . . 0.5 0.5 .
+  - failed: . 0 . 0 0 0 0 1 0 0 0 0 0 0 . 0 . . 0 0 .
 - CodeQL (push)
-  - median: . . 1.1 . 1.2 1.2 1.1 1.2 1.1 1.2 1.2 1.3 1.3 1.2 1.2 . 1.2 . . 1.4 1.3
-  - failed: . . 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . . 0 0
-- CodeQL (other)
-  - median: 1.1 1.2 1.1 . . . . . . . . . . . . . . . . . .
-  - failed: 0 0 0 . . . . . . . . . . . . . . . . . .
+  - median: . 1.1 . 1.2 1.2 1.1 1.2 1.1 1.2 1.2 1.3 1.3 1.2 1.2 . 1.2 . . 1.4 1.3 .
+  - failed: . 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . . 0 0 .
+- Claude Code (other)
+  - median: - - . 1.1 0.9 - - - - - - - - - . - . . - - .
+  - failed: 0 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . . 0 0 .
 - Release (other)
-  - median: 1.8 5.2 2.4 . 2.4 1.9 2.3 . 2.2 2.1 3.1 2.4 2.0 3.3 3.4 3.1 2.9 2.8 . . 3.2
-  - failed: 0 0 0 . 0 0 0 . 0 0 0 0 2 0 0 0 0 0 . . 0
-- Cloudflare (pull_request)
-  - median: 0.7 . 0.4 . . 0.3 0.4 0.4 0.4 0.3 . . . . 0.5 0.4 0.4 . . 0.5 0.5
-  - failed: 0 . 0 . . 1 0 0 0 0 . . . . 0 0 0 . . 0 0
+  - median: 5.2 2.4 . 2.4 1.9 2.3 . 2.2 2.1 3.1 2.4 2.0 3.3 3.4 3.1 2.9 2.8 . . 3.2 .
+  - failed: 0 0 . 0 0 0 . 0 0 0 0 2 0 0 0 0 0 . . 0 .
 - Promote (other)
-  - median: . . 2.4 . . . . . . 2.4 2.4 1.9 2.9 2.1 2.1 . 1.7 1.7 . . 2.5
-  - failed: . . 0 . . . . . . 0 0 0 0 0 0 . 0 0 . . 0
+  - median: . 2.4 . . . . . . 2.4 2.4 1.9 2.9 2.1 2.1 . 1.7 1.7 . . 2.5 .
+  - failed: . 0 . . . . . . 0 0 0 0 0 0 . 0 0 . . 0 .
+- Cloudflare (pull_request)
+  - median: . 0.4 . . 0.3 0.4 0.4 0.4 0.3 . . . . 0.5 0.4 0.4 . . 0.5 0.5 .
+  - failed: . 0 . . 1 0 0 0 0 . . . . 0 0 0 . . 0 0 .
 - CodeQL (other)
-  - median: . . . . . . . . 1.1 . . . . . . 1.1 . . . . .
-  - failed: . . . . . . . . 0 . . . . . . 0 . . . . .
+  - median: 1.2 1.1 . . . . . . . . . . . . . . . . . . .
+  - failed: 0 0 . . . . . . . . . . . . . . . . . . .
+- CodeQL (other)
+  - median: . . . . . . . 1.1 . . . . . . 1.1 . . . . . .
+  - failed: . . . . . . . 0 . . . . . . 0 . . . . . .
 - Cloudflare (other)
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
@@ -173,19 +173,6 @@ Slowest steps of Analyze (javascript-typescript): Run github/codeql-action/analy
 
 Slowest steps of Analyze (actions): Run github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.4 (p90 0.4); Run github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.2 (p90 0.2).
 
-### CodeQL (other, 20 successful runs)
-
-| Job | Runs | Median | p90 | Median queue (s) |
-|---|---|---|---|---|
-| Global PR Status | 10 | 1.3 | 3.0 | 0 |
-| Analyze (python) | 20 | 1.1 | 1.3 | 2 |
-| Analyze (javascript-typescript) | 20 | 0.9 | 1.0 | 2 |
-| Analyze (actions) | 20 | 0.7 | 0.8 | 2 |
-
-Slowest steps of Analyze (python): Perform CodeQL Analysis 0.7 (p90 1.0); Initialize CodeQL 0.2 (p90 0.2).
-
-Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 0.6 (p90 0.7); Initialize CodeQL 0.2 (p90 0.2).
-
 ### Release (other, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
@@ -216,6 +203,16 @@ Slowest steps of build countdown-server (amd64): Build and push by digest 0.8 (p
 
 Slowest steps of build countdown-server (arm64): Build and push by digest 0.7 (p90 1.4); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.1); Pending Debian upgrades 0.1 (p90 0.1).
 
+### Promote (other, 20 successful runs)
+
+| Job | Runs | Median | p90 | Median queue (s) |
+|---|---|---|---|---|
+| deploy (prod) / deploy (prod, docker context) | 20 | 1.3 | 1.8 | 4 |
+| check | 20 | 0.1 | 0.2 | 2 |
+| approve production | 20 | 0.1 | 0.1 | 14 |
+
+Slowest steps of deploy (prod) / deploy (prod, docker context): Deploy through the host's Docker daemon 1.2 (p90 1.5).
+
 ### Cloudflare (pull_request, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
@@ -230,15 +227,18 @@ Slowest steps of plan (dev): Plan 0.1 (p90 0.2).
 
 Slowest steps of plan (prod): Plan 0.1 (p90 0.1).
 
-### Promote (other, 20 successful runs)
+### CodeQL (other, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| deploy (prod) / deploy (prod, docker context) | 20 | 1.3 | 1.8 | 4 |
-| check | 20 | 0.1 | 0.2 | 2 |
-| approve production | 20 | 0.1 | 0.1 | 14 |
+| Global PR Status | 10 | 1.3 | 3.0 | 0 |
+| Analyze (python) | 20 | 1.1 | 1.3 | 2 |
+| Analyze (javascript-typescript) | 20 | 0.9 | 1.0 | 2 |
+| Analyze (actions) | 20 | 0.7 | 0.8 | 2 |
 
-Slowest steps of deploy (prod) / deploy (prod, docker context): Deploy through the host's Docker daemon 1.2 (p90 1.5).
+Slowest steps of Analyze (python): Perform CodeQL Analysis 0.7 (p90 1.0); Initialize CodeQL 0.2 (p90 0.2).
+
+Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 0.6 (p90 0.7); Initialize CodeQL 0.2 (p90 0.2).
 
 ### CodeQL (other, 2 successful runs)
 

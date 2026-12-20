@@ -1,28 +1,28 @@
 # CI timings: nvor-labs/cloud-stack
 
-Collected 2026-12-19T14:46:50Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-20T03:22:49Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
 | Deploy | `.github/workflows/deploy.yml` | release | push | 36 | 0 | 0.5 | 0.6 | +81% |
-| DNS | `.github/workflows/dns.yml` | ci | pull_request | 3 | 0 | 0.2 | 0.2 | too few runs |
+| DNS | `.github/workflows/dns.yml` | ci | pull_request | 4 | 0 | 0.2 | 0.2 | too few runs |
 | DNS | `.github/workflows/dns.yml` | ci | push | 2 | 0 | 0.2 | 0.3 | too few runs |
 
-## Daily trend (oldest first, 2026-11-29 to 2026-12-19)
+## Daily trend (oldest first, 2026-11-30 to 2026-12-20)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Deploy (push)
-  - median: . . 0.5 . . 0.4 0.5 0.4 . . 0.5 . . . 0.4 . 0.4 . . 0.5 0.8
-  - failed: . . 0 . . 0 0 0 . . 0 . . . 0 . 0 . . 0 0
+  - median: . 0.5 . . 0.4 0.5 0.4 . . 0.5 . . . 0.4 . 0.4 . . 0.5 0.8 .
+  - failed: . 0 . . 0 0 0 . . 0 . . . 0 . 0 . . 0 0 .
 - DNS (pull_request)
-  - median: . . 0.2 . . 0.2 . . . . . . . . . . . . . . .
-  - failed: . . 0 . . 0 . . . . . . . . . . . . . . .
+  - median: . 0.2 . . 0.2 . . . . . . . . . . . . . . . 0.3
+  - failed: . 0 . . 0 . . . . . . . . . . . . . . . 0
 - DNS (push)
-  - median: . . 0.2 . . . . . . . . . . . . . . . . . .
-  - failed: . . 0 . . . . . . . . . . . . . . . . . .
+  - median: . 0.2 . . . . . . . . . . . . . . . . . . .
+  - failed: . 0 . . . . . . . . . . . . . . . . . . .
 
 ## Jobs (sampled runs with job detail)
 
@@ -34,11 +34,11 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 Slowest steps of deploy: Deploy through a Docker context 0.4 (p90 0.5).
 
-### DNS (pull_request, 5 successful runs)
+### DNS (pull_request, 6 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| dns | 5 | 0.1 | 0.2 | 2 |
+| dns | 6 | 0.1 | 0.1 | 2 |
 
 ### DNS (push, 3 successful runs)
 
