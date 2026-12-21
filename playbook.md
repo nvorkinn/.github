@@ -58,6 +58,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   `config:recommended` updates existing digests but never adds one: an image added tag-only (e.g. when the registry
   was unreachable) stays tag-only (home-stack: 4 images). Grep `image:` lines without `@sha256`; estate-wide
   `docker:pinDigests` would also pin intentionally mutable tags (home-stack's dashboard `:main`).
+- **Narrow schedules on quiet repos.** Renovate opens PRs only when a run falls inside the schedule window.
+  nrk-fetcher's `schedule:weekly` (Mon 0-3) gave 0 PRs in 3 Mondays (12-07..12-21) with a grouped update "Awaiting
+  Schedule" on the Dashboard throughout, while daily-schedule siblings got PRs at 00:01-03:41 (cause hypothesis: the
+  hosted app runs quiet repos rarely). Keep the preset's daily schedule; check the Dashboard's Awaiting Schedule age.
 - **After a repo transfer, check Renovate still runs.** server-config and the-max-mix (moved to nvor-labs 12-13) had
   no Renovate PR or Dashboard edit after 12-13 ~00:50, while the other nvor-labs repos got Monday's PRs. Compare the
   Dashboard's last edit (GraphQL `userContentEdits`) with siblings'; the Dashboard's Mend link names the old owner.
