@@ -198,6 +198,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   (`actions/caches?key=index-image-<name>`, `#N`); match created/last-accessed times to runs to see which index a build
   read, and check the stage's blobs still exist before blaming eviction. countdown-server's pmtiles stage hit from an
   index written by a full build and missed from one written by an all-cached build (cause unknown, 2026-12-11).
+- **Caches in low-cadence repos.** Entries idle 7 days are evicted, so a repo with weekly or rarer PRs starts cold
+  whatever it caches (nrk-fetcher: `actions/caches` empty after 16 idle days). Check the gap between runs before
+  proposing a cache.
 - **Cache pressure.** `gh api repos/<r>/actions/cache/usage` plus the oldest `last_accessed_at` in
   `actions/caches`: an oldest access well under 7 days means size eviction. Before calling it harmful, look for misses
   in step times (bimodal build or install steps); countdown-server at 10.9 GB showed none.
