@@ -1,36 +1,36 @@
 # CI timings: nvorkinn/nrk-fetcher
 
-Collected 2026-12-20T03:22:49Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-21T03:25:27Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 4 | 0 | 0.2 | 0.3 | too few runs |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 4 | 0 | 1.1 | 1.2 | too few runs |
-| Lint | `.github/workflows/lint.yml` | ci | push | 3 | 0 | 0.2 | 0.3 | too few runs |
-| Tests | `.github/workflows/tests.yml` | ci | push | 3 | 0 | 1.1 | 1.3 | too few runs |
-| Release | `.github/workflows/release.yml` | release | other | 2 | 0 | 1.7 | 1.9 | too few runs |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 3 | 0 | 0.2 | 0.3 | too few runs |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 3 | 0 | 1.1 | 1.2 | too few runs |
+| Lint | `.github/workflows/lint.yml` | ci | push | 2 | 0 | 0.2 | 0.3 | too few runs |
+| Tests | `.github/workflows/tests.yml` | ci | push | 2 | 0 | 1.1 | 1.3 | too few runs |
+| Release | `.github/workflows/release.yml` | release | other | 1 | 0 | 1.7 | 1.9 | too few runs |
 
-## Daily trend (oldest first, 2026-11-30 to 2026-12-20)
+## Daily trend (oldest first, 2026-12-01 to 2026-12-21)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Lint (pull_request)
-  - median: 0.2 . . . 0.6 0.2 . . . . . . . . . . . . . . .
-  - failed: 0 . . . 0 0 . . . . . . . . . . . . . . .
+  - median: . . . 0.6 0.2 . . . . . . . . . . . . . . . .
+  - failed: . . . 0 0 . . . . . . . . . . . . . . . .
 - Tests (pull_request)
-  - median: 1.2 . . . 1.6 1.2 . . . . . . . . . . . . . . .
-  - failed: 0 . . . 0 0 . . . . . . . . . . . . . . .
+  - median: . . . 1.6 1.2 . . . . . . . . . . . . . . . .
+  - failed: . . . 0 0 . . . . . . . . . . . . . . . .
 - Lint (push)
-  - median: 0.2 . . . 0.2 0.4 . . . . . . . . . . . . . . .
-  - failed: 0 . . . 0 0 . . . . . . . . . . . . . . .
+  - median: . . . 0.2 0.4 . . . . . . . . . . . . . . . .
+  - failed: . . . 0 0 . . . . . . . . . . . . . . . .
 - Tests (push)
-  - median: 1.1 . . . 1.3 0.9 . . . . . . . . . . . . . . .
-  - failed: 0 . . . 0 0 . . . . . . . . . . . . . . .
+  - median: . . . 1.3 0.9 . . . . . . . . . . . . . . . .
+  - failed: . . . 0 0 . . . . . . . . . . . . . . . .
 - Release (other)
-  - median: 1.9 . . . 1.7 . . . . . . . . . . . . . . . .
-  - failed: 0 . . . 0 . . . . . . . . . . . . . . . .
+  - median: . . . 1.7 . . . . . . . . . . . . . . . . .
+  - failed: . . . 0 . . . . . . . . . . . . . . . . .
 
 ## Jobs (sampled runs with job detail)
 
