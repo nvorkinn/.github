@@ -205,6 +205,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Caches in low-cadence repos.** Entries idle 7 days are evicted, so a repo with weekly or rarer PRs starts cold
   whatever it caches (nrk-fetcher: `actions/caches` empty after 16 idle days). Check the gap between runs before
   proposing a cache.
+- **Caches of files a build downloads lazily.** With a build cache, main often takes the tasks that would download
+  them FROM-CACHE, so the path is never created and `actions/cache` saves nothing ("Path Validation Error"); only PRs
+  that run them save, readable by that PR alone (devi's Robolectric JARs: 2 empty main runs, 223 MB per PR, first main
+  save on the third). Check main's post-step log before calling such a cache working or broken.
 - **Cache pressure.** `gh api repos/<r>/actions/cache/usage` plus the oldest `last_accessed_at` in
   `actions/caches`: an oldest access well under 7 days means size eviction. Before calling it harmful, look for misses
   in step times (bimodal build or install steps); countdown-server at 10.9 GB showed none.
