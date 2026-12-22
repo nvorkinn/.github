@@ -5,9 +5,10 @@ Memory for the estate reviewer, not documentation. Keep it short; replace stale 
 ## What's here and why
 
 Docker Compose stack (Home Assistant, Caddy via caddy-docker-proxy, Pocket ID, Tinyauth, Matrix, Beszel, ...) on
-Nikolai's server. Merging to `main` deploys (`deploy.yml`, self-hosted). PR checks: `checks.yml` (caddy image build +
-module check, compose render + Tinyauth/vars scripts, yamllint + actionlint) on three self-hosted runners on the same
-server (`home-stack-nikolai-1..3`, 0 hosted minutes; compose also defines server-config's 2 and media-stack's 1 runner); `dns.yml` (DNSControl check + preview, ubuntu-latest,
+Nikolai's server. Merging to `main` deploys (`deploy.yml`, self-hosted). PR checks: `checks.yml` (caddy image build + module check, n8n image build + start with its workflows, embassy-watcher
+test stage, compose render + Tinyauth/vars scripts, yamllint + actionlint), all on the nvor-labs org runner pool in
+compose.yaml (`nvor-labs-nikolai-1..4`, label nikolai-server, ephemeral, host Docker socket, since #85/#88 12-13;
+serves every nvor-labs repo; 0 hosted minutes); `dns.yml` (DNSControl check + preview, ubuntu-latest,
 path-filtered to `dns/**`, `secrets-map.json`, itself). Global PR Status pattern in place; all-checks lists DNS and
 Checks. Deploy = OpenBao OIDC secrets + `deploy.sh` (`compose up -d --build --remove-orphans`, own runner brought up
 afterwards by a helper container); no registry, tags or releases here. Every `workflow_dispatch` Deploy is
@@ -34,6 +35,8 @@ the repo; Beszel alert config lives in its DB. Host Docker config is in server-c
   1-8 min; adds local tooling the repo doesn't have. Re-raise if lint failures start costing PRs real time.
 - 2026-12-11 path filter on the caddy job: ~13 s on a self-hosted runner, no hosted minutes, and the slow case
   (Dockerfile change) must run anyway.
+- 2026-12-22 path filter on the n8n job: needs a changed-files gate the estate doesn't use; PRs merge minutes after
+  checks finish. Re-raise if the steady-state n8n job exceeds ~1 min on PRs that don't touch n8n.
 - 2026-12-12 `compose up --wait` over every service in deploy.sh: ephemeral runners exit after every job, so it can
   fail spuriously. Re-raised 12-14 in narrower form (wait only on services with a healthcheck) after the Pocket ID v3
   crash-loop deployed green.
@@ -50,10 +53,11 @@ the repo; Beszel alert config lives in its DB. Host Docker config is in server-c
   has no pinDigests. 4 workflow env pins no manager reads (DNSControl 5.7.2 vs 5.12.0). passport's Renovate detection
   unverified (Dashboard predates #89). See the structure-and-build-tooling issue.
 
-- **tests-and-checks** (2026-12-11): Checks 14-25 s per PR, 53-66 s when caddy's Dockerfile changes; DNS 8-9 s
-  since OpenBao (was 32-40 s). Failures: 4 yamllint findings, 1 OpenBao role claim (#69, migration), 1 Docker daemon
-  unreachable (rerun passed). One 330 s run (47236953687) where jobs completed minutes after their last step. No
-  change advised; see the tests-and-checks issue (filed closed).
+- **tests-and-checks** (2026-12-22): n8n job (#97, 12-22) is now the Checks critical path: 93-99 s in its only 2 runs,
+  both pulling a new base (Build 56-65 s = pull ~31-37 s + image unpack 22-25 s; Start 23-27 s); other jobs 9-17 s.
+  Steady state with the base cached unmeasured: check it first next time. First n8n run failed on docker.n8n.io 429
+  (switched to docker.io). embassy-watcher Test 94-106 s only when passport gradle files change. 5 jobs on 4 runners: one
+  queues ~20 s, off the path. PRs merge 6+ min after opening, so nobody waits on checks. No change; issue filed closed.
 - **releases-and-deployment** (2026-12-12): merge -> running ~1 min (push Deploy median ~48 s since OpenBao, 13-70 s,
   slow runs = Renovate image pulls); dashboard deploys 18-23 s (were 42-49 s with Vaultwarden). 1 failure in 21 d:
   Docker daemon unreachable (46167594648, 11-28), not rerun, dashboard release live 19 h later with the next push.
