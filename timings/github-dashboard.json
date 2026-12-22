@@ -1,6 +1,6 @@
 {
  "repo": "nvorkinn/github-dashboard",
- "collected_at": "2026-12-21T03:25:27Z",
+ "collected_at": "2026-12-22T03:23:14Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/lint.yml": {
@@ -10,6 +10,149 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 50784169653,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T10:50:28Z",
+       "duration_s": 26,
+       "head_sha": "829d8cbb5703b795fabcc0ae2dfd592e05bf92ea",
+       "jobs": [
+        {
+         "name": "actionlint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:50:35Z",
+         "completed_at": "2026-12-21T10:50:40Z",
+         "duration_s": 5,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actionlint",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "hadolint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:50:46Z",
+         "completed_at": "2026-12-21T10:50:53Z",
+         "duration_s": 7,
+         "queue_s": 17,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run hadolint",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "zizmor",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:50:46Z",
+         "completed_at": "2026-12-21T10:50:53Z",
+         "duration_s": 7,
+         "queue_s": 17,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run zizmor",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 7,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50708612266,
        "event": "pull_request",
@@ -2788,141 +2931,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-11T02:11:08Z",
        "duration_s": 11,
-       "head_sha": "4318d747ff89453e3d2d2179ae4c162720c26063",
-       "jobs": [
-        {
-         "name": "hadolint",
-         "conclusion": "success",
-         "started_at": "2026-12-11T02:11:10Z",
-         "completed_at": "2026-12-11T02:11:15Z",
-         "duration_s": 5,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run hadolint",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "zizmor",
-         "conclusion": "success",
-         "started_at": "2026-12-11T02:11:10Z",
-         "completed_at": "2026-12-11T02:11:18Z",
-         "duration_s": 8,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run zizmor",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 7,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "actionlint",
-         "conclusion": "success",
-         "started_at": "2026-12-11T02:11:11Z",
-         "completed_at": "2026-12-11T02:11:16Z",
-         "duration_s": 5,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actionlint",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "4318d747ff89453e3d2d2179ae4c162720c26063"
       },
       {
        "id": 47975687403,
@@ -3094,25 +3103,9 @@
        "created_at": "2026-12-04T02:35:08Z",
        "duration_s": 19,
        "head_sha": "8579bff53f5aedd0fb2c7084bd387a2566dd51f7"
-      },
-      {
-       "id": 47252565579,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-04T02:33:55Z",
-       "duration_s": 10,
-       "head_sha": "cdde5d706cd07f6ad6db26c116d0439371594c66"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 11
-      },
       "2026-12-02": {
        "runs": 1,
        "successes": 0,
@@ -3212,8 +3205,8 @@
        "median_s": 28
       },
       "2026-12-21": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 2,
+       "successes": 2,
        "failures": 0,
        "reruns": 0,
        "median_s": 26
@@ -3222,6 +3215,149 @@
     },
     "push": {
      "recent": [
+      {
+       "id": 50839568760,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:55:05Z",
+       "duration_s": 27,
+       "head_sha": "e558c8d49101dd75a7a14db6b395bd5989a11538",
+       "jobs": [
+        {
+         "name": "hadolint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:11Z",
+         "completed_at": "2026-12-21T15:55:17Z",
+         "duration_s": 6,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run hadolint",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "zizmor",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:11Z",
+         "completed_at": "2026-12-21T15:55:18Z",
+         "duration_s": 7,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run zizmor",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 7,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "actionlint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:23Z",
+         "completed_at": "2026-12-21T15:55:31Z",
+         "duration_s": 8,
+         "queue_s": 18,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actionlint",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50504225177,
        "event": "push",
@@ -5946,141 +6082,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-05T01:49:31Z",
        "duration_s": 12,
-       "head_sha": "2493673d2067958437b487210324b2d477ef8570",
-       "jobs": [
-        {
-         "name": "actionlint",
-         "conclusion": "success",
-         "started_at": "2026-12-05T01:49:33Z",
-         "completed_at": "2026-12-05T01:49:42Z",
-         "duration_s": 9,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 3,
-           "name": "Run actionlint",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "hadolint",
-         "conclusion": "success",
-         "started_at": "2026-12-05T01:49:33Z",
-         "completed_at": "2026-12-05T01:49:39Z",
-         "duration_s": 6,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run hadolint",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "zizmor",
-         "conclusion": "success",
-         "started_at": "2026-12-05T01:49:33Z",
-         "completed_at": "2026-12-05T01:49:42Z",
-         "duration_s": 9,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run zizmor",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "2493673d2067958437b487210324b2d477ef8570"
       },
       {
        "id": 47452514464,
@@ -6252,25 +6254,9 @@
        "created_at": "2026-11-27T16:26:51Z",
        "duration_s": 13,
        "head_sha": "090e9a78a9e8b29690d5de301e683c9327b80031"
-      },
-      {
-       "id": 45884637193,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-26T19:34:24Z",
-       "duration_s": 13,
-       "head_sha": "f53155d1d239a56b26b5886ab17b195b0117463b"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 14
-      },
       "2026-12-03": {
        "runs": 2,
        "successes": 2,
@@ -6354,6 +6340,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 19
+      },
+      "2026-12-21": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 27
       }
      }
     }
@@ -6366,6 +6359,187 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 50839571459,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:55:05Z",
+       "duration_s": 13,
+       "head_sha": "829d8cbb5703b795fabcc0ae2dfd592e05bf92ea",
+       "jobs": [
+        {
+         "name": "build",
+         "conclusion": "skipped",
+         "started_at": "2026-12-21T15:55:06Z",
+         "completed_at": "2026-12-21T15:55:06Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "deploy",
+         "conclusion": "skipped",
+         "started_at": "2026-12-21T15:55:06Z",
+         "completed_at": "2026-12-21T15:55:06Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "remove",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:12Z",
+         "completed_at": "2026-12-21T15:55:17Z",
+         "duration_s": 5,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Remove the pull request's preview",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50784169616,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T10:50:28Z",
+       "duration_s": 64,
+       "head_sha": "829d8cbb5703b795fabcc0ae2dfd592e05bf92ea",
+       "jobs": [
+        {
+         "name": "remove",
+         "conclusion": "skipped",
+         "started_at": "2026-12-21T10:50:29Z",
+         "completed_at": "2026-12-21T10:50:29Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "build",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:50:37Z",
+         "completed_at": "2026-12-21T10:50:55Z",
+         "duration_s": 18,
+         "queue_s": 8,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run npm ci",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 5,
+           "name": "Run npm run build:demo",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 11,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 12,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:51:17Z",
+         "completed_at": "2026-12-21T10:51:31Z",
+         "duration_s": 14,
+         "queue_s": 22,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Publish",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 4,
+           "name": "Link the pull request to its demo",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50708612281,
        "event": "pull_request",
@@ -8145,55 +8319,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-13T02:33:45Z",
        "duration_s": 7,
-       "head_sha": "dad51ed106c91c5f5910147ac3a0dc6cd284510d",
-       "jobs": [
-        {
-         "name": "build",
-         "conclusion": "skipped",
-         "started_at": "2026-12-13T02:33:46Z",
-         "completed_at": "2026-12-13T02:33:45Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        },
-        {
-         "name": "deploy",
-         "conclusion": "skipped",
-         "started_at": "2026-12-13T02:33:46Z",
-         "completed_at": "2026-12-13T02:33:45Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        },
-        {
-         "name": "remove",
-         "conclusion": "success",
-         "started_at": "2026-12-13T02:33:47Z",
-         "completed_at": "2026-12-13T02:33:51Z",
-         "duration_s": 4,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Remove the pull request's preview",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "dad51ed106c91c5f5910147ac3a0dc6cd284510d"
       },
       {
        "id": 49056146108,
@@ -8202,122 +8328,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-13T02:24:13Z",
        "duration_s": 27,
-       "head_sha": "dad51ed106c91c5f5910147ac3a0dc6cd284510d",
-       "jobs": [
-        {
-         "name": "remove",
-         "conclusion": "skipped",
-         "started_at": "2026-12-13T02:24:14Z",
-         "completed_at": "2026-12-13T02:24:14Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        },
-        {
-         "name": "build",
-         "conclusion": "success",
-         "started_at": "2026-12-13T02:24:16Z",
-         "completed_at": "2026-12-13T02:24:30Z",
-         "duration_s": 14,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run npm ci",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Run npm run build:demo",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 11,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-13T02:24:32Z",
-         "completed_at": "2026-12-13T02:24:39Z",
-         "duration_s": 7,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Publish",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Link the pull request to its demo",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "dad51ed106c91c5f5910147ac3a0dc6cd284510d"
       },
       {
        "id": 49048936244,
@@ -8480,34 +8491,9 @@
        "created_at": "2026-12-07T18:39:36Z",
        "duration_s": 30,
        "head_sha": "958443665680925c7501556ae1b28ad3eb0d77aa"
-      },
-      {
-       "id": 47890695968,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-07T18:26:45Z",
-       "duration_s": 11,
-       "head_sha": "40a64175d26da7d07f72b8e887422744e9da3293"
-      },
-      {
-       "id": 47890413193,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-07T18:25:19Z",
-       "duration_s": 30,
-       "head_sha": "40a64175d26da7d07f72b8e887422744e9da3293"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 7,
-       "successes": 7,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 8
-      },
       "2026-12-02": {
        "runs": 1,
        "successes": 1,
@@ -8607,8 +8593,8 @@
        "median_s": 31
       },
       "2026-12-21": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 3,
+       "successes": 3,
        "failures": 0,
        "reruns": 0,
        "median_s": 38
@@ -8617,6 +8603,130 @@
     },
     "push": {
      "recent": [
+      {
+       "id": 50839569403,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:55:05Z",
+       "duration_s": 35,
+       "head_sha": "e558c8d49101dd75a7a14db6b395bd5989a11538",
+       "jobs": [
+        {
+         "name": "remove",
+         "conclusion": "skipped",
+         "started_at": "2026-12-21T15:55:06Z",
+         "completed_at": "2026-12-21T15:55:05Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "build",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:11Z",
+         "completed_at": "2026-12-21T15:55:23Z",
+         "duration_s": 12,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run npm ci",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run npm run build:demo",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 12,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:31Z",
+         "completed_at": "2026-12-21T15:55:39Z",
+         "duration_s": 8,
+         "queue_s": 8,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Publish",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 4,
+           "name": "Link the pull request to its demo",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50504225254,
        "event": "push",
@@ -10980,122 +11090,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-05T01:49:31Z",
        "duration_s": 30,
-       "head_sha": "2493673d2067958437b487210324b2d477ef8570",
-       "jobs": [
-        {
-         "name": "remove",
-         "conclusion": "skipped",
-         "started_at": "2026-12-05T01:49:32Z",
-         "completed_at": "2026-12-05T01:49:31Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        },
-        {
-         "name": "build",
-         "conclusion": "success",
-         "started_at": "2026-12-05T01:49:33Z",
-         "completed_at": "2026-12-05T01:49:51Z",
-         "duration_s": 18,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run npm ci",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 5,
-           "name": "Run npm run build:demo",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 12,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-05T01:49:54Z",
-         "completed_at": "2026-12-05T01:50:00Z",
-         "duration_s": 6,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Publish",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Link the pull request to its demo",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "2493673d2067958437b487210324b2d477ef8570"
       },
       {
        "id": 47452514286,
@@ -11267,25 +11262,9 @@
        "created_at": "2026-11-27T16:26:51Z",
        "duration_s": 26,
        "head_sha": "090e9a78a9e8b29690d5de301e683c9327b80031"
-      },
-      {
-       "id": 45884637253,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-26T19:34:24Z",
-       "duration_s": 30,
-       "head_sha": "f53155d1d239a56b26b5886ab17b195b0117463b"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 29
-      },
       "2026-12-03": {
        "runs": 2,
        "successes": 2,
@@ -11369,6 +11348,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 30
+      },
+      "2026-12-21": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 35
       }
      }
     }
@@ -15203,13 +15189,6 @@
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 72
-      },
       "2026-12-03": {
        "runs": 2,
        "successes": 2,
@@ -19240,13 +19219,6 @@
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 2,
-       "successes": 2,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 76
-      },
       "2026-12-03": {
        "runs": 1,
        "successes": 1,
@@ -19321,6 +19293,200 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 50784169527,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T10:50:28Z",
+       "duration_s": 34,
+       "head_sha": "829d8cbb5703b795fabcc0ae2dfd592e05bf92ea",
+       "jobs": [
+        {
+         "name": "test",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:50:34Z",
+         "completed_at": "2026-12-21T10:50:58Z",
+         "duration_s": 24,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run npm ci",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Run npm test",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 6,
+           "name": "Run npm run build",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 12,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "image",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:50:35Z",
+         "completed_at": "2026-12-21T10:50:55Z",
+         "duration_s": 20,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build",
+           "conclusion": "success",
+           "duration_s": 14
+          },
+          {
+           "number": 4,
+           "name": "Start and check",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Logs",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:50:36Z",
+         "completed_at": "2026-12-21T10:51:45Z",
+         "duration_s": 69,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "check",
+         "conclusion": "success",
+         "started_at": "2026-12-21T10:50:43Z",
+         "completed_at": "2026-12-21T10:51:01Z",
+         "duration_s": 18,
+         "queue_s": 14,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Run npm ci",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 5,
+           "name": "Run npm run check",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50708612245,
        "event": "pull_request",
@@ -22924,183 +23090,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-08T03:02:58Z",
        "duration_s": 36,
-       "head_sha": "3063501d54b765b5de6cb5a7beabb648bb853307",
-       "jobs": [
-        {
-         "name": "check",
-         "conclusion": "success",
-         "started_at": "2026-12-08T03:03:00Z",
-         "completed_at": "2026-12-08T03:03:15Z",
-         "duration_s": 15,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 4,
-           "name": "Run npm ci",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Run npm run check",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "image",
-         "conclusion": "success",
-         "started_at": "2026-12-08T03:03:00Z",
-         "completed_at": "2026-12-08T03:03:19Z",
-         "duration_s": 19,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 4,
-           "name": "Start and check",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Logs",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test",
-         "conclusion": "success",
-         "started_at": "2026-12-08T03:03:01Z",
-         "completed_at": "2026-12-08T03:03:33Z",
-         "duration_s": 32,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run npm ci",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 5,
-           "name": "Run npm test",
-           "conclusion": "success",
-           "duration_s": 18
-          },
-          {
-           "number": 6,
-           "name": "Run npm run build",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "3063501d54b765b5de6cb5a7beabb648bb853307"
       },
       {
        "id": 47975477597,
@@ -23263,25 +23253,9 @@
        "created_at": "2026-12-04T02:35:08Z",
        "duration_s": 31,
        "head_sha": "8579bff53f5aedd0fb2c7084bd387a2566dd51f7"
-      },
-      {
-       "id": 47252565773,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-04T02:33:55Z",
-       "duration_s": 28,
-       "head_sha": "cdde5d706cd07f6ad6db26c116d0439371594c66"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 39
-      },
       "2026-12-02": {
        "runs": 1,
        "successes": 1,
@@ -23381,16 +23355,201 @@
        "median_s": 38
       },
       "2026-12-21": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 2,
+       "successes": 2,
        "failures": 0,
        "reruns": 0,
-       "median_s": 45
+       "median_s": 40
       }
      }
     },
     "push": {
      "recent": [
+      {
+       "id": 50839568765,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:55:05Z",
+       "duration_s": 46,
+       "head_sha": "e558c8d49101dd75a7a14db6b395bd5989a11538",
+       "jobs": [
+        {
+         "name": "test",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:11Z",
+         "completed_at": "2026-12-21T15:55:32Z",
+         "duration_s": 21,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run npm ci",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run npm test",
+           "conclusion": "success",
+           "duration_s": 12
+          },
+          {
+           "number": 6,
+           "name": "Run npm run build",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "check",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:12Z",
+         "completed_at": "2026-12-21T15:55:27Z",
+         "duration_s": 15,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run npm ci",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 5,
+           "name": "Run npm run check",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "image",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:22Z",
+         "completed_at": "2026-12-21T15:55:50Z",
+         "duration_s": 28,
+         "queue_s": 17,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build",
+           "conclusion": "success",
+           "duration_s": 20
+          },
+          {
+           "number": 4,
+           "name": "Start and check",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Logs",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50504225198,
        "event": "push",
@@ -26913,183 +27072,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-05T01:49:31Z",
        "duration_s": 36,
-       "head_sha": "2493673d2067958437b487210324b2d477ef8570",
-       "jobs": [
-        {
-         "name": "check",
-         "conclusion": "success",
-         "started_at": "2026-12-05T01:49:33Z",
-         "completed_at": "2026-12-05T01:49:43Z",
-         "duration_s": 10,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run npm ci",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Run npm run check",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "image",
-         "conclusion": "success",
-         "started_at": "2026-12-05T01:49:33Z",
-         "completed_at": "2026-12-05T01:49:54Z",
-         "duration_s": 21,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build",
-           "conclusion": "success",
-           "duration_s": 16
-          },
-          {
-           "number": 4,
-           "name": "Start and check",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Logs",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "test",
-         "conclusion": "success",
-         "started_at": "2026-12-05T01:49:33Z",
-         "completed_at": "2026-12-05T01:50:06Z",
-         "duration_s": 33,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Run npm ci",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Run npm test",
-           "conclusion": "success",
-           "duration_s": 18
-          },
-          {
-           "number": 6,
-           "name": "Run npm run build",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "2493673d2067958437b487210324b2d477ef8570"
       },
       {
        "id": 47452514284,
@@ -27261,25 +27244,9 @@
        "created_at": "2026-11-27T16:26:51Z",
        "duration_s": 30,
        "head_sha": "090e9a78a9e8b29690d5de301e683c9327b80031"
-      },
-      {
-       "id": 45884637408,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-26T19:34:24Z",
-       "duration_s": 29,
-       "head_sha": "f53155d1d239a56b26b5886ab17b195b0117463b"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 32
-      },
       "2026-12-03": {
        "runs": 2,
        "successes": 2,
@@ -27363,6 +27330,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 36
+      },
+      "2026-12-21": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 46
       }
      }
     }

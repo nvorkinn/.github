@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/server-config",
- "collected_at": "2026-12-21T03:25:27Z",
+ "collected_at": "2026-12-22T03:23:14Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/release.yml": {
@@ -1323,13 +1323,6 @@
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 86
-      },
       "2026-12-04": {
        "runs": 1,
        "successes": 1,
@@ -1376,6 +1369,299 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 50895269828,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:46:11Z",
+       "duration_s": 134,
+       "head_sha": "a7c0d9987cf7e3b05d67c636733e00eac16250e6",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:46:13Z",
+         "completed_at": "2026-12-21T20:48:25Z",
+         "duration_s": 132,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 70
+          },
+          {
+           "number": 4,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 40
+          },
+          {
+           "number": 6,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 7,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Throw the machine away",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:46:13Z",
+         "completed_at": "2026-12-21T20:47:47Z",
+         "duration_s": 94,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 70
+          },
+          {
+           "number": 4,
+           "name": "ansible-lint",
+           "conclusion": "success",
+           "duration_s": 17
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:46:21Z",
+         "completed_at": "2026-12-21T20:48:38Z",
+         "duration_s": 137,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
+      {
+       "id": 50894822477,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:43:53Z",
+       "duration_s": 61,
+       "head_sha": "8117e231538d403eca9967f5c7f0ff8b56a4cdf3",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:43:55Z",
+         "completed_at": "2026-12-21T20:44:53Z",
+         "duration_s": 58,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 39
+          },
+          {
+           "number": 6,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 7,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Throw the machine away",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:43:55Z",
+         "completed_at": "2026-12-21T20:44:16Z",
+         "duration_s": 21,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "ansible-lint",
+           "conclusion": "success",
+           "duration_s": 15
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:44:04Z",
+         "completed_at": "2026-12-21T20:45:08Z",
+         "duration_s": 64,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
+      {
+       "id": 50894403199,
+       "event": "pull_request",
+       "conclusion": "failure",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:41:40Z",
+       "duration_s": 137,
+       "head_sha": "d98cf99a5e9aaa346ffacd33f24f269a195af95e"
+      },
       {
        "id": 50716891938,
        "event": "pull_request",
@@ -3948,140 +4234,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T17:18:48Z",
        "duration_s": 62,
-       "head_sha": "28d0682a1c99e002c88584d2443adb2b49cec5d2",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-01T17:18:50Z",
-         "completed_at": "2026-12-01T17:19:49Z",
-         "duration_s": 59,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 39
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-01T17:18:50Z",
-         "completed_at": "2026-12-01T17:19:12Z",
-         "duration_s": 22,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-01T17:18:53Z",
-         "completed_at": "2026-12-01T17:20:04Z",
-         "duration_s": 71,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "28d0682a1c99e002c88584d2443adb2b49cec5d2"
       },
       {
        "id": 46693905097,
@@ -4090,140 +4243,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-01T16:39:51Z",
        "duration_s": 84,
-       "head_sha": "4625ec6fdba336db482cef02dc62ada408e77701",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-01T16:39:54Z",
-         "completed_at": "2026-12-01T16:41:14Z",
-         "duration_s": 80,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 18
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 43
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-01T16:39:54Z",
-         "completed_at": "2026-12-01T16:40:35Z",
-         "duration_s": 41,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 18
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-01T16:39:56Z",
-         "completed_at": "2026-12-01T16:41:25Z",
-         "duration_s": 89,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "4625ec6fdba336db482cef02dc62ada408e77701"
       },
       {
        "id": 46552396716,
@@ -4368,43 +4388,9 @@
        "created_at": "2026-11-16T07:08:12Z",
        "duration_s": 124,
        "head_sha": "ed83fbbb2d878ca50c8ae5dfadb090ff6f60a433"
-      },
-      {
-       "id": 43635193253,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-14T20:01:03Z",
-       "duration_s": 62,
-       "head_sha": "9b9ea3e3f7502926dae567f572d98c968a8b49de"
-      },
-      {
-       "id": 43621272810,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-14T17:28:16Z",
-       "duration_s": 121,
-       "head_sha": "888df6ca6f803740804245e439a887ca8bbbbd49"
-      },
-      {
-       "id": 43270211109,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-12T17:30:46Z",
-       "duration_s": 111,
-       "head_sha": "75171a6cf6d22cb4d74913c323795ef50044b05e"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 7,
-       "successes": 7,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 80
-      },
       "2026-12-04": {
        "runs": 2,
        "successes": 2,
@@ -4448,16 +4434,415 @@
        "median_s": 117
       },
       "2026-12-21": {
-       "runs": 2,
-       "successes": 2,
-       "failures": 0,
+       "runs": 5,
+       "successes": 4,
+       "failures": 1,
        "reruns": 0,
-       "median_s": 162
+       "median_s": 144
       }
      }
     },
     "push": {
      "recent": [
+      {
+       "id": 50896403903,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:52:12Z",
+       "duration_s": 62,
+       "head_sha": "eba99f1677abded54aa0311f0ce6188d645c07e1",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:52:14Z",
+         "completed_at": "2026-12-21T20:53:14Z",
+         "duration_s": 60,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 41
+          },
+          {
+           "number": 6,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 7,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Throw the machine away",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:52:14Z",
+         "completed_at": "2026-12-21T20:52:34Z",
+         "duration_s": 20,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "ansible-lint",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50895122841,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:45:26Z",
+       "duration_s": 61,
+       "head_sha": "81cfdee84c76286c4245c0dd62b4706423b9ebd3",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:45:28Z",
+         "completed_at": "2026-12-21T20:46:26Z",
+         "duration_s": 58,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 38
+          },
+          {
+           "number": 6,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 7,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Throw the machine away",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:45:28Z",
+         "completed_at": "2026-12-21T20:45:48Z",
+         "duration_s": 20,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "ansible-lint",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50839829954,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:56:23Z",
+       "duration_s": 113,
+       "head_sha": "9b05bfb57547fe3183460d378018a0ec595ea45b",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:56:25Z",
+         "completed_at": "2026-12-21T15:58:16Z",
+         "duration_s": 111,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 53
+          },
+          {
+           "number": 4,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 40
+          },
+          {
+           "number": 6,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 7,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Throw the machine away",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:56:25Z",
+         "completed_at": "2026-12-21T15:57:39Z",
+         "duration_s": 74,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 53
+          },
+          {
+           "number": 4,
+           "name": "ansible-lint",
+           "conclusion": "success",
+           "duration_s": 15
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50460543797,
        "event": "push",
@@ -6726,131 +7111,7 @@
        "run_attempt": 1,
        "created_at": "2026-11-30T07:44:49Z",
        "duration_s": 63,
-       "head_sha": "282057fc0a6c90a34cf9109e5f2e872f28bb667d",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-11-30T07:44:51Z",
-         "completed_at": "2026-11-30T07:45:51Z",
-         "duration_s": 60,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 41
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-11-30T07:44:51Z",
-         "completed_at": "2026-11-30T07:45:11Z",
-         "duration_s": 20,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 13
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "282057fc0a6c90a34cf9109e5f2e872f28bb667d"
       },
       {
        "id": 46260205062,
@@ -6859,131 +7120,7 @@
        "run_attempt": 1,
        "created_at": "2026-11-29T12:02:35Z",
        "duration_s": 78,
-       "head_sha": "9c29541e4b931abea08913935488251187a74833",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-11-29T12:02:37Z",
-         "completed_at": "2026-11-29T12:03:53Z",
-         "duration_s": 76,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 56
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-11-29T12:02:37Z",
-         "completed_at": "2026-11-29T12:02:59Z",
-         "duration_s": 22,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "9c29541e4b931abea08913935488251187a74833"
       },
       {
        "id": 44949444847,
@@ -6992,131 +7129,7 @@
        "run_attempt": 1,
        "created_at": "2026-11-21T21:02:43Z",
        "duration_s": 152,
-       "head_sha": "60fc0a13d41fef6cabf2d41f170487995acf460b",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-11-21T21:02:45Z",
-         "completed_at": "2026-11-21T21:05:15Z",
-         "duration_s": 150,
-         "queue_s": 1,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 117
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-11-21T21:02:45Z",
-         "completed_at": "2026-11-21T21:03:36Z",
-         "duration_s": 51,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 38
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "60fc0a13d41fef6cabf2d41f170487995acf460b"
       },
       {
        "id": 44946633557,
@@ -7270,43 +7283,9 @@
        "created_at": "2026-11-10T19:23:12Z",
        "duration_s": 52,
        "head_sha": "bc8da84f57b50ee8a6f8fc5e9d95cf3ddc9ae2c5"
-      },
-      {
-       "id": 42482127010,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-08T12:50:41Z",
-       "duration_s": 49,
-       "head_sha": "186493fe9491948ce97984267c9b5d27d8763272"
-      },
-      {
-       "id": 42475058519,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-08T11:17:10Z",
-       "duration_s": 50,
-       "head_sha": "bfe68cebc56b6af25290135c7b052b02ffe61db5"
-      },
-      {
-       "id": 42356544013,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-07T08:41:26Z",
-       "duration_s": 49,
-       "head_sha": "e9228f8a8340dffe25aea666d15c89d682f13a0e"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 6,
-       "successes": 6,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 63
-      },
       "2026-12-04": {
        "runs": 1,
        "successes": 1,
@@ -7348,6 +7327,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 63
+      },
+      "2026-12-21": {
+       "runs": 3,
+       "successes": 3,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 62
       }
      }
     }

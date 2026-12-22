@@ -1,32 +1,32 @@
 # CI timings: nvor-labs/countdown-api
 
-Collected 2026-12-21T03:25:27Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-22T03:23:14Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| CI | `.github/workflows/ci.yml` | ci | pull_request | 65 | 5 | 0.7 | 1.0 | +29% |
-| CI | `.github/workflows/ci.yml` | ci | push | 53 | 0 | 0.8 | 1.1 | +30% |
-| Pages | `.github/workflows/pages.yml` | release | push | 53 | 3 | 0.4 | 0.7 | +22% |
+| CI | `.github/workflows/ci.yml` | ci | pull_request | 64 | 5 | 0.7 | 1.0 | +29% |
+| CI | `.github/workflows/ci.yml` | ci | push | 52 | 0 | 0.8 | 1.1 | +30% |
+| Pages | `.github/workflows/pages.yml` | release | push | 52 | 3 | 0.5 | 0.7 | +30% |
 | Regenerate | `.github/workflows/regenerate.yml` | ci | pull_request | 38 | 0 | 0.5 | 0.7 | +34% |
 
-## Daily trend (oldest first, 2026-12-01 to 2026-12-21)
+## Daily trend (oldest first, 2026-12-02 to 2026-12-22)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - CI (pull_request)
-  - median: 0.7 . 1.0 1.0 0.8 1.1 0.8 0.8 0.6 0.5 0.7 0.8 0.8 1.2 0.8 . . . 0.9 . 0.9
-  - failed: 0 . 0 1 0 0 0 0 0 3 0 0 1 0 0 . . . 0 . 0
+  - median: . 1.0 1.0 0.8 1.1 0.8 0.8 0.6 0.5 0.7 0.8 0.8 1.2 0.8 . . . 0.9 . 0.9 .
+  - failed: . 0 1 0 0 0 0 0 3 0 0 1 0 0 . . . 0 . 0 .
 - CI (push)
-  - median: 1.0 . 0.9 0.8 0.9 1.1 1.0 0.8 0.6 0.6 0.7 0.5 0.9 . 0.8 . . . 0.9 . .
-  - failed: 0 . 0 0 0 0 0 0 0 0 0 0 0 . 0 . . . 0 . .
+  - median: . 0.9 0.8 0.9 1.1 1.0 0.8 0.6 0.6 0.7 0.5 0.9 . 0.8 . . . 0.9 . 1.2 .
+  - failed: . 0 0 0 0 0 0 0 0 0 0 0 . 0 . . . 0 . 0 .
 - Pages (push)
-  - median: 0.4 . 0.4 0.4 0.4 0.3 0.4 0.4 0.4 0.4 0.4 0.4 0.5 . 0.5 . . . 0.5 . .
-  - failed: 0 . 0 0 1 0 0 0 1 1 0 0 0 . 0 . . . 0 . .
+  - median: . 0.4 0.4 0.4 0.3 0.4 0.4 0.4 0.4 0.4 0.4 0.5 . 0.5 . . . 0.5 . 0.6 .
+  - failed: . 0 0 1 0 0 0 1 1 0 0 0 . 0 . . . 0 . 0 .
 - Regenerate (pull_request)
-  - median: . . . 0.4 0.4 . . 0.4 0.5 0.5 0.6 0.8 0.5 . 0.6 . . . 0.7 . .
-  - failed: . . . 0 0 . . 0 0 0 0 0 0 . 0 . . . 0 . .
+  - median: . . 0.4 0.4 . . 0.4 0.5 0.5 0.6 0.8 0.5 . 0.6 . . . 0.7 . . .
+  - failed: . . 0 0 . . 0 0 0 0 0 0 . 0 . . . 0 . . .
 
 ## Jobs (sampled runs with job detail)
 
@@ -51,7 +51,7 @@ Slowest steps of build: Run actions/setup-go@v7 0.1 (p90 0.1); Run actions/setup
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| deploy | 20 | 0.4 | 0.6 | 3 |
+| deploy | 20 | 0.4 | 0.6 | 4 |
 
 Slowest steps of deploy: Run actions/deploy-pages@v5 0.1 (p90 0.1).
 

@@ -1,28 +1,28 @@
 # CI timings: nvor-labs/server-config
 
-Collected 2026-12-21T03:25:27Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-22T03:23:14Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Test | `.github/workflows/test.yml` | ci | pull_request | 22 | 1 | 1.6 | 2.6 | +18% |
-| Test | `.github/workflows/test.yml` | ci | push | 17 | 0 | 1.1 | 1.4 | -15% |
-| Release | `.github/workflows/release.yml` | release | other | 10 | 0 | 1.4 | 1.7 | too few runs |
+| Test | `.github/workflows/test.yml` | ci | pull_request | 18 | 2 | 1.6 | 2.8 | +15% |
+| Test | `.github/workflows/test.yml` | ci | push | 14 | 0 | 1.1 | 1.5 | -3% |
+| Release | `.github/workflows/release.yml` | release | other | 7 | 0 | 1.4 | 1.7 | too few runs |
 
-## Daily trend (oldest first, 2026-12-01 to 2026-12-21)
+## Daily trend (oldest first, 2026-12-02 to 2026-12-22)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Test (pull_request)
-  - median: 1.3 . . 2.9 1.3 . . . . . . 1.9 8.9 . 2.5 . . . 1.9 . 2.7
-  - failed: 0 . . 0 0 . . . . . . 0 0 . 0 . . . 1 . 0
+  - median: . . 2.9 1.3 . . . . . . 1.9 8.9 . 2.5 . . . 1.9 . 2.4 .
+  - failed: . . 0 0 . . . . . . 0 0 . 0 . . . 1 . 1 .
 - Test (push)
-  - median: 1.1 . . 1.1 1.1 . . . . . . 1.2 1.1 . 2.1 . . . 1.1 . .
-  - failed: 0 . . 0 0 . . . . . . 0 0 . 0 . . . 0 . .
+  - median: . . 1.1 1.1 . . . . . . 1.2 1.1 . 2.1 . . . 1.1 . 1.0 .
+  - failed: . . 0 0 . . . . . . 0 0 . 0 . . . 0 . 0 .
 - Release (other)
-  - median: 1.4 . . 1.4 . . . . . . . 0.9 1.6 . 1.2 . . . 1.2 . .
-  - failed: 0 . . 0 . . . . . . . 0 0 . 0 . . . 0 . .
+  - median: . . 1.4 . . . . . . . 0.9 1.6 . 1.2 . . . 1.2 . . .
+  - failed: . . 0 . . . . . . . 0 0 . 0 . . . 0 . . .
 
 ## Jobs (sampled runs with job detail)
 
@@ -30,13 +30,13 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 20 | 1.6 | 2.9 | 0 |
+| Global PR Status | 20 | 1.8 | 2.9 | 0 |
 | converge | 20 | 1.3 | 2.5 | 2 |
 | lint | 20 | 0.6 | 1.7 | 2 |
 
 Slowest steps of converge: Apply the playbook 0.7 (p90 0.9); Build the test image 0.3 (p90 1.2); Apply it again and check nothing changed 0.1 (p90 0.2).
 
-Slowest steps of lint: Build the test image 0.3 (p90 1.1); ansible-lint 0.2 (p90 0.4).
+Slowest steps of lint: Build the test image 0.3 (p90 1.2); ansible-lint 0.2 (p90 0.4).
 
 ### Test (push, 20 successful runs)
 

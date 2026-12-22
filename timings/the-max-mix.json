@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/the-max-mix",
- "collected_at": "2026-12-21T03:25:27Z",
+ "collected_at": "2026-12-22T03:23:14Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/accept-screenshots.yml": {
@@ -10,6 +10,248 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 50893693975,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:37:52Z",
+       "duration_s": 61,
+       "head_sha": "013355f6978673f4c05a0de7427a9d76a70def4e",
+       "jobs": [
+        {
+         "name": "accept-screenshots / accept",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:38:11Z",
+         "completed_at": "2026-12-21T20:38:37Z",
+         "duration_s": 26,
+         "queue_s": 18,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Find the screenshots",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Wait for the commit's other checks",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 6,
+           "name": "Commit the screenshots",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Copy the checks to the new commit",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 8,
+           "name": "Reply",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Remove the label",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Wait for GitHub's own runs on the new commit",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 20,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "accept-screenshots / settle / all-checks",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:38:47Z",
+         "completed_at": "2026-12-21T20:38:52Z",
+         "duration_s": 5,
+         "queue_s": 10,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Settle the Global PR Status check",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50839349878,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:53:58Z",
+       "duration_s": 35,
+       "head_sha": "47f7109b45b6c1f17e68d87acec06e650fa85aa5",
+       "jobs": [
+        {
+         "name": "accept-screenshots / accept",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:54:03Z",
+         "completed_at": "2026-12-21T15:54:22Z",
+         "duration_s": 19,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Find the screenshots",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Wait for the commit's other checks",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Commit the screenshots",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Copy the checks to the new commit",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 8,
+           "name": "Reply",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Remove the label",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 10,
+           "name": "Wait for GitHub's own runs on the new commit",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "accept-screenshots / settle / all-checks",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:54:29Z",
+         "completed_at": "2026-12-21T15:54:33Z",
+         "duration_s": 4,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Settle the Global PR Status check",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50591060063,
        "event": "pull_request",
@@ -1173,6 +1415,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 38
+      },
+      "2026-12-21": {
+       "runs": 2,
+       "successes": 2,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 48
       }
      }
     }
@@ -1185,6 +1434,15 @@
    "contexts": {
     "other": {
      "recent": [
+      {
+       "id": 50832624820,
+       "event": "schedule",
+       "conclusion": "failure",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:20:22Z",
+       "duration_s": 14,
+       "head_sha": "0a89d155f93adce987d853360c8ba4012c0f021f"
+      },
       {
        "id": 49440670638,
        "event": "schedule",
@@ -1365,6 +1623,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 24
+      },
+      "2026-12-21": {
+       "runs": 1,
+       "successes": 0,
+       "failures": 1,
+       "reruns": 0,
+       "median_s": null
       }
      }
     }
@@ -1377,6 +1642,57 @@
    "contexts": {
     "push": {
      "recent": [
+      {
+       "id": 50893945688,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:39:15Z",
+       "duration_s": 16,
+       "head_sha": "da09cbb7f215b46094da08dcee901786e4e95e34",
+       "jobs": [
+        {
+         "name": "bump",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:23Z",
+         "completed_at": "2026-12-21T20:39:31Z",
+         "duration_s": 8,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Move the submodule to countdown-api's main and open or update the PR",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50445355212,
        "event": "push",
@@ -2353,49 +2669,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-09T20:34:44Z",
        "duration_s": 15,
-       "head_sha": "f1da3c5426344d38a721c5becb1b8ad9c48abc92",
-       "jobs": [
-        {
-         "name": "bump",
-         "conclusion": "success",
-         "started_at": "2026-12-09T20:34:46Z",
-         "completed_at": "2026-12-09T20:34:59Z",
-         "duration_s": 13,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 3,
-           "name": "Move the submodule to countdown-api's main and open or update the PR",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "f1da3c5426344d38a721c5becb1b8ad9c48abc92"
       },
       {
        "id": 48397724093,
@@ -2567,25 +2841,9 @@
        "created_at": "2026-11-30T16:12:17Z",
        "duration_s": 16,
        "head_sha": "9dce382d3cad3d6dd7983bb6bb4319b25e3b7f9b"
-      },
-      {
-       "id": 46289396145,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-29T17:24:13Z",
-       "duration_s": 11,
-       "head_sha": "c909de054a70e2ed7f2fd6fc3f95150ddc88800a"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 2,
-       "successes": 2,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 10
-      },
       "2026-12-03": {
        "runs": 1,
        "successes": 1,
@@ -2669,11 +2927,69 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 19
+      },
+      "2026-12-21": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 16
       }
      }
     },
     "other": {
      "recent": [
+      {
+       "id": 50839834916,
+       "event": "repository_dispatch",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:56:24Z",
+       "duration_s": 20,
+       "head_sha": "c06e28cf5c660354e681bca2052b14d6834834a6",
+       "jobs": [
+        {
+         "name": "bump",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:56:31Z",
+         "completed_at": "2026-12-21T15:56:44Z",
+         "duration_s": 13,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Move the submodule to countdown-api's main and open or update the PR",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50445145399,
        "event": "repository_dispatch",
@@ -3650,49 +3966,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-10T04:03:33Z",
        "duration_s": 15,
-       "head_sha": "3aa6f5202bab582fe911135aca931d600002af6a",
-       "jobs": [
-        {
-         "name": "bump",
-         "conclusion": "success",
-         "started_at": "2026-12-10T04:03:36Z",
-         "completed_at": "2026-12-10T04:03:47Z",
-         "duration_s": 11,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 3,
-           "name": "Move the submodule to countdown-api's main and open or update the PR",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "3aa6f5202bab582fe911135aca931d600002af6a"
       },
       {
        "id": 48454572359,
@@ -3864,25 +4138,9 @@
        "created_at": "2026-12-04T02:58:31Z",
        "duration_s": 16,
        "head_sha": "19d33421551cd74d98d7e8123fea8b8b6ddcc63c"
-      },
-      {
-       "id": 47249859715,
-       "event": "repository_dispatch",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-04T02:13:10Z",
-       "duration_s": 14,
-       "head_sha": "c8bdb9d83614c35dcb8ebc7a90118b27112908a9"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 2,
-       "successes": 2,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 22
-      },
       "2026-12-03": {
        "runs": 1,
        "successes": 1,
@@ -3966,6 +4224,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 22
+      },
+      "2026-12-21": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 20
       }
      }
     }
@@ -6771,18 +7036,264 @@
        "head_sha": "c1229cdbd9f00fdaa390afb7941b97a891dc0af5"
       }
      ],
-     "daily": {
-      "2026-12-01": {
-       "runs": 32,
-       "successes": 32,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 87
-      }
-     }
+     "daily": {}
     },
     "push": {
      "recent": [
+      {
+       "id": 50893945622,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:39:15Z",
+       "duration_s": 158,
+       "head_sha": "da09cbb7f215b46094da08dcee901786e4e95e34",
+       "jobs": [
+        {
+         "name": "Analyze (actions)",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:22Z",
+         "completed_at": "2026-12-21T20:40:09Z",
+         "duration_s": 47,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 14
+          },
+          {
+           "number": 4,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 25
+          },
+          {
+           "number": 6,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Analyze (javascript-typescript)",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:26Z",
+         "completed_at": "2026-12-21T20:41:52Z",
+         "duration_s": 146,
+         "queue_s": 10,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 4,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 130
+          },
+          {
+           "number": 6,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50839523745,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:54:51Z",
+       "duration_s": 132,
+       "head_sha": "c06e28cf5c660354e681bca2052b14d6834834a6",
+       "jobs": [
+        {
+         "name": "Analyze (actions)",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:54:58Z",
+         "completed_at": "2026-12-21T15:55:35Z",
+         "duration_s": 37,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 4,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 25
+          },
+          {
+           "number": 6,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Analyze (javascript-typescript)",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:05Z",
+         "completed_at": "2026-12-21T15:57:02Z",
+         "duration_s": 117,
+         "queue_s": 14,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 4,
+           "name": "Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 99
+          },
+          {
+           "number": 6,
+           "name": "Post Perform CodeQL Analysis",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Post Initialize CodeQL",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50591119776,
        "event": "push",
@@ -9076,125 +9587,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T04:54:37Z",
        "duration_s": 157,
-       "head_sha": "001608a705373aa9a62859176d283d819337549e",
-       "jobs": [
-        {
-         "name": "Analyze (actions)",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:43Z",
-         "completed_at": "2026-12-19T04:55:23Z",
-         "duration_s": 40,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 4,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 6,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Analyze (javascript-typescript)",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:50Z",
-         "completed_at": "2026-12-19T04:57:14Z",
-         "duration_s": 144,
-         "queue_s": 12,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 4,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 127
-          },
-          {
-           "number": 6,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "001608a705373aa9a62859176d283d819337549e"
       },
       {
        "id": 50445819618,
@@ -9203,125 +9596,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T04:54:20Z",
        "duration_s": 133,
-       "head_sha": "13f10e32cb4d840ee3144d6ade784134703de1a5",
-       "jobs": [
-        {
-         "name": "Analyze (actions)",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:26Z",
-         "completed_at": "2026-12-19T04:55:06Z",
-         "duration_s": 40,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 4,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 27
-          },
-          {
-           "number": 6,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Analyze (javascript-typescript)",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:26Z",
-         "completed_at": "2026-12-19T04:56:33Z",
-         "duration_s": 127,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 4,
-           "name": "Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 109
-          },
-          {
-           "number": 6,
-           "name": "Post Perform CodeQL Analysis",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Post Initialize CodeQL",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "13f10e32cb4d840ee3144d6ade784134703de1a5"
       },
       {
        "id": 50445762325,
@@ -9484,34 +9759,9 @@
        "created_at": "2026-12-18T23:29:56Z",
        "duration_s": 138,
        "head_sha": "4d8801cf23763ae8658a470d8ca7193d20e4590b"
-      },
-      {
-       "id": 49687801828,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-16T00:54:17Z",
-       "duration_s": 108,
-       "head_sha": "4d09aceeeb6a70a97d11d238863beb2c98818578"
-      },
-      {
-       "id": 49677444036,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-15T23:49:04Z",
-       "duration_s": 90,
-       "head_sha": "6b33542747b2af77b4758848f6a96fa1dbdb14fc"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 32,
-       "successes": 32,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 91
-      },
       "2026-12-03": {
        "runs": 4,
        "successes": 4,
@@ -9623,6 +9873,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 144
+      },
+      "2026-12-21": {
+       "runs": 2,
+       "successes": 2,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 145
       }
      }
     },
@@ -10424,6 +10681,198 @@
    "contexts": {
     "other": {
      "recent": [
+      {
+       "id": 50894241274,
+       "event": "workflow_run",
+       "conclusion": "skipped",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:40:49Z",
+       "duration_s": 1,
+       "head_sha": "da09cbb7f215b46094da08dcee901786e4e95e34"
+      },
+      {
+       "id": 50840140978,
+       "event": "workflow_run",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:57:59Z",
+       "duration_s": 58,
+       "head_sha": "c06e28cf5c660354e681bca2052b14d6834834a6",
+       "jobs": [
+        {
+         "name": "screenshots",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:58:33Z",
+         "completed_at": "2026-12-21T15:58:56Z",
+         "duration_s": 23,
+         "queue_s": 33,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Find the open PR for this run",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 3,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 7,
+           "name": "Publish to the gh-pages branch",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Update the pull request comment",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50839764687,
+       "event": "workflow_run",
+       "conclusion": "skipped",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:56:03Z",
+       "duration_s": 10,
+       "head_sha": "c06e28cf5c660354e681bca2052b14d6834834a6"
+      },
+      {
+       "id": 50798654339,
+       "event": "workflow_run",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T12:16:42Z",
+       "duration_s": 31,
+       "head_sha": "0a89d155f93adce987d853360c8ba4012c0f021f",
+       "jobs": [
+        {
+         "name": "screenshots",
+         "conclusion": "success",
+         "started_at": "2026-12-21T12:16:49Z",
+         "completed_at": "2026-12-21T12:17:12Z",
+         "duration_s": 23,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Find the open PR for this run",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 5,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 6,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Publish to the gh-pages branch",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 8,
+           "name": "Update the pull request comment",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50705385159,
        "event": "workflow_run",
@@ -12078,85 +12527,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T14:38:37Z",
        "duration_s": 19,
-       "head_sha": "f1e919c22486bf81814799e41000bf1e6a6f6f5f",
-       "jobs": [
-        {
-         "name": "screenshots",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:38:42Z",
-         "completed_at": "2026-12-19T14:38:55Z",
-         "duration_s": 13,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Find the open PR for this run",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Publish to the gh-pages branch",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Update the pull request comment",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "f1e919c22486bf81814799e41000bf1e6a6f6f5f"
       },
       {
        "id": 50499722374,
@@ -12165,85 +12536,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T14:35:51Z",
        "duration_s": 38,
-       "head_sha": "f1e919c22486bf81814799e41000bf1e6a6f6f5f",
-       "jobs": [
-        {
-         "name": "screenshots",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:36:06Z",
-         "completed_at": "2026-12-19T14:36:29Z",
-         "duration_s": 23,
-         "queue_s": 14,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Find the open PR for this run",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 6,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Publish to the gh-pages branch",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Update the pull request comment",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "f1e919c22486bf81814799e41000bf1e6a6f6f5f"
       },
       {
        "id": 50497557840,
@@ -12271,52 +12564,9 @@
        "created_at": "2026-12-19T13:17:42Z",
        "duration_s": 1,
        "head_sha": "4fe96bd0453aedeaf0dbf99ed2410ce18c0f8ea2"
-      },
-      {
-       "id": 50491960533,
-       "event": "workflow_run",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T13:16:18Z",
-       "duration_s": 20,
-       "head_sha": "73d0de343443d25dec65bc534943d0289df1ffd0"
-      },
-      {
-       "id": 50491866863,
-       "event": "workflow_run",
-       "conclusion": "skipped",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T13:15:20Z",
-       "duration_s": 1,
-       "head_sha": "73d0de343443d25dec65bc534943d0289df1ffd0"
-      },
-      {
-       "id": 50491383088,
-       "event": "workflow_run",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T13:10:20Z",
-       "duration_s": 20,
-       "head_sha": "e1daa5c5bed2f091837927079ef2eaa901ee9abe"
-      },
-      {
-       "id": 50491039681,
-       "event": "workflow_run",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T13:06:50Z",
-       "duration_s": 25,
-       "head_sha": "e1daa5c5bed2f091837927079ef2eaa901ee9abe"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 96,
-       "successes": 86,
-       "failures": 1,
-       "reruns": 0,
-       "median_s": 32
-      },
       "2026-12-03": {
        "runs": 9,
        "successes": 7,
@@ -12430,11 +12680,11 @@
        "median_s": 23
       },
       "2026-12-21": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 5,
+       "successes": 3,
        "failures": 0,
        "reruns": 0,
-       "median_s": 23
+       "median_s": 31
       }
      }
     }
@@ -19522,15 +19772,7 @@
        ]
       }
      ],
-     "daily": {
-      "2026-12-01": {
-       "runs": 14,
-       "successes": 14,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 82
-      }
-     }
+     "daily": {}
     }
    }
   },
@@ -19796,6 +20038,126 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 50839905763,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:56:46Z",
+       "duration_s": 49,
+       "head_sha": "013355f6978673f4c05a0de7427a9d76a70def4e",
+       "jobs": [
+        {
+         "name": "plan",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:57:16Z",
+         "completed_at": "2026-12-21T15:57:29Z",
+         "duration_s": 13,
+         "queue_s": 30,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 3,
+           "name": "Decide whether to build",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build",
+         "conclusion": "skipped",
+         "started_at": "2026-12-21T15:57:33Z",
+         "completed_at": "2026-12-21T15:57:33Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
+      {
+       "id": 50798442571,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T12:15:30Z",
+       "duration_s": 15,
+       "head_sha": "47f7109b45b6c1f17e68d87acec06e650fa85aa5",
+       "jobs": [
+        {
+         "name": "plan",
+         "conclusion": "success",
+         "started_at": "2026-12-21T12:15:36Z",
+         "completed_at": "2026-12-21T12:15:44Z",
+         "duration_s": 8,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 3,
+           "name": "Decide whether to build",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build",
+         "conclusion": "skipped",
+         "started_at": "2026-12-21T12:15:44Z",
+         "completed_at": "2026-12-21T12:15:44Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
       {
        "id": 50705266832,
        "event": "pull_request",
@@ -21098,58 +21460,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T14:34:27Z",
        "duration_s": 14,
-       "head_sha": "8a5081c20b491044b160640e5c9bbea6f52a6903",
-       "jobs": [
-        {
-         "name": "plan",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:34:34Z",
-         "completed_at": "2026-12-19T14:34:41Z",
-         "duration_s": 7,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Decide whether to build",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "build",
-         "conclusion": "skipped",
-         "started_at": "2026-12-19T14:34:41Z",
-         "completed_at": "2026-12-19T14:34:41Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "8a5081c20b491044b160640e5c9bbea6f52a6903"
       },
       {
        "id": 50497238046,
@@ -21158,58 +21469,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T14:11:07Z",
        "duration_s": 15,
-       "head_sha": "ea65e3e04511e93c10b19ef0c477a8a2e3e19837",
-       "jobs": [
-        {
-         "name": "plan",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:11:14Z",
-         "completed_at": "2026-12-19T14:11:21Z",
-         "duration_s": 7,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 3,
-           "name": "Decide whether to build",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "build",
-         "conclusion": "skipped",
-         "started_at": "2026-12-19T14:11:22Z",
-         "completed_at": "2026-12-19T14:11:22Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "ea65e3e04511e93c10b19ef0c477a8a2e3e19837"
       },
       {
        "id": 50491827277,
@@ -21372,34 +21632,9 @@
        "created_at": "2026-12-19T02:30:25Z",
        "duration_s": 98,
        "head_sha": "9155025cd1d3a6eaa79d028db4f746edff058134"
-      },
-      {
-       "id": 50431924212,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T02:29:41Z",
-       "duration_s": 211,
-       "head_sha": "f05bf479659f347b055a0e3cc2144b6ba6fce03e"
-      },
-      {
-       "id": 50431892354,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T02:29:20Z",
-       "duration_s": 136,
-       "head_sha": "914a752751c8af608b0754153114d43d6d4764b5"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 70,
-       "successes": 54,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 12
-      },
       "2026-12-03": {
        "runs": 12,
        "successes": 6,
@@ -21513,8 +21748,8 @@
        "median_s": 15
       },
       "2026-12-21": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 3,
+       "successes": 3,
        "failures": 0,
        "reruns": 0,
        "median_s": 15
@@ -21523,6 +21758,448 @@
     },
     "push": {
      "recent": [
+      {
+       "id": 50893945739,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:39:15Z",
+       "duration_s": 177,
+       "head_sha": "da09cbb7f215b46094da08dcee901786e4e95e34",
+       "jobs": [
+        {
+         "name": "plan",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:31Z",
+         "completed_at": "2026-12-21T20:39:38Z",
+         "duration_s": 7,
+         "queue_s": 15,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 3,
+           "name": "Decide whether to build",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build / artefacts",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:43Z",
+         "completed_at": "2026-12-21T20:39:55Z",
+         "duration_s": 12,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Build the web app",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 7,
+           "name": "Pack the web app, the server and what they share",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build / bundle",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:59Z",
+         "completed_at": "2026-12-21T20:42:12Z",
+         "duration_s": 133,
+         "queue_s": 4,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Install the build tools",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 4,
+           "name": "Find Raspberry Pi OS",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 12
+          },
+          {
+           "number": 6,
+           "name": "Build the base layer",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 9,
+           "name": "Fetch the signing key from OpenBao",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Build the bundle",
+           "conclusion": "success",
+           "duration_s": 89
+          },
+          {
+           "number": 11,
+           "name": "Check the promoted bundle",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 12,
+           "name": "Upload the bundle to the release",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50839523789,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:54:51Z",
+       "duration_s": 273,
+       "head_sha": "c06e28cf5c660354e681bca2052b14d6834834a6",
+       "jobs": [
+        {
+         "name": "plan",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:54:57Z",
+         "completed_at": "2026-12-21T15:55:05Z",
+         "duration_s": 8,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 3,
+           "name": "Decide whether to build",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build / artefacts",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:11Z",
+         "completed_at": "2026-12-21T15:55:27Z",
+         "duration_s": 16,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 6,
+           "name": "Build the web app",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Pack the web app, the server and what they share",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "build / bundle",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:32Z",
+         "completed_at": "2026-12-21T15:59:24Z",
+         "duration_s": 232,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Install the build tools",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 4,
+           "name": "Find Raspberry Pi OS",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Build the base layer",
+           "conclusion": "success",
+           "duration_s": 88
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 8,
+           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Fetch the signing key from OpenBao",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Build the bundle",
+           "conclusion": "success",
+           "duration_s": 101
+          },
+          {
+           "number": 11,
+           "name": "Check the promoted bundle",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 12,
+           "name": "Upload the bundle to the release",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50591119777,
        "event": "push",
@@ -25526,219 +26203,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T04:53:41Z",
        "duration_s": 166,
-       "head_sha": "c9143ba50fef9652ab144b24dcf2664f60131ebe",
-       "jobs": [
-        {
-         "name": "plan",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:53:49Z",
-         "completed_at": "2026-12-19T04:53:55Z",
-         "duration_s": 6,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Decide whether to build",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "build / artefacts",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:01Z",
-         "completed_at": "2026-12-19T04:54:25Z",
-         "duration_s": 24,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 6,
-           "name": "Build the web app",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 7,
-           "name": "Pack the web app, the server and what they share",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "build / bundle",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:29Z",
-         "completed_at": "2026-12-19T04:56:27Z",
-         "duration_s": 118,
-         "queue_s": 4,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Install the build tools",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Find Raspberry Pi OS",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 6,
-           "name": "Build the base layer",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Fetch the signing key from OpenBao",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Build the bundle",
-           "conclusion": "success",
-           "duration_s": 87
-          },
-          {
-           "number": 11,
-           "name": "Check the promoted bundle",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 12,
-           "name": "Upload the bundle to the release",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "c9143ba50fef9652ab144b24dcf2664f60131ebe"
       },
       {
        "id": 50445355230,
@@ -25747,219 +26212,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T04:49:14Z",
        "duration_s": 225,
-       "head_sha": "c639c55aaa4909d46e23194fd1823704d9d316d7",
-       "jobs": [
-        {
-         "name": "plan",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:50:07Z",
-         "completed_at": "2026-12-19T04:50:15Z",
-         "duration_s": 8,
-         "queue_s": 11,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Decide whether to build",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 1
-          }
-         ]
-        },
-        {
-         "name": "build / artefacts",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:50:30Z",
-         "completed_at": "2026-12-19T04:50:48Z",
-         "duration_s": 18,
-         "queue_s": 14,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Build the web app",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 7,
-           "name": "Pack the web app, the server and what they share",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 8,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "build / bundle",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:50:54Z",
-         "completed_at": "2026-12-19T04:52:59Z",
-         "duration_s": 125,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Install the build tools",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 4,
-           "name": "Find Raspberry Pi OS",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 6,
-           "name": "Build the base layer",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Fetch the signing key from OpenBao",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Build the bundle",
-           "conclusion": "success",
-           "duration_s": 90
-          },
-          {
-           "number": 11,
-           "name": "Check the promoted bundle",
-           "conclusion": "success",
-           "duration_s": 13
-          },
-          {
-           "number": 12,
-           "name": "Upload the bundle to the release",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "c639c55aaa4909d46e23194fd1823704d9d316d7"
       },
       {
        "id": 50445098658,
@@ -26104,34 +26357,9 @@
        "created_at": "2026-12-18T23:29:56Z",
        "duration_s": 246,
        "head_sha": "4d8801cf23763ae8658a470d8ca7193d20e4590b"
-      },
-      {
-       "id": 49687801885,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-16T00:54:17Z",
-       "duration_s": 241,
-       "head_sha": "4d09aceeeb6a70a97d11d238863beb2c98818578"
-      },
-      {
-       "id": 49677444014,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-15T23:49:04Z",
-       "duration_s": 160,
-       "head_sha": "6b33542747b2af77b4758848f6a96fa1dbdb14fc"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 32,
-       "successes": 22,
-       "failures": 2,
-       "reruns": 0,
-       "median_s": 273
-      },
       "2026-12-03": {
        "runs": 4,
        "successes": 4,
@@ -26243,6 +26471,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 168
+      },
+      "2026-12-21": {
+       "runs": 2,
+       "successes": 2,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 225
       }
      }
     },
@@ -27750,13 +27985,6 @@
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 33,
-       "successes": 33,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 7
-      },
       "2026-12-03": {
        "runs": 4,
        "successes": 4,
@@ -27967,6 +28195,533 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 50839905746,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:56:46Z",
+       "duration_s": 35,
+       "head_sha": "013355f6978673f4c05a0de7427a9d76a70def4e",
+       "jobs": [
+        {
+         "name": "Lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:56:52Z",
+         "completed_at": "2026-12-21T15:57:21Z",
+         "duration_s": 29,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Install ShellCheck, editorconfig-checker and actionlint",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Run echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Run npm run format:check",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 11,
+           "name": "Run npm run lint:spelling",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 12,
+           "name": "Run npm run lint:editorconfig",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 13,
+           "name": "Run npm run lint:shell",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 14,
+           "name": "Run npm run lint:md",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Run npm run lint:css",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 16,
+           "name": "Run npm run lint:package-json",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Run npm run lint:lockfiles",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Run npm run knip",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 19,
+           "name": "Run npm run lint:unused-css",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Run npm run lint:image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Run actionlint -color",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 40,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 41,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 42,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 43,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Type-aware lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:56:52Z",
+         "completed_at": "2026-12-21T15:57:19Z",
+         "duration_s": 27,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Run npm run lint",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 9,
+           "name": "Run npm run typecheck",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 10,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50798442552,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T12:15:30Z",
+       "duration_s": 122,
+       "head_sha": "47f7109b45b6c1f17e68d87acec06e650fa85aa5",
+       "jobs": [
+        {
+         "name": "Global PR Status",
+         "conclusion": "failure",
+         "started_at": "2026-12-21T12:15:38Z",
+         "completed_at": "2026-12-21T12:16:55Z",
+         "duration_s": 77,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "Lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T12:15:49Z",
+         "completed_at": "2026-12-21T12:16:33Z",
+         "duration_s": 44,
+         "queue_s": 19,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Install ShellCheck, editorconfig-checker and actionlint",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Run echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Run npm run format:check",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 11,
+           "name": "Run npm run lint:spelling",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 12,
+           "name": "Run npm run lint:editorconfig",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 13,
+           "name": "Run npm run lint:shell",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 14,
+           "name": "Run npm run lint:md",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 15,
+           "name": "Run npm run lint:css",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 16,
+           "name": "Run npm run lint:package-json",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Run npm run lint:lockfiles",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Run npm run knip",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 19,
+           "name": "Run npm run lint:unused-css",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Run npm run lint:image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Run actionlint -color",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 40,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 41,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 42,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 43,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Type-aware lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T12:15:52Z",
+         "completed_at": "2026-12-21T12:17:32Z",
+         "duration_s": 100,
+         "queue_s": 22,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Run npm run lint",
+           "conclusion": "success",
+           "duration_s": 65
+          },
+          {
+           "number": 9,
+           "name": "Run npm run typecheck",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 10,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50705266720,
        "event": "pull_request",
@@ -32759,285 +33514,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T14:37:20Z",
        "duration_s": 148,
-       "head_sha": "847d99dc5af9d7b0e226c222ff6d90918e9cc759",
-       "jobs": [
-        {
-         "name": "baseline-only / check",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:37:34Z",
-         "completed_at": "2026-12-19T14:37:38Z",
-         "duration_s": 4,
-         "queue_s": 13,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run check() {",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:37:45Z",
-         "completed_at": "2026-12-19T14:38:31Z",
-         "duration_s": 46,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Install ShellCheck, editorconfig-checker and actionlint",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Run echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Run npm run format:check",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 11,
-           "name": "Run npm run lint:spelling",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 12,
-           "name": "Run npm run lint:editorconfig",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Run npm run lint:shell",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 14,
-           "name": "Run npm run lint:md",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Run npm run lint:css",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 16,
-           "name": "Run npm run lint:package-json",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Run npm run lint:lockfiles",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Run npm run knip",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 19,
-           "name": "Run npm run lint:unused-css",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Run npm run lint:image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Run actionlint -color",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 40,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 41,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 42,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 43,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Type-aware lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:37:45Z",
-         "completed_at": "2026-12-19T14:39:47Z",
-         "duration_s": 122,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "success",
-           "duration_s": 13
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run npm run lint",
-           "conclusion": "success",
-           "duration_s": 89
-          },
-          {
-           "number": 9,
-           "name": "Run npm run typecheck",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 10,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "847d99dc5af9d7b0e226c222ff6d90918e9cc759"
       },
       {
        "id": 50499577404,
@@ -33046,294 +33523,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T14:34:27Z",
        "duration_s": 48,
-       "head_sha": "8a5081c20b491044b160640e5c9bbea6f52a6903",
-       "jobs": [
-        {
-         "name": "baseline-only / check",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:34:33Z",
-         "completed_at": "2026-12-19T14:34:35Z",
-         "duration_s": 2,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run check() {",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:34:38Z",
-         "completed_at": "2026-12-19T14:36:01Z",
-         "duration_s": 83,
-         "queue_s": 0,
-         "steps": []
-        },
-        {
-         "name": "Lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:34:41Z",
-         "completed_at": "2026-12-19T14:35:09Z",
-         "duration_s": 28,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Install ShellCheck, editorconfig-checker and actionlint",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Run echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Run npm run format:check",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 11,
-           "name": "Run npm run lint:spelling",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 12,
-           "name": "Run npm run lint:editorconfig",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Run npm run lint:shell",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 14,
-           "name": "Run npm run lint:md",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Run npm run lint:css",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 16,
-           "name": "Run npm run lint:package-json",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Run npm run lint:lockfiles",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Run npm run knip",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Run npm run lint:unused-css",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Run npm run lint:image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Run actionlint -color",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 40,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 41,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 42,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 43,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Type-aware lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T14:34:46Z",
-         "completed_at": "2026-12-19T14:35:15Z",
-         "duration_s": 29,
-         "queue_s": 10,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run npm run lint",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 9,
-           "name": "Run npm run typecheck",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 10,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "8a5081c20b491044b160640e5c9bbea6f52a6903"
       },
       {
        "id": 50497238058,
@@ -33496,34 +33686,9 @@
        "created_at": "2026-12-19T02:33:04Z",
        "duration_s": 122,
        "head_sha": "5292e5e4ed329093fb34ad22f01197fb7d89b33d"
-      },
-      {
-       "id": 50432003522,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T02:30:25Z",
-       "duration_s": 314,
-       "head_sha": "9155025cd1d3a6eaa79d028db4f746edff058134"
-      },
-      {
-       "id": 50431924348,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T02:29:41Z",
-       "duration_s": 301,
-       "head_sha": "f05bf479659f347b055a0e3cc2144b6ba6fce03e"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 64,
-       "successes": 51,
-       "failures": 10,
-       "reruns": 1,
-       "median_s": 48
-      },
       "2026-12-03": {
        "runs": 6,
        "successes": 6,
@@ -33637,8 +33802,8 @@
        "median_s": 51
       },
       "2026-12-21": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 3,
+       "successes": 3,
        "failures": 0,
        "reruns": 0,
        "median_s": 103
@@ -33647,6 +33812,524 @@
     },
     "push": {
      "recent": [
+      {
+       "id": 50893945605,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:39:15Z",
+       "duration_s": 123,
+       "head_sha": "da09cbb7f215b46094da08dcee901786e4e95e34",
+       "jobs": [
+        {
+         "name": "Lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:42Z",
+         "completed_at": "2026-12-21T20:40:20Z",
+         "duration_s": 38,
+         "queue_s": 26,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Install ShellCheck, editorconfig-checker and actionlint",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Run echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 10,
+           "name": "Run npm run format:check",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 11,
+           "name": "Run npm run lint:spelling",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 12,
+           "name": "Run npm run lint:editorconfig",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Run npm run lint:shell",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 14,
+           "name": "Run npm run lint:md",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 15,
+           "name": "Run npm run lint:css",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Run npm run lint:package-json",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Run npm run lint:lockfiles",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Run npm run knip",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 19,
+           "name": "Run npm run lint:unused-css",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 20,
+           "name": "Run npm run lint:image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Run actionlint -color",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 40,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 41,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 42,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 43,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Type-aware lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:48Z",
+         "completed_at": "2026-12-21T20:41:18Z",
+         "duration_s": 90,
+         "queue_s": 32,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Run npm run lint",
+           "conclusion": "success",
+           "duration_s": 62
+          },
+          {
+           "number": 9,
+           "name": "Run npm run typecheck",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 10,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 19,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50839523852,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:54:51Z",
+       "duration_s": 108,
+       "head_sha": "c06e28cf5c660354e681bca2052b14d6834834a6",
+       "jobs": [
+        {
+         "name": "Lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:54:58Z",
+         "completed_at": "2026-12-21T15:55:52Z",
+         "duration_s": 54,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Install ShellCheck, editorconfig-checker and actionlint",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Run echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Run npm run format:check",
+           "conclusion": "success",
+           "duration_s": 12
+          },
+          {
+           "number": 11,
+           "name": "Run npm run lint:spelling",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 12,
+           "name": "Run npm run lint:editorconfig",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 13,
+           "name": "Run npm run lint:shell",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 14,
+           "name": "Run npm run lint:md",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 15,
+           "name": "Run npm run lint:css",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 16,
+           "name": "Run npm run lint:package-json",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Run npm run lint:lockfiles",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 18,
+           "name": "Run npm run knip",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 19,
+           "name": "Run npm run lint:unused-css",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Run npm run lint:image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Run actionlint -color",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 40,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 41,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 42,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 43,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Type-aware lint",
+         "conclusion": "success",
+         "started_at": "2026-12-21T15:55:06Z",
+         "completed_at": "2026-12-21T15:56:39Z",
+         "duration_s": 93,
+         "queue_s": 15,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Run npm run lint",
+           "conclusion": "success",
+           "duration_s": 66
+          },
+          {
+           "number": 9,
+           "name": "Run npm run typecheck",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 10,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 19,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50591119789,
        "event": "push",
@@ -38652,285 +39335,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T04:54:37Z",
        "duration_s": 115,
-       "head_sha": "001608a705373aa9a62859176d283d819337549e",
-       "jobs": [
-        {
-         "name": "baseline-only / check",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:45Z",
-         "completed_at": "2026-12-19T04:54:48Z",
-         "duration_s": 3,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run check() {",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:55:01Z",
-         "completed_at": "2026-12-19T04:55:38Z",
-         "duration_s": 37,
-         "queue_s": 13,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Install ShellCheck, editorconfig-checker and actionlint",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Run echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Run npm run format:check",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 11,
-           "name": "Run npm run lint:spelling",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 12,
-           "name": "Run npm run lint:editorconfig",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Run npm run lint:shell",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 14,
-           "name": "Run npm run lint:md",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Run npm run lint:css",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 16,
-           "name": "Run npm run lint:package-json",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Run npm run lint:lockfiles",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Run npm run knip",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Run npm run lint:unused-css",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 20,
-           "name": "Run npm run lint:image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Run actionlint -color",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 40,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 41,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 42,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 43,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Type-aware lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:55:01Z",
-         "completed_at": "2026-12-19T04:56:31Z",
-         "duration_s": 90,
-         "queue_s": 13,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run npm run lint",
-           "conclusion": "success",
-           "duration_s": 71
-          },
-          {
-           "number": 9,
-           "name": "Run npm run typecheck",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 10,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "001608a705373aa9a62859176d283d819337549e"
       },
       {
        "id": 50445819679,
@@ -38939,285 +39344,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T04:54:20Z",
        "duration_s": 109,
-       "head_sha": "13f10e32cb4d840ee3144d6ade784134703de1a5",
-       "jobs": [
-        {
-         "name": "baseline-only / check",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:27Z",
-         "completed_at": "2026-12-19T04:54:29Z",
-         "duration_s": 2,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run check() {",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:35Z",
-         "completed_at": "2026-12-19T04:55:10Z",
-         "duration_s": 35,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Install ShellCheck, editorconfig-checker and actionlint",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Run echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Run npm run format:check",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 11,
-           "name": "Run npm run lint:spelling",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 12,
-           "name": "Run npm run lint:editorconfig",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Run npm run lint:shell",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 14,
-           "name": "Run npm run lint:md",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Run npm run lint:css",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 16,
-           "name": "Run npm run lint:package-json",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 17,
-           "name": "Run npm run lint:lockfiles",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Run npm run knip",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 19,
-           "name": "Run npm run lint:unused-css",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Run npm run lint:image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 21,
-           "name": "Run actionlint -color",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 40,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 41,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 42,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 43,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Type-aware lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:38Z",
-         "completed_at": "2026-12-19T04:56:09Z",
-         "duration_s": 91,
-         "queue_s": 9,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run npm run lint",
-           "conclusion": "success",
-           "duration_s": 65
-          },
-          {
-           "number": 9,
-           "name": "Run npm run typecheck",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 10,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 19,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "13f10e32cb4d840ee3144d6ade784134703de1a5"
       },
       {
        "id": 50445762285,
@@ -39380,34 +39507,9 @@
        "created_at": "2026-12-18T23:29:56Z",
        "duration_s": 141,
        "head_sha": "4d8801cf23763ae8658a470d8ca7193d20e4590b"
-      },
-      {
-       "id": 49687801898,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-16T00:54:17Z",
-       "duration_s": 114,
-       "head_sha": "4d09aceeeb6a70a97d11d238863beb2c98818578"
-      },
-      {
-       "id": 49677444038,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-15T23:49:04Z",
-       "duration_s": 110,
-       "head_sha": "6b33542747b2af77b4758848f6a96fa1dbdb14fc"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 32,
-       "successes": 28,
-       "failures": 4,
-       "reruns": 0,
-       "median_s": 98
-      },
       "2026-12-03": {
        "runs": 4,
        "successes": 4,
@@ -39519,6 +39621,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 112
+      },
+      "2026-12-21": {
+       "runs": 2,
+       "successes": 2,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 116
       }
      }
     }
@@ -48819,13 +48928,6 @@
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 5,
-       "successes": 5,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 202
-      },
       "2026-12-03": {
        "runs": 1,
        "successes": 1,
@@ -48921,6 +49023,15 @@
    "contexts": {
     "other": {
      "recent": [
+      {
+       "id": 50842519722,
+       "event": "schedule",
+       "conclusion": "failure",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T16:09:47Z",
+       "duration_s": 42,
+       "head_sha": "c06e28cf5c660354e681bca2052b14d6834834a6"
+      },
       {
        "id": 49448441521,
        "event": "schedule",
@@ -49035,6 +49146,13 @@
        "failures": 1,
        "reruns": 0,
        "median_s": null
+      },
+      "2026-12-21": {
+       "runs": 1,
+       "successes": 0,
+       "failures": 1,
+       "reruns": 0,
+       "median_s": null
       }
      }
     }
@@ -49047,6 +49165,24 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 50839905723,
+       "event": "pull_request",
+       "conclusion": "failure",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:56:46Z",
+       "duration_s": 71,
+       "head_sha": "013355f6978673f4c05a0de7427a9d76a70def4e"
+      },
+      {
+       "id": 50798442573,
+       "event": "pull_request",
+       "conclusion": "failure",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T12:15:30Z",
+       "duration_s": 70,
+       "head_sha": "47f7109b45b6c1f17e68d87acec06e650fa85aa5"
+      },
       {
        "id": 50705266755,
        "event": "pull_request",
@@ -56739,34 +56875,9 @@
        "created_at": "2026-12-19T02:33:04Z",
        "duration_s": 354,
        "head_sha": "5292e5e4ed329093fb34ad22f01197fb7d89b33d"
-      },
-      {
-       "id": 50432003444,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T02:30:25Z",
-       "duration_s": 340,
-       "head_sha": "9155025cd1d3a6eaa79d028db4f746edff058134"
-      },
-      {
-       "id": 50431924159,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-19T02:29:41Z",
-       "duration_s": 173,
-       "head_sha": "f05bf479659f347b055a0e3cc2144b6ba6fce03e"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 64,
-       "successes": 56,
-       "failures": 4,
-       "reruns": 0,
-       "median_s": 68
-      },
       "2026-12-03": {
        "runs": 6,
        "successes": 6,
@@ -56880,9 +56991,9 @@
        "median_s": 68
       },
       "2026-12-21": {
-       "runs": 1,
+       "runs": 3,
        "successes": 1,
-       "failures": 0,
+       "failures": 2,
        "reruns": 0,
        "median_s": 60
       }
@@ -56890,6 +57001,366 @@
     },
     "push": {
      "recent": [
+      {
+       "id": 50893945725,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T20:39:15Z",
+       "duration_s": 91,
+       "head_sha": "da09cbb7f215b46094da08dcee901786e4e95e34",
+       "jobs": [
+        {
+         "name": "wizard",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:32Z",
+         "completed_at": "2026-12-21T20:39:42Z",
+         "duration_s": 10,
+         "queue_s": 16,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run npm run build:wizard",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Pack the wizard",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "visual",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:40Z",
+         "completed_at": "2026-12-21T20:40:27Z",
+         "duration_s": 47,
+         "queue_s": 24,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Warm up Chrome",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 6,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Run npm run test:visual",
+           "conclusion": "success",
+           "duration_s": 30
+          },
+          {
+           "number": 9,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Redraw the baselines",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "tests",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:42Z",
+         "completed_at": "2026-12-21T20:40:45Z",
+         "duration_s": 63,
+         "queue_s": 26,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run npm run test:coverage",
+           "conclusion": "success",
+           "duration_s": 53
+          },
+          {
+           "number": 8,
+           "name": "Coverage summary",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 17,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "e2e / test",
+         "conclusion": "success",
+         "started_at": "2026-12-21T20:39:43Z",
+         "completed_at": "2026-12-21T20:40:28Z",
+         "duration_s": 45,
+         "queue_s": 27,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Warm up Chrome",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 6,
+           "name": "Run node scripts/e2e-package.ts",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 8,
+           "name": "Run npm run build",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 9,
+           "name": "Run npm run test:e2e",
+           "conclusion": "success",
+           "duration_s": 28
+          },
+          {
+           "number": 10,
+           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 19,
+           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50839523718,
+       "event": "push",
+       "conclusion": "failure",
+       "run_attempt": 1,
+       "created_at": "2026-12-21T15:54:51Z",
+       "duration_s": 69,
+       "head_sha": "c06e28cf5c660354e681bca2052b14d6834834a6"
+      },
       {
        "id": 50591119786,
        "event": "push",
@@ -63930,377 +64401,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T04:54:20Z",
        "duration_s": 72,
-       "head_sha": "13f10e32cb4d840ee3144d6ade784134703de1a5",
-       "jobs": [
-        {
-         "name": "baseline-only / check",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:26Z",
-         "completed_at": "2026-12-19T04:54:30Z",
-         "duration_s": 4,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run check() {",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "e2e / test",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:26Z",
-         "completed_at": "2026-12-19T04:55:01Z",
-         "duration_s": 35,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Warm up Chrome",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 6,
-           "name": "Run node scripts/e2e-package.ts",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run npm run build",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 9,
-           "name": "Run npm run test:e2e",
-           "conclusion": "success",
-           "duration_s": 23
-          },
-          {
-           "number": 10,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 19,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "visual",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:27Z",
-         "completed_at": "2026-12-19T04:55:07Z",
-         "duration_s": 40,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Warm up Chrome",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 6,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Run npm run test:visual",
-           "conclusion": "success",
-           "duration_s": 29
-          },
-          {
-           "number": 9,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Redraw the baselines",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 22,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 23,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 1
-          }
-         ]
-        },
-        {
-         "name": "tests",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:36Z",
-         "completed_at": "2026-12-19T04:55:31Z",
-         "duration_s": 55,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run npm run test:coverage",
-           "conclusion": "success",
-           "duration_s": 41
-          },
-          {
-           "number": 8,
-           "name": "Coverage summary",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 17,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "wizard",
-         "conclusion": "success",
-         "started_at": "2026-12-19T04:54:36Z",
-         "completed_at": "2026-12-19T04:54:48Z",
-         "duration_s": 12,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 4,
-           "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Run npm run build:wizard",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Pack the wizard",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 1
-          }
-         ]
-        }
-       ]
+       "head_sha": "13f10e32cb4d840ee3144d6ade784134703de1a5"
       },
       {
        "id": 50445762301,
@@ -64463,34 +64564,9 @@
        "created_at": "2026-12-18T23:29:56Z",
        "duration_s": 83,
        "head_sha": "4d8801cf23763ae8658a470d8ca7193d20e4590b"
-      },
-      {
-       "id": 49687801881,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-16T00:54:17Z",
-       "duration_s": 63,
-       "head_sha": "4d09aceeeb6a70a97d11d238863beb2c98818578"
-      },
-      {
-       "id": 49677444051,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-15T23:49:04Z",
-       "duration_s": 55,
-       "head_sha": "6b33542747b2af77b4758848f6a96fa1dbdb14fc"
       }
      ],
      "daily": {
-      "2026-12-01": {
-       "runs": 32,
-       "successes": 32,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 70
-      },
       "2026-12-03": {
        "runs": 4,
        "successes": 4,
@@ -64602,6 +64678,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 69
+      },
+      "2026-12-21": {
+       "runs": 2,
+       "successes": 1,
+       "failures": 1,
+       "reruns": 0,
+       "median_s": 91
       }
      }
     }

@@ -1,48 +1,48 @@
 # CI timings: nvorkinn/github-dashboard
 
-Collected 2026-12-21T03:25:27Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-22T03:23:14Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Preview | `.github/workflows/preview.yml` | ci | pull_request | 87 | 0 | 0.4 | 0.7 | +22% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 49 | 2 | 0.2 | 0.4 | +115% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 49 | 3 | 0.5 | 0.6 | +27% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 37 | 0 | 0.2 | 0.3 | +46% |
-| Preview | `.github/workflows/preview.yml` | ci | push | 37 | 0 | 0.5 | 0.6 | +0% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 37 | 0 | 0.5 | 0.7 | +3% |
-| Release | `.github/workflows/release.yml` | release | other | 16 | 0 | 1.1 | 1.6 | +58% |
-| Release | `.github/workflows/release.yml` | release | push | 16 | 0 | 1.1 | 1.6 | too few runs |
+| Preview | `.github/workflows/preview.yml` | ci | pull_request | 82 | 0 | 0.4 | 0.7 | +41% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 47 | 2 | 0.2 | 0.4 | +108% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 47 | 3 | 0.6 | 0.6 | +27% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 34 | 0 | 0.2 | 0.3 | +116% |
+| Preview | `.github/workflows/preview.yml` | ci | push | 34 | 0 | 0.5 | 0.6 | +32% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 34 | 0 | 0.5 | 0.7 | +44% |
+| Release | `.github/workflows/release.yml` | release | other | 14 | 0 | 1.1 | 1.6 | +53% |
+| Release | `.github/workflows/release.yml` | release | push | 12 | 0 | 1.1 | 1.6 | too few runs |
 
-## Daily trend (oldest first, 2026-12-01 to 2026-12-21)
+## Daily trend (oldest first, 2026-12-02 to 2026-12-22)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Preview (pull_request)
-  - median: 0.1 0.3 0.3 0.5 0.2 0.3 0.3 0.3 . . 0.3 0.5 0.4 0.5 0.3 0.3 . . 0.5 . 0.6
-  - failed: 0 0 0 0 0 0 0 0 . . 0 0 0 0 0 0 . . 0 . 0
+  - median: 0.3 0.3 0.5 0.2 0.3 0.3 0.3 . . 0.3 0.5 0.4 0.5 0.3 0.3 . . 0.5 . 0.6 .
+  - failed: 0 0 0 0 0 0 0 . . 0 0 0 0 0 0 . . 0 . 0 .
 - Lint (pull_request)
-  - median: 0.2 - 0.2 0.2 0.2 0.2 0.2 0.2 . . 0.2 0.2 0.2 0.2 0.2 0.2 . . 0.5 . 0.4
-  - failed: 0 1 0 1 0 0 0 0 . . 0 0 0 0 0 0 . . 0 . 0
+  - median: - 0.2 0.2 0.2 0.2 0.2 0.2 . . 0.2 0.2 0.2 0.2 0.2 0.2 . . 0.5 . 0.4 .
+  - failed: 1 0 1 0 0 0 0 . . 0 0 0 0 0 0 . . 0 . 0 .
 - Tests (pull_request)
-  - median: 0.7 0.6 0.6 0.5 0.5 0.5 0.5 0.6 . . 0.6 0.5 0.5 0.5 0.6 0.5 . . 0.6 . 0.8
-  - failed: 0 0 0 2 0 0 0 0 . . 0 0 1 0 0 0 . . 0 . 0
+  - median: 0.6 0.6 0.5 0.5 0.5 0.5 0.6 . . 0.6 0.5 0.5 0.5 0.6 0.5 . . 0.6 . 0.7 .
+  - failed: 0 0 2 0 0 0 0 . . 0 0 1 0 0 0 . . 0 . 0 .
 - Lint (push)
-  - median: 0.2 . 0.2 0.2 0.2 0.2 0.3 0.2 . . 0.2 0.3 0.2 . 0.2 0.2 . . 0.3 . .
-  - failed: 0 . 0 0 0 0 0 0 . . 0 0 0 . 0 0 . . 0 . .
+  - median: . 0.2 0.2 0.2 0.2 0.3 0.2 . . 0.2 0.3 0.2 . 0.2 0.2 . . 0.3 . 0.5 .
+  - failed: . 0 0 0 0 0 0 . . 0 0 0 . 0 0 . . 0 . 0 .
 - Preview (push)
-  - median: 0.5 . 0.5 0.5 0.5 0.4 0.5 0.5 . . 0.5 0.4 0.4 . 0.5 0.5 . . 0.5 . .
-  - failed: 0 . 0 0 0 0 0 0 . . 0 0 0 . 0 0 . . 0 . .
+  - median: . 0.5 0.5 0.5 0.4 0.5 0.5 . . 0.5 0.4 0.4 . 0.5 0.5 . . 0.5 . 0.6 .
+  - failed: . 0 0 0 0 0 0 . . 0 0 0 . 0 0 . . 0 . 0 .
 - Tests (push)
-  - median: 0.5 . 0.7 0.5 0.6 0.4 0.4 0.5 . . 0.7 0.5 0.5 . 0.7 0.4 . . 0.6 . .
-  - failed: 0 . 0 0 0 0 0 0 . . 0 0 0 . 0 0 . . 0 . .
+  - median: . 0.7 0.5 0.6 0.4 0.4 0.5 . . 0.7 0.5 0.5 . 0.7 0.4 . . 0.6 . 0.8 .
+  - failed: . 0 0 0 0 0 0 . . 0 0 0 . 0 0 . . 0 . 0 .
 - Release (other)
-  - median: 1.3 . 1.2 1.1 1.2 . 1.1 1.1 . . . 1.2 1.0 . 3.2 . . . 1.7 . .
-  - failed: 0 . 0 0 0 . 0 0 . . . 0 0 . 0 . . . 0 . .
+  - median: . 1.2 1.1 1.2 . 1.1 1.1 . . . 1.2 1.0 . 3.2 . . . 1.7 . . .
+  - failed: . 0 0 0 . 0 0 . . . 0 0 . 0 . . . 0 . . .
 - Release (push)
-  - median: 1.2 . 1.0 1.0 1.3 . . . . . . . . . . . . . . . .
-  - failed: 0 . 0 0 0 . . . . . . . . . . . . . . . .
+  - median: . 1.0 1.0 1.3 . . . . . . . . . . . . . . . . .
+  - failed: . 0 0 0 . . . . . . . . . . . . . . . . .
 
 ## Jobs (sampled runs with job detail)
 
@@ -70,7 +70,7 @@ Slowest steps of build: Run npm ci 0.1 (p90 0.1).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 8 | 0.5 | 0.6 | 0 |
+| Global PR Status | 9 | 0.5 | 0.6 | 0 |
 | test | 20 | 0.5 | 0.6 | 2 |
 | image | 20 | 0.3 | 0.4 | 2 |
 | check | 20 | 0.2 | 0.3 | 2 |
@@ -94,8 +94,6 @@ Slowest steps of image: Build 0.2 (p90 0.3).
 | build | 20 | 0.2 | 0.4 | 2 |
 | deploy | 20 | 0.1 | 0.1 | 2 |
 | remove | 20 | 0.0 | 0.0 | 0 |
-
-Slowest steps of build: Run npm ci 0.1 (p90 0.1).
 
 ### Tests (push, 20 successful runs)
 
