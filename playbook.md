@@ -176,6 +176,11 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   `{}`). countdown and countdown-server cap per service (10m x3, 2 lines per service); home-stack and media-stack set
   nothing and server-config's daemon.json has no `log-opts`. Daemon `log-opts` values must be strings (`max-file: 3`
   as a number fails `dockerd --validate`) and reach only containers created after the change.
+- **Same image, new tag: compose still recreates.** The service's config hash includes the `image:` string, so a
+  per-commit tag restarts the container even when the digest is unchanged; the same `repo@sha256:` twice leaves it
+  `Running` (reproduced, compose 5.1.3). devi: Jib is reproducible, 33/58 deploys restarted the server (~5 s) for an
+  identical image. Compare `packages/container/<name>/versions` tags per digest with the deploy count; resolve the
+  digest in the deploy step (`docker buildx imagetools inspect <img>:<sha> --format '{{.Manifest.Digest}}'`).
 - **Pruning digest-pinned images.** Images pulled as `repo:tag@sha256:...` list with tag `<none>` but are not
   dangling (reproduced, Docker 29), so `docker image prune -f` frees nothing; it takes `-a` (countdown-server).
 - **Deploy failures on a shared Docker host.** Image cleanup at the end of one deploy (countdown's `image rm` and
