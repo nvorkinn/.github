@@ -48,8 +48,9 @@ CI (`.github/workflows/`):
   on test Pis, fed by `image.yml`. Every Pi installs nightly (04:30 + up to 10 min) with a 20 s restart countdown;
   install test is version equality. Release and Promote share concurrency group `release`.
   Rollback: dispatch `release.yml` with an older tag (beta tag re-points `beta`, stable tag marks it latest); beta
-  path used once (12-08, 21 s), stable never. Promote refuses a beta whose stable tag exists, so a run that fails after
-  `publish` made the tag needs the tag removed by hand.
+  path used once (12-08, 21 s), stable never; both only move pointers. A beta no longer re-marks latest when latest is
+  stable (1c9bbdbb). A Promote that failed before the release was out leaves tag + draft and a re-run finishes them;
+  after it, the tag is refused. Promote's check refuses a beta whose workflows differ from main's (403 otherwise).
 - Signing key from OpenBao via GitHub OIDC (since 2026-12-01; fetch 1-2 s); the summary's "Vaultwarden" row is the old
   step name. Since b634a2a4/2b498caa the jobs that run `image/build.sh` (Release's bundle, Promote) also hold
   `contents: write`, on purpose: passing the 1.1 GB bundle as artifacts took up to 4 min. GH_TOKEN goes only to gh
@@ -93,6 +94,8 @@ CI (`.github/workflows/`):
   gates (SECURITY.md, README); merge-to-beta-tag lag 21-83 s for 3 of 5 tags on 12-08.
 - Minimum beta age before Promote (2026-12-08): one-off logic, and would block hotfixes; how long a beta soaks is
   Nikolai's call (12-08 promotions came 17-97 s after the beta).
+- Reuse main's `image.yml` bundle for the beta (2026-12-23): impossible, the tag is baked into the manifest and
+  config.json and the check build is signed with a throwaway cert (bundle.yml:171-176, build.sh:329-361).
 - Shard the unit tests (2026-12-03, kept 2026-12-07): ~15-20 s off a ~70 s path at the cost of a second job's setup and
   merged coverage reports.
 
@@ -103,12 +106,11 @@ CI (`.github/workflows/`):
   misses among the latest three. baseline-only skipped 12/234 PR runs since 12-08, all before label accept (12-12),
   0/97 after, yet delays `tests` start (p50 18 s vs 7 s). Flakes: PersonSwitcher fixed 55d0b42b (unproven),
   sonos-listener timeout once on main 12-19 (cause unknown). See the tests-and-checks issue.
-- releases-and-deployment, 2026-12-16: 38 betas, 28 promotions since 12-08 (betas p50 3.4 min; dispatch to stable
-  latest p50 1.7 min; commit to stable p50 12.8 min, n=28). Every successful Promote tagged main's HEAD; the one that
-  promoted an 11.7 h-old beta (12-10, run 48601692892) got HTTP 403 creating the stable tag, 3 attempts, with 5 workflow
-  files changed on main since (hypothesis: GITHUB_TOKEN can't create a ref whose workflows differ from main). Beta
-  push still re-marks the newest stable latest (release.yml:176-181); no rollback run yet. Promote comments fixed.
-  Release 12-13 attempt 1: OpenBao role still bound to the old repo name, re-run ok. See issue #838.
+- releases-and-deployment, 2026-12-23: since 12-19, 14 betas all green, Promote 13/14; merge to Promote end p50 624 s
+  (n=13), mostly scripted (tag p50 33 s after merge, dispatch p50 18 s after the beta). The one failure (12-20, run 50586496097)
+  was a 403 again: #1036 changed workflows 4 s after the new pre-check passed, 112 s before the tag POST. Base layer
+  rebuilt by both Release and image.yml on 2/14 tags (~90 s, nobody waits). Two 250-290 s upload stalls on 12-22, no
+  errors. See the releases-and-deployment issue.
 - structure-and-build-tooling, 2026-12-05: layout settled since the 11-27 restructure; Renovate and Node pins match the
   estate. README local setup omits the submodule init (fresh-clone build fails, reproduced); 42 of 347 cspell words
   unused, so the weekly Stale words run (failed 11-30) fails again until pruned; Audit passes `moderate` on today's

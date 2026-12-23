@@ -160,15 +160,15 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   migration library (Alembic 1.20.1 raises `CommandError: Can't locate revision`); check backup rotation that runs
   before it (countdown-server's deleted the only pre-migration copy).
   Also look for steps that "repair" GitHub's latest release by re-marking the newest stable one: they silently undo a
-  rollback that marked an older release latest (the-max-mix `release.yml` on every beta tag push).
+  rollback that marked an older release latest (the-max-mix `release.yml` did on every beta push until 1c9bbdbb).
 - **What is waiting for a hand release?** In tag-only repos, `compare/<latest tag>...main` lists unreleased files;
   diff `package.json` `dependencies` (not dev) to see whether anything users run is waiting (github-dashboard 12-19:
   two runtime patch bumps, 3 d). A slow push step with every layer CACHED is the registry: grep `pushing layers <s>`.
-- **Tags made with GITHUB_TOKEN on an older commit.** Compare each workflow-made tag's commit with the run's
-  `head_sha`: the-max-mix's Promote succeeded 28/28 at main's HEAD and got `Resource not accessible by integration
-  (HTTP 403)` from `POST git/refs` 3/3 on a beta 11 commits behind, with 5 workflow files changed (hypothesis:
-  GITHUB_TOKEN can't create a ref whose workflows differ from the default branch's). Matters wherever a release tags a
-  soaked or older commit.
+- **Tags made with GITHUB_TOKEN on an older commit.** `POST git/refs` with GITHUB_TOKEN got `Resource not accessible
+  by integration (HTTP 403)` in the-max-mix's Promote twice, both times when main's workflow files differed from the
+  tagged commit's: a beta 11 commits behind (12-10), and a merge changing 4 workflows that landed mid-run (12-20, 112 s
+  between a job-start check and the POST). A check at job start doesn't cover a merge during the run: create the ref
+  right after the check. Matters wherever a release tags a soaked or older commit.
 - **Is the release build the tested one?** Download the push run's artifact for the tagged commit (`gh run download`)
   and the release assets, then `cmp -l`: countdown-esp32's differ only by the `__DATE__`/`__TIME__` string and the
   hashes over it (69 bytes), so the rebuild is equivalent and promoting the artifact buys only minutes.
