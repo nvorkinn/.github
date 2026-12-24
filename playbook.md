@@ -61,7 +61,11 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Narrow schedules on quiet repos.** Renovate opens PRs only when a run falls inside the schedule window.
   nrk-fetcher's `schedule:weekly` (Mon 0-3) gave 0 PRs in 3 Mondays (12-07..12-21) with a grouped update "Awaiting
   Schedule" on the Dashboard throughout, while daily-schedule siblings got PRs at 00:01-03:41 (cause hypothesis: the
-  hosted app runs quiet repos rarely). Keep the preset's daily schedule; check the Dashboard's Awaiting Schedule age.
+  hosted app runs quiet repos rarely). Keep the preset's daily schedule; check the Dashboard's Awaiting Schedule age, and that a repo's
+  recorded reason for a narrower one still holds (devi's "limit macOS runs" lapsed when iOS went manual-only).
+- **CLAUDE.md holds agent-only notes; commands live in the README.** the-max-mix and countdown-server open with
+  "Notes for coding agents" and point at READMEs. devi's CLAUDE.md repeats the README's module and command lists:
+  9 of the 10 PRs that touched it also edited the README (12-20..23). Check co-edits before keeping two copies.
 - **After a repo transfer, check Renovate still runs.** server-config and the-max-mix (moved to nvor-labs 12-13) had
   no Renovate PR or Dashboard edit after 12-13 ~00:50, while the other nvor-labs repos got Monday's PRs. Compare the
   Dashboard's last edit (GraphQL `userContentEdits`) with siblings'; the Dashboard's Mend link names the old owner.

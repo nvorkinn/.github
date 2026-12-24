@@ -7,7 +7,8 @@ Memory for the estate reviewer, not documentation. Keep it short; replace stale 
 Kotlin Multiplatform: Ktor server (`:server`, image by Jib, Deploy on push to main), Compose app (`:app:shared`,
 Android, iOS), shared `:core`. Public, nvor-labs, Global PR Status (`create_global_pr_status.yml` + `all-checks.yml`).
 `ci.yml` has a `changes` job (dorny/paths-filter) feeding reusable `ci-server.yml`, `ci-android.yml`, `ci-ios.yml`;
-iOS waits for both Linux jobs and runs on push to main only (macos-26, device framework link ~4-7 min). Gradle via
+iOS (macos-26) runs only on workflow_dispatch since #47 (12-22); none dispatched by 12-24. `ci-lint.yml` (actionlint, zizmor,
+check-compose, spotless+detekt) runs inside CI. Build settings shared through `build-logic/` (#37); lefthook pre-commit. Gradle via
 setup-gradle (writes caches on main only); `GRADLE_CACHE_ENCRYPTION_KEY` passed to every job since #34 (12-22).
 Deploy (`deploy.yml`, push to main, not gated on CI): Jib image tagged by commit SHA -> ghcr, deploy over SSH Docker
 context via Tailscale, secrets from OpenBao by OIDC (`secrets-map.json`), `compose up --wait`; Trivy scan off the path.
@@ -19,7 +20,9 @@ debug builds, installed by hand. Repo was created 12-20; 36 PRs in the first thr
 - 2026-12-21 iOS off pull requests (#16): too much overhead; PR check went from median ~9.4 min to 1-3 min.
 - 2026-12-21 AGP held below 9.5.0 (#25, renovate.json `allowedVersions`): IntelliJ can't sync 9.5. Not a CI reason;
   AGP 9.5.3 built iOS green on main 3 times.
-- Renovate weekly (Mon before 6am London) "to limit macOS CI runs" (renovate.json description).
+- Renovate weekly (Mon before 6am London) "to limit macOS CI runs" (renovate.json description). Reason void since
+  #47: Renovate PRs no longer reach macOS.
+- 2026-12-22 iOS only by hand (#47): "iOS breakage won't show until someone does that".
 
 ## Rejected ideas
 
@@ -28,6 +31,11 @@ debug builds, installed by hand. Repo was created 12-20; 36 PRs in the first thr
   a macOS runner, so a gated Renovate PR would stall. Re-raise only if a Renovate merge breaks iOS on main.
 
 ## Recent findings
+
+- **structure-and-build-tooling** (2026-12-24): README still opens with the KMP template (missing jvmMain) and repeats
+  CLAUDE.md's commands (9/10 CLAUDE.md PRs also edited README). 1bb93d7 compiles for the iOS simulator on Linux (1m50
+  cold); unused shared deps + empty proguard removed still build iOS sim and Android debug/release. docs/superpowers:
+  9 unreferenced plan/spec files for shipped features. See #19.
 
 - **releases-and-deployment** (2026-12-23): merge -> running median 2.2 min (Deploy, 40 sampled). 4/58 runs failed
   first time (1 initial setup, 2 OpenBao policy missing a new secret, 1 Gradle "Binary store" flake); all re-run by
