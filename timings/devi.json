@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/devi",
- "collected_at": "2026-12-23T03:23:36Z",
+ "collected_at": "2026-12-24T03:23:47Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/ci-android.yml": {
@@ -1445,6 +1445,519 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 51328285165,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T12:07:36Z",
+       "duration_s": 86,
+       "head_sha": "3ca92561924eee94d19269fcd5c401100b818042",
+       "jobs": [
+        {
+         "name": "changes",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:07:42Z",
+         "completed_at": "2026-12-23T12:07:45Z",
+         "duration_s": 3,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint / lint",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:07:43Z",
+         "completed_at": "2026-12-23T12:09:02Z",
+         "duration_s": 79,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Lint the workflows",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Audit the workflows",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 6,
+           "name": "Check the compose file",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 8,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 9,
+           "name": "Check formatting and run detekt",
+           "conclusion": "success",
+           "duration_s": 25
+          },
+          {
+           "number": 10,
+           "name": "Upload the detekt core findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 11,
+           "name": "Upload the detekt app-shared findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 12,
+           "name": "Upload the detekt app-android findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 13,
+           "name": "Upload the detekt server findings",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 19,
+           "name": "Post Upload the detekt server findings",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 20,
+           "name": "Post Upload the detekt app-android findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Post Upload the detekt app-shared findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 22,
+           "name": "Post Upload the detekt core findings",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 23,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Post Audit the workflows",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 26,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 27,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:07:44Z",
+         "completed_at": "2026-12-23T12:09:16Z",
+         "duration_s": 92,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "android",
+         "conclusion": "skipped",
+         "started_at": "2026-12-23T12:07:45Z",
+         "completed_at": "2026-12-23T12:07:45Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "server / server",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:07:51Z",
+         "completed_at": "2026-12-23T12:08:57Z",
+         "duration_s": 66,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 5,
+           "name": "Test and assemble",
+           "conclusion": "success",
+           "duration_s": 39
+          },
+          {
+           "number": 6,
+           "name": "Measure coverage",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 7,
+           "name": "Upload the coverage reports",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Report test results",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Upload test results",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "ios",
+         "conclusion": "skipped",
+         "started_at": "2026-12-23T12:08:57Z",
+         "completed_at": "2026-12-23T12:08:57Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
+      {
+       "id": 51318826095,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T11:16:57Z",
+       "duration_s": 68,
+       "head_sha": "5b460ab200aba89be681f772f84250a53342b6b7",
+       "jobs": [
+        {
+         "name": "lint / lint",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:17:02Z",
+         "completed_at": "2026-12-23T11:18:05Z",
+         "duration_s": 63,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 4,
+           "name": "Lint the workflows",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 5,
+           "name": "Audit the workflows",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 6,
+           "name": "Check the compose file",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 8,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 9,
+           "name": "Check formatting and run detekt",
+           "conclusion": "success",
+           "duration_s": 12
+          },
+          {
+           "number": 10,
+           "name": "Upload the detekt core findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 11,
+           "name": "Upload the detekt app-shared findings",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 12,
+           "name": "Upload the detekt app-android findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 13,
+           "name": "Upload the detekt server findings",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 19,
+           "name": "Post Upload the detekt server findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Upload the detekt app-android findings",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Post Upload the detekt app-shared findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 22,
+           "name": "Post Upload the detekt core findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Post Audit the workflows",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 26,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 27,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:17:04Z",
+         "completed_at": "2026-12-23T11:18:18Z",
+         "duration_s": 74,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "changes",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:17:04Z",
+         "completed_at": "2026-12-23T11:17:07Z",
+         "duration_s": 3,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "android",
+         "conclusion": "skipped",
+         "started_at": "2026-12-23T11:17:08Z",
+         "completed_at": "2026-12-23T11:17:07Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "ios",
+         "conclusion": "skipped",
+         "started_at": "2026-12-23T11:17:08Z",
+         "completed_at": "2026-12-23T11:17:07Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "server",
+         "conclusion": "skipped",
+         "started_at": "2026-12-23T11:17:08Z",
+         "completed_at": "2026-12-23T11:17:07Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
       {
        "id": 51224083641,
        "event": "pull_request",
@@ -9152,485 +9665,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-22T14:21:18Z",
        "duration_s": 172,
-       "head_sha": "0a27e550255d46829c0e060f4287de0066a94332",
-       "jobs": [
-        {
-         "name": "changes",
-         "conclusion": "success",
-         "started_at": "2026-12-22T14:21:25Z",
-         "completed_at": "2026-12-22T14:21:29Z",
-         "duration_s": 4,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-22T14:21:27Z",
-         "completed_at": "2026-12-22T14:24:25Z",
-         "duration_s": 178,
-         "queue_s": 0,
-         "steps": []
-        },
-        {
-         "name": "server / server",
-         "conclusion": "success",
-         "started_at": "2026-12-22T14:21:35Z",
-         "completed_at": "2026-12-22T14:24:10Z",
-         "duration_s": 155,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Test and assemble",
-           "conclusion": "success",
-           "duration_s": 128
-          },
-          {
-           "number": 6,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 7,
-           "name": "Upload the coverage reports",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Report test results",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Upload test results",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "android / build-and-lint",
-         "conclusion": "success",
-         "started_at": "2026-12-22T14:21:37Z",
-         "completed_at": "2026-12-22T14:23:58Z",
-         "duration_s": 141,
-         "queue_s": 8,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 5,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 6,
-           "name": "Assemble and lint",
-           "conclusion": "success",
-           "duration_s": 102
-          },
-          {
-           "number": 7,
-           "name": "Upload the Android lint findings",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 8,
-           "name": "Upload the lint reports",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Post Upload the Android lint findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 14,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "android / test",
-         "conclusion": "success",
-         "started_at": "2026-12-22T14:21:40Z",
-         "completed_at": "2026-12-22T14:24:05Z",
-         "duration_s": 145,
-         "queue_s": 11,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 6,
-           "name": "Compute the Robolectric cache key",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Cache Robolectric JARs",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 8,
-           "name": "Run the tests",
-           "conclusion": "success",
-           "duration_s": 99
-          },
-          {
-           "number": 9,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 10,
-           "name": "Upload the coverage reports",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 11,
-           "name": "Report test results",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Upload the test reports",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Post Cache Robolectric JARs",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 22,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 23,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint / lint",
-         "conclusion": "success",
-         "started_at": "2026-12-22T14:21:41Z",
-         "completed_at": "2026-12-22T14:23:13Z",
-         "duration_s": 92,
-         "queue_s": 23,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 2,
-           "name": "Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 3,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 4,
-           "name": "Lint the workflows",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Audit the workflows",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 6,
-           "name": "Check the compose file",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 7,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 8,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 9,
-           "name": "Check formatting and run detekt",
-           "conclusion": "success",
-           "duration_s": 25
-          },
-          {
-           "number": 10,
-           "name": "Upload the detekt core findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 11,
-           "name": "Upload the detekt app-shared findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 12,
-           "name": "Upload the detekt app-android findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 13,
-           "name": "Upload the detekt server findings",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 19,
-           "name": "Post Upload the detekt server findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Upload the detekt app-android findings",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 21,
-           "name": "Post Upload the detekt app-shared findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 22,
-           "name": "Post Upload the detekt core findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 23,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 25,
-           "name": "Post Audit the workflows",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 26,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 27,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "ios",
-         "conclusion": "skipped",
-         "started_at": "2026-12-22T14:24:10Z",
-         "completed_at": "2026-12-22T14:24:10Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "0a27e550255d46829c0e060f4287de0066a94332"
       },
       {
        "id": 51065369551,
@@ -9639,485 +9674,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-22T13:08:08Z",
        "duration_s": 214,
-       "head_sha": "191a65476ae23148ddc7c0b387fbfca9645a9262",
-       "jobs": [
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-22T13:08:16Z",
-         "completed_at": "2026-12-22T13:11:59Z",
-         "duration_s": 223,
-         "queue_s": 0,
-         "steps": []
-        },
-        {
-         "name": "changes",
-         "conclusion": "success",
-         "started_at": "2026-12-22T13:08:16Z",
-         "completed_at": "2026-12-22T13:08:19Z",
-         "duration_s": 3,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "android / test",
-         "conclusion": "success",
-         "started_at": "2026-12-22T13:08:26Z",
-         "completed_at": "2026-12-22T13:11:16Z",
-         "duration_s": 170,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 5,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 6,
-           "name": "Compute the Robolectric cache key",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Cache Robolectric JARs",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Run the tests",
-           "conclusion": "success",
-           "duration_s": 135
-          },
-          {
-           "number": 9,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 10,
-           "name": "Upload the coverage reports",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 11,
-           "name": "Report test results",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Upload the test reports",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Post Cache Robolectric JARs",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 22,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 23,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "server / server",
-         "conclusion": "success",
-         "started_at": "2026-12-22T13:08:26Z",
-         "completed_at": "2026-12-22T13:11:21Z",
-         "duration_s": 175,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Test and assemble",
-           "conclusion": "success",
-           "duration_s": 150
-          },
-          {
-           "number": 6,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 7,
-           "name": "Upload the coverage reports",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 8,
-           "name": "Report test results",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Upload test results",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 17,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint / lint",
-         "conclusion": "success",
-         "started_at": "2026-12-22T13:08:27Z",
-         "completed_at": "2026-12-22T13:10:07Z",
-         "duration_s": 100,
-         "queue_s": 18,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Lint the workflows",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 5,
-           "name": "Audit the workflows",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 6,
-           "name": "Check the compose file",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 8,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 9,
-           "name": "Check formatting and run detekt",
-           "conclusion": "success",
-           "duration_s": 35
-          },
-          {
-           "number": 10,
-           "name": "Upload the detekt core findings",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 11,
-           "name": "Upload the detekt app-shared findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 12,
-           "name": "Upload the detekt app-android findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 13,
-           "name": "Upload the detekt server findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 19,
-           "name": "Post Upload the detekt server findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Upload the detekt app-android findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Post Upload the detekt app-shared findings",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 22,
-           "name": "Post Upload the detekt core findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 23,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Post Audit the workflows",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 26,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 27,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "android / build-and-lint",
-         "conclusion": "success",
-         "started_at": "2026-12-22T13:08:35Z",
-         "completed_at": "2026-12-22T13:11:41Z",
-         "duration_s": 186,
-         "queue_s": 16,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 6,
-           "name": "Assemble and lint",
-           "conclusion": "success",
-           "duration_s": 151
-          },
-          {
-           "number": 7,
-           "name": "Upload the Android lint findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 8,
-           "name": "Upload the lint reports",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Post Upload the Android lint findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 14,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "ios",
-         "conclusion": "skipped",
-         "started_at": "2026-12-22T13:11:41Z",
-         "completed_at": "2026-12-22T13:11:41Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "191a65476ae23148ddc7c0b387fbfca9645a9262"
       },
       {
        "id": 51064098946,
@@ -10253,24 +9810,6 @@
        "created_at": "2026-12-22T09:55:08Z",
        "duration_s": 231,
        "head_sha": "ea2ff27619ffb51d9697afac3acbf14f6f189be3"
-      },
-      {
-       "id": 51023761254,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-22T09:35:28Z",
-       "duration_s": 214,
-       "head_sha": "7340c11b807c93faee93aa3bfca1ab4c1b010f5f"
-      },
-      {
-       "id": 51017545578,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-22T09:03:57Z",
-       "duration_s": 222,
-       "head_sha": "159c1613b66a5c952e01e1d08a81561940e926d8"
       }
      ],
      "daily": {
@@ -10296,16 +9835,972 @@
        "median_s": 199
       },
       "2026-12-23": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 3,
+       "successes": 3,
        "failures": 0,
        "reruns": 0,
-       "median_s": 187
+       "median_s": 86
       }
      }
     },
     "push": {
      "recent": [
+      {
+       "id": 51329402212,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T12:13:29Z",
+       "duration_s": 98,
+       "head_sha": "1bb93d707ba0d9b0e48162c04d7c3634b77b8592",
+       "jobs": [
+        {
+         "name": "changes",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:13:36Z",
+         "completed_at": "2026-12-23T12:13:40Z",
+         "duration_s": 4,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint / lint",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:13:37Z",
+         "completed_at": "2026-12-23T12:15:00Z",
+         "duration_s": 83,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Lint the workflows",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Audit the workflows",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 6,
+           "name": "Check the compose file",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 8,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 9,
+           "name": "Check formatting and run detekt",
+           "conclusion": "success",
+           "duration_s": 23
+          },
+          {
+           "number": 10,
+           "name": "Upload the detekt core findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 11,
+           "name": "Upload the detekt app-shared findings",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 12,
+           "name": "Upload the detekt app-android findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 13,
+           "name": "Upload the detekt server findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 19,
+           "name": "Post Upload the detekt server findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Upload the detekt app-android findings",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Post Upload the detekt app-shared findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 22,
+           "name": "Post Upload the detekt core findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Post Audit the workflows",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 26,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 27,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "server / server",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:13:46Z",
+         "completed_at": "2026-12-23T12:14:52Z",
+         "duration_s": 66,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 5,
+           "name": "Test and assemble",
+           "conclusion": "success",
+           "duration_s": 36
+          },
+          {
+           "number": 6,
+           "name": "Measure coverage",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 7,
+           "name": "Upload the coverage reports",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 8,
+           "name": "Report test results",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Upload test results",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 17,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "android / test",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:13:47Z",
+         "completed_at": "2026-12-23T12:14:57Z",
+         "duration_s": 70,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 4,
+           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 5,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 6,
+           "name": "Compute the Robolectric cache key",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Cache Robolectric JARs",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Run the tests",
+           "conclusion": "success",
+           "duration_s": 23
+          },
+          {
+           "number": 9,
+           "name": "Measure coverage",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 10,
+           "name": "Upload the coverage reports",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Report test results",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Upload the test reports",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Post Cache Robolectric JARs",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 22,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 23,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "android / build-and-lint",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:13:54Z",
+         "completed_at": "2026-12-23T12:15:06Z",
+         "duration_s": 72,
+         "queue_s": 14,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 5,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 6,
+           "name": "Assemble and lint",
+           "conclusion": "success",
+           "duration_s": 22
+          },
+          {
+           "number": 7,
+           "name": "Upload the Android lint findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 8,
+           "name": "Upload the lint reports",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Post Upload the Android lint findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 14,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "ios",
+         "conclusion": "skipped",
+         "started_at": "2026-12-23T12:15:07Z",
+         "completed_at": "2026-12-23T12:15:07Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
+      {
+       "id": 51319822079,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T11:22:14Z",
+       "duration_s": 99,
+       "head_sha": "fa144ecf264d1c05dad4647e78eed10550858b80",
+       "jobs": [
+        {
+         "name": "lint / lint",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:22:19Z",
+         "completed_at": "2026-12-23T11:23:28Z",
+         "duration_s": 69,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Lint the workflows",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Audit the workflows",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 6,
+           "name": "Check the compose file",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 8,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 9,
+           "name": "Check formatting and run detekt",
+           "conclusion": "success",
+           "duration_s": 14
+          },
+          {
+           "number": 10,
+           "name": "Upload the detekt core findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 11,
+           "name": "Upload the detekt app-shared findings",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 12,
+           "name": "Upload the detekt app-android findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 13,
+           "name": "Upload the detekt server findings",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 19,
+           "name": "Post Upload the detekt server findings",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 20,
+           "name": "Post Upload the detekt app-android findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Post Upload the detekt app-shared findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 22,
+           "name": "Post Upload the detekt core findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Post Audit the workflows",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 26,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 27,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "changes",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:22:21Z",
+         "completed_at": "2026-12-23T11:22:25Z",
+         "duration_s": 4,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "server / server",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:22:30Z",
+         "completed_at": "2026-12-23T11:23:13Z",
+         "duration_s": 43,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 5,
+           "name": "Test and assemble",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 6,
+           "name": "Measure coverage",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 7,
+           "name": "Upload the coverage reports",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Report test results",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 9,
+           "name": "Upload test results",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 17,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "android / build-and-lint",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:22:32Z",
+         "completed_at": "2026-12-23T11:23:52Z",
+         "duration_s": 80,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 5,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 6,
+           "name": "Assemble and lint",
+           "conclusion": "success",
+           "duration_s": 34
+          },
+          {
+           "number": 7,
+           "name": "Upload the Android lint findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 8,
+           "name": "Upload the lint reports",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Post Upload the Android lint findings",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 14,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "android / test",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:22:32Z",
+         "completed_at": "2026-12-23T11:23:42Z",
+         "duration_s": 70,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 5,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 6,
+           "name": "Compute the Robolectric cache key",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Cache Robolectric JARs",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 8,
+           "name": "Run the tests",
+           "conclusion": "success",
+           "duration_s": 24
+          },
+          {
+           "number": 9,
+           "name": "Measure coverage",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 10,
+           "name": "Upload the coverage reports",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 11,
+           "name": "Report test results",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Upload the test reports",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 21,
+           "name": "Post Cache Robolectric JARs",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 22,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 23,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 24,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 25,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "ios",
+         "conclusion": "skipped",
+         "started_at": "2026-12-23T11:23:53Z",
+         "completed_at": "2026-12-23T11:23:52Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
       {
        "id": 51224868527,
        "event": "push",
@@ -18835,394 +19330,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-22T11:04:17Z",
        "duration_s": 275,
-       "head_sha": "32464f66de0914f4ceb82ba241d4a55b54ca47d6",
-       "jobs": [
-        {
-         "name": "changes",
-         "conclusion": "success",
-         "started_at": "2026-12-22T11:04:23Z",
-         "completed_at": "2026-12-22T11:04:25Z",
-         "duration_s": 2,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint / lint",
-         "conclusion": "success",
-         "started_at": "2026-12-22T11:04:29Z",
-         "completed_at": "2026-12-22T11:05:58Z",
-         "duration_s": 89,
-         "queue_s": 11,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 2,
-           "name": "Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 3,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Lint the workflows",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Audit the workflows",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 6,
-           "name": "Check the compose file",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 7,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 8,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 9,
-           "name": "Check formatting and run detekt",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 10,
-           "name": "Upload the detekt core findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 11,
-           "name": "Upload the detekt app-shared findings",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 12,
-           "name": "Upload the detekt app-android findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 13,
-           "name": "Upload the detekt server findings",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 19,
-           "name": "Post Upload the detekt server findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Upload the detekt app-android findings",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 21,
-           "name": "Post Upload the detekt app-shared findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 22,
-           "name": "Post Upload the detekt core findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 23,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Post Audit the workflows",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 26,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 27,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "server / server",
-         "conclusion": "success",
-         "started_at": "2026-12-22T11:04:31Z",
-         "completed_at": "2026-12-22T11:06:58Z",
-         "duration_s": 147,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Test and assemble",
-           "conclusion": "success",
-           "duration_s": 115
-          },
-          {
-           "number": 6,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 7,
-           "name": "Upload the coverage reports",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Report test results",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Upload test results",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 17,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "android / android",
-         "conclusion": "success",
-         "started_at": "2026-12-22T11:04:32Z",
-         "completed_at": "2026-12-22T11:08:51Z",
-         "duration_s": 259,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 5,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 14
-          },
-          {
-           "number": 6,
-           "name": "Cache Robolectric JARs",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 7,
-           "name": "Test, assemble and lint",
-           "conclusion": "success",
-           "duration_s": 192
-          },
-          {
-           "number": 8,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 9,
-           "name": "Upload the coverage reports",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 10,
-           "name": "Report test results",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Upload the Android lint findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 12,
-           "name": "Upload test and lint reports",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Upload the Android lint findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Post Cache Robolectric JARs",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 22,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 23,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "ios",
-         "conclusion": "skipped",
-         "started_at": "2026-12-22T11:08:52Z",
-         "completed_at": "2026-12-22T11:08:51Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "32464f66de0914f4ceb82ba241d4a55b54ca47d6"
       },
       {
        "id": 51037802572,
@@ -19231,394 +19339,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-22T10:46:48Z",
        "duration_s": 428,
-       "head_sha": "058deb784807d90e911bd1f534000bfa3e64faee",
-       "jobs": [
-        {
-         "name": "changes",
-         "conclusion": "success",
-         "started_at": "2026-12-22T10:46:54Z",
-         "completed_at": "2026-12-22T10:46:57Z",
-         "duration_s": 3,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint / lint",
-         "conclusion": "success",
-         "started_at": "2026-12-22T10:46:54Z",
-         "completed_at": "2026-12-22T10:48:45Z",
-         "duration_s": 111,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Pull rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Lint the workflows",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 5,
-           "name": "Audit the workflows",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 6,
-           "name": "Check the compose file",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 8,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 9,
-           "name": "Check formatting and run detekt",
-           "conclusion": "success",
-           "duration_s": 48
-          },
-          {
-           "number": 10,
-           "name": "Upload the detekt core findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 11,
-           "name": "Upload the detekt app-shared findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 12,
-           "name": "Upload the detekt app-android findings",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 13,
-           "name": "Upload the detekt server findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 19,
-           "name": "Post Upload the detekt server findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Upload the detekt app-android findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Post Upload the detekt app-shared findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 22,
-           "name": "Post Upload the detekt core findings",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 23,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Post Audit the workflows",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 26,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 27,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "server / server",
-         "conclusion": "success",
-         "started_at": "2026-12-22T10:47:02Z",
-         "completed_at": "2026-12-22T10:49:43Z",
-         "duration_s": 161,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 5,
-           "name": "Test and assemble",
-           "conclusion": "success",
-           "duration_s": 130
-          },
-          {
-           "number": 6,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 7,
-           "name": "Upload the coverage reports",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Report test results",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Upload test results",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 10
-          },
-          {
-           "number": 17,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "android / android",
-         "conclusion": "success",
-         "started_at": "2026-12-22T10:47:04Z",
-         "completed_at": "2026-12-22T10:53:54Z",
-         "duration_s": 410,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 5,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 6,
-           "name": "Cache Robolectric JARs",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 7,
-           "name": "Test, assemble and lint",
-           "conclusion": "success",
-           "duration_s": 340
-          },
-          {
-           "number": 8,
-           "name": "Measure coverage",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 9,
-           "name": "Upload the coverage reports",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 10,
-           "name": "Report test results",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Upload the Android lint findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 12,
-           "name": "Upload test and lint reports",
-           "conclusion": "skipped",
-           "duration_s": 0
-          },
-          {
-           "number": 20,
-           "name": "Post Upload the Android lint findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 21,
-           "name": "Post Cache Robolectric JARs",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 22,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 21
-          },
-          {
-           "number": 23,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 24,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 25,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "ios",
-         "conclusion": "skipped",
-         "started_at": "2026-12-22T10:53:55Z",
-         "completed_at": "2026-12-22T10:53:55Z",
-         "duration_s": 0,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "058deb784807d90e911bd1f534000bfa3e64faee"
       },
       {
        "id": 51035307899,
@@ -19781,24 +19502,6 @@
        "created_at": "2026-12-22T05:02:06Z",
        "duration_s": 249,
        "head_sha": "5e696e60513caa99db6789beb27393c3581ce49f"
-      },
-      {
-       "id": 50975589066,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-22T04:50:47Z",
-       "duration_s": 834,
-       "head_sha": "1369d94451a3abb4d31fc89cb4ca2e08c61a64ee"
-      },
-      {
-       "id": 50974919766,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-22T04:46:14Z",
-       "duration_s": 1088,
-       "head_sha": "63e39654733554c017489999dd2b3d95e3296424"
       }
      ],
      "daily": {
@@ -19824,11 +19527,11 @@
        "median_s": 275
       },
       "2026-12-23": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 3,
+       "successes": 3,
        "failures": 0,
        "reruns": 0,
-       "median_s": 198
+       "median_s": 99
       }
      }
     }
@@ -19841,6 +19544,424 @@
    "contexts": {
     "push": {
      "recent": [
+      {
+       "id": 51329402127,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T12:13:29Z",
+       "duration_s": 122,
+       "head_sha": "1bb93d707ba0d9b0e48162c04d7c3634b77b8592",
+       "jobs": [
+        {
+         "name": "image",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:13:40Z",
+         "completed_at": "2026-12-23T12:14:48Z",
+         "duration_s": 68,
+         "queue_s": 10,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 5,
+           "name": "Cache Jib base image layers",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 6,
+           "name": "Build and push the image",
+           "conclusion": "success",
+           "duration_s": 38
+          },
+          {
+           "number": 9,
+           "name": "Post Cache Jib base image layers",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 11,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:14:54Z",
+         "completed_at": "2026-12-23T12:15:23Z",
+         "duration_s": 29,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Fetch the secrets from OpenBao",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Load the SSH key",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Join the tailnet",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 6,
+           "name": "Connect to the host's Docker daemon",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 7,
+           "name": "Deploy",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 8,
+           "name": "Clean up",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Join the tailnet",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "scan",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:14:55Z",
+         "completed_at": "2026-12-23T12:15:31Z",
+         "duration_s": 36,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Scan the image",
+           "conclusion": "success",
+           "duration_s": 21
+          },
+          {
+           "number": 3,
+           "name": "Upload the findings",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 5,
+           "name": "Post Upload the findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Scan the image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 51319822073,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T11:22:14Z",
+       "duration_s": 105,
+       "head_sha": "fa144ecf264d1c05dad4647e78eed10550858b80",
+       "jobs": [
+        {
+         "name": "image",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:22:20Z",
+         "completed_at": "2026-12-23T11:23:09Z",
+         "duration_s": 49,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 4,
+           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 5,
+           "name": "Cache Jib base image layers",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 6,
+           "name": "Build and push the image",
+           "conclusion": "success",
+           "duration_s": 22
+          },
+          {
+           "number": 9,
+           "name": "Post Cache Jib base image layers",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 11,
+           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 1
+          }
+         ]
+        },
+        {
+         "name": "scan",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:23:15Z",
+         "completed_at": "2026-12-23T11:23:58Z",
+         "duration_s": 43,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Scan the image",
+           "conclusion": "success",
+           "duration_s": 33
+          },
+          {
+           "number": 3,
+           "name": "Upload the findings",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 5,
+           "name": "Post Upload the findings",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Scan the image",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:23:16Z",
+         "completed_at": "2026-12-23T11:23:54Z",
+         "duration_s": 38,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Fetch the secrets from OpenBao",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 4,
+           "name": "Load the SSH key",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Join the tailnet",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 6,
+           "name": "Connect to the host's Docker daemon",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 7,
+           "name": "Deploy",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 8,
+           "name": "Clean up",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Join the tailnet",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 51224868709,
        "event": "push",
@@ -23610,207 +23731,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-22T11:04:18Z",
        "duration_s": 132,
-       "head_sha": "32464f66de0914f4ceb82ba241d4a55b54ca47d6",
-       "jobs": [
-        {
-         "name": "image",
-         "conclusion": "success",
-         "started_at": "2026-12-22T11:04:25Z",
-         "completed_at": "2026-12-22T11:05:42Z",
-         "duration_s": 77,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 4,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Cache Jib base image layers",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Build and push the image",
-           "conclusion": "success",
-           "duration_s": 48
-          },
-          {
-           "number": 9,
-           "name": "Post Cache Jib base image layers",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 10,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 11,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 12,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "scan",
-         "conclusion": "success",
-         "started_at": "2026-12-22T11:05:47Z",
-         "completed_at": "2026-12-22T11:06:29Z",
-         "duration_s": 42,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Scan the image",
-           "conclusion": "success",
-           "duration_s": 29
-          },
-          {
-           "number": 3,
-           "name": "Upload the findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Post Upload the findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Post Scan the image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-22T11:05:50Z",
-         "completed_at": "2026-12-22T11:06:20Z",
-         "duration_s": 30,
-         "queue_s": 8,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Fetch the secrets from OpenBao",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 4,
-           "name": "Load the SSH key",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Join the tailnet",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 6,
-           "name": "Connect to the host's Docker daemon",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 7,
-           "name": "Deploy",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 8,
-           "name": "Clean up",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Join the tailnet",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "32464f66de0914f4ceb82ba241d4a55b54ca47d6"
       },
       {
        "id": 51037802157,
@@ -23819,207 +23740,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-22T10:46:48Z",
        "duration_s": 161,
-       "head_sha": "058deb784807d90e911bd1f534000bfa3e64faee",
-       "jobs": [
-        {
-         "name": "image",
-         "conclusion": "success",
-         "started_at": "2026-12-22T10:46:56Z",
-         "completed_at": "2026-12-22T10:48:45Z",
-         "duration_s": 109,
-         "queue_s": 8,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 4,
-           "name": "Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 8
-          },
-          {
-           "number": 5,
-           "name": "Cache Jib base image layers",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 6,
-           "name": "Build and push the image",
-           "conclusion": "success",
-           "duration_s": 72
-          },
-          {
-           "number": 9,
-           "name": "Post Cache Jib base image layers",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 10,
-           "name": "Post Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 11,
-           "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 12,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "scan",
-         "conclusion": "success",
-         "started_at": "2026-12-22T10:48:51Z",
-         "completed_at": "2026-12-22T10:49:28Z",
-         "duration_s": 37,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Scan the image",
-           "conclusion": "success",
-           "duration_s": 25
-          },
-          {
-           "number": 3,
-           "name": "Upload the findings",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 5,
-           "name": "Post Upload the findings",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Post Scan the image",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-22T10:48:53Z",
-         "completed_at": "2026-12-22T10:49:14Z",
-         "duration_s": 21,
-         "queue_s": 8,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Fetch the secrets from OpenBao",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 4,
-           "name": "Load the SSH key",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Join the tailnet",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 6,
-           "name": "Connect to the host's Docker daemon",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Deploy",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 8,
-           "name": "Clean up",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Join the tailnet",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "058deb784807d90e911bd1f534000bfa3e64faee"
       },
       {
        "id": 51035307894,
@@ -24182,24 +23903,6 @@
        "created_at": "2026-12-22T05:02:06Z",
        "duration_s": 120,
        "head_sha": "5e696e60513caa99db6789beb27393c3581ce49f"
-      },
-      {
-       "id": 50975588938,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-22T04:50:47Z",
-       "duration_s": 94,
-       "head_sha": "1369d94451a3abb4d31fc89cb4ca2e08c61a64ee"
-      },
-      {
-       "id": 50974919746,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-22T04:46:14Z",
-       "duration_s": 173,
-       "head_sha": "63e39654733554c017489999dd2b3d95e3296424"
       }
      ],
      "daily": {
@@ -24218,11 +23921,11 @@
        "median_s": 120
       },
       "2026-12-23": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 3,
+       "successes": 3,
        "failures": 0,
        "reruns": 1,
-       "median_s": 131
+       "median_s": 122
       }
      }
     }

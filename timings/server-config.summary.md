@@ -1,28 +1,28 @@
 # CI timings: nvor-labs/server-config
 
-Collected 2026-12-23T03:23:36Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-24T03:23:47Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Test | `.github/workflows/test.yml` | ci | pull_request | 20 | 2 | 1.6 | 2.8 | +15% |
-| Test | `.github/workflows/test.yml` | ci | push | 15 | 0 | 1.1 | 1.5 | -3% |
+| Test | `.github/workflows/test.yml` | ci | pull_request | 22 | 3 | 1.5 | 2.8 | -50% |
+| Test | `.github/workflows/test.yml` | ci | push | 16 | 0 | 1.1 | 1.5 | +8% |
 | Release | `.github/workflows/release.yml` | release | other | 9 | 0 | 1.4 | 1.7 | too few runs |
 
-## Daily trend (oldest first, 2026-12-03 to 2026-12-23)
+## Daily trend (oldest first, 2026-12-04 to 2026-12-24)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Test (pull_request)
-  - median: . 2.9 1.3 . . . . . . 1.9 8.9 . 2.5 . . . 1.9 . 2.4 1.9 .
-  - failed: . 0 0 . . . . . . 0 0 . 0 . . . 1 . 1 0 .
+  - median: 2.9 1.3 . . . . . . 1.9 8.9 . 2.5 . . . 1.9 . 2.4 1.9 1.2 .
+  - failed: 0 0 . . . . . . 0 0 . 0 . . . 1 . 1 0 1 .
 - Test (push)
-  - median: . 1.1 1.1 . . . . . . 1.2 1.1 . 2.1 . . . 1.1 . 1.0 1.3 .
-  - failed: . 0 0 . . . . . . 0 0 . 0 . . . 0 . 0 0 .
+  - median: 1.1 1.1 . . . . . . 1.2 1.1 . 2.1 . . . 1.1 . 1.0 1.3 1.1 .
+  - failed: 0 0 . . . . . . 0 0 . 0 . . . 0 . 0 0 0 .
 - Release (other)
-  - median: . 1.4 . . . . . . . 0.9 1.6 . 1.2 . . . 1.2 . . 1.1 .
-  - failed: . 0 . . . . . . . 0 0 . 0 . . . 0 . . 0 .
+  - median: 1.4 . . . . . . . 0.9 1.6 . 1.2 . . . 1.2 . . 1.1 . .
+  - failed: 0 . . . . . . . 0 0 . 0 . . . 0 . . 0 . .
 
 ## Jobs (sampled runs with job detail)
 

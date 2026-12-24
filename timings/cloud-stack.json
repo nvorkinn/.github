@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/cloud-stack",
- "collected_at": "2026-12-23T03:23:36Z",
+ "collected_at": "2026-12-24T03:23:47Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/deploy.yml": {
@@ -10,6 +10,363 @@
    "contexts": {
     "push": {
      "recent": [
+      {
+       "id": 51449073817,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T22:05:06Z",
+       "duration_s": 39,
+       "head_sha": "463d68eb8185607e10204187cbb6efd31e0840f5",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T22:05:14Z",
+         "completed_at": "2026-12-23T22:05:45Z",
+         "duration_s": 31,
+         "queue_s": 8,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 25
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 51331367370,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T12:23:40Z",
+       "duration_s": 33,
+       "head_sha": "8078ab368f581256ddc6eef8a8f200c82932713c",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:23:46Z",
+         "completed_at": "2026-12-23T12:24:12Z",
+         "duration_s": 26,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 22
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 51318990571,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T11:17:49Z",
+       "duration_s": 32,
+       "head_sha": "67e1b94994dc2851f8e6763903ccac403a673d53",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T11:17:57Z",
+         "completed_at": "2026-12-23T11:18:21Z",
+         "duration_s": 24,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 20
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 51304967540,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T10:04:47Z",
+       "duration_s": 33,
+       "head_sha": "1310efa339793af6f4933ade752520be96625c2b",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T10:04:54Z",
+         "completed_at": "2026-12-23T10:05:20Z",
+         "duration_s": 26,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 21
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 51248719635,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T04:38:08Z",
+       "duration_s": 30,
+       "head_sha": "92e34fdb08c8b72bbb25205641e4349c1ca818da",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T04:38:15Z",
+         "completed_at": "2026-12-23T04:38:37Z",
+         "duration_s": 22,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 19
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 51238780087,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T03:33:50Z",
+       "duration_s": 34,
+       "head_sha": "9404048048fc268bad042e4036a39605da282770",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T03:33:57Z",
+         "completed_at": "2026-12-23T03:34:24Z",
+         "duration_s": 27,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 23
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 51237970804,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T03:28:49Z",
+       "duration_s": 33,
+       "head_sha": "69cb5d92cb2fee9aff17e72e1e7ed5c9a6e671b4",
+       "jobs": [
+        {
+         "name": "deploy",
+         "conclusion": "success",
+         "started_at": "2026-12-23T03:28:56Z",
+         "completed_at": "2026-12-23T03:29:22Z",
+         "duration_s": 26,
+         "queue_s": 7,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Deploy through a Docker context",
+           "conclusion": "success",
+           "duration_s": 22
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 51182071275,
        "event": "push",
@@ -680,49 +1037,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-20T05:06:16Z",
        "duration_s": 34,
-       "head_sha": "370c487902ceceab0ee72469bed8658f2674394c",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-20T05:06:23Z",
-         "completed_at": "2026-12-20T05:06:49Z",
-         "duration_s": 26,
-         "queue_s": 6,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "370c487902ceceab0ee72469bed8658f2674394c"
       },
       {
        "id": 50460167539,
@@ -731,49 +1046,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T07:30:59Z",
        "duration_s": 47,
-       "head_sha": "bcd5e7d6012e8307196aa058915f5aec6b48217b",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-19T07:31:10Z",
-         "completed_at": "2026-12-19T07:31:45Z",
-         "duration_s": 35,
-         "queue_s": 10,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 30
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "bcd5e7d6012e8307196aa058915f5aec6b48217b"
       },
       {
        "id": 50454266205,
@@ -782,49 +1055,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T06:26:04Z",
        "duration_s": 36,
-       "head_sha": "38888061a2cea15aeb6ed0c2fe3c1a38dcb0b0b9",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-19T06:26:11Z",
-         "completed_at": "2026-12-19T06:26:40Z",
-         "duration_s": 29,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 25
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "38888061a2cea15aeb6ed0c2fe3c1a38dcb0b0b9"
       },
       {
        "id": 50433248871,
@@ -833,49 +1064,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T02:42:43Z",
        "duration_s": 61,
-       "head_sha": "7d8d8fd54bd9e648276ce185817c42592f4f420a",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-19T02:43:02Z",
-         "completed_at": "2026-12-19T02:43:44Z",
-         "duration_s": 42,
-         "queue_s": 18,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 37
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "7d8d8fd54bd9e648276ce185817c42592f4f420a"
       },
       {
        "id": 50433164789,
@@ -884,49 +1073,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T02:41:51Z",
        "duration_s": 45,
-       "head_sha": "d269b039dc79e4d234c45369f506fa8525ee0507",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-19T02:42:05Z",
-         "completed_at": "2026-12-19T02:42:35Z",
-         "duration_s": 30,
-         "queue_s": 14,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 25
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "d269b039dc79e4d234c45369f506fa8525ee0507"
       },
       {
        "id": 50406616873,
@@ -935,49 +1082,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-18T23:01:08Z",
        "duration_s": 40,
-       "head_sha": "67c7be4c24d3742f15c70935bcca25501be8bd26",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-18T23:01:15Z",
-         "completed_at": "2026-12-18T23:01:48Z",
-         "duration_s": 33,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 27
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "67c7be4c24d3742f15c70935bcca25501be8bd26"
       },
       {
        "id": 50404327653,
@@ -986,49 +1091,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-18T22:45:23Z",
        "duration_s": 29,
-       "head_sha": "3b6f3ae3666b29f45a7a5406524f92bfd2961ba5",
-       "jobs": [
-        {
-         "name": "deploy",
-         "conclusion": "success",
-         "started_at": "2026-12-18T22:45:30Z",
-         "completed_at": "2026-12-18T22:45:51Z",
-         "duration_s": 21,
-         "queue_s": 7,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Deploy through a Docker context",
-           "conclusion": "success",
-           "duration_s": 18
-          },
-          {
-           "number": 6,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "3b6f3ae3666b29f45a7a5406524f92bfd2961ba5"
       },
       {
        "id": 50403219038,
@@ -1146,69 +1209,6 @@
        "created_at": "2026-12-13T02:19:50Z",
        "duration_s": 21,
        "head_sha": "54a9b99b32d283837763788778a4a0099c6ec2fa"
-      },
-      {
-       "id": 48416285783,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-09T22:04:59Z",
-       "duration_s": 32,
-       "head_sha": "c14770acbc1cb4f8d3dadd48e6d09453692a7fc2"
-      },
-      {
-       "id": 48406020528,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-09T21:10:17Z",
-       "duration_s": 25,
-       "head_sha": "33e2fcfe221f8d05b1e20fb5437f6ecc1b27e195"
-      },
-      {
-       "id": 48362066202,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-09T17:28:32Z",
-       "duration_s": 32,
-       "head_sha": "adeb3654a89582291cc943ae2bd793b571a923bd"
-      },
-      {
-       "id": 47611028913,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-06T05:01:37Z",
-       "duration_s": 23,
-       "head_sha": "d9b5525f0a42188eaceb97d555f350766844940c"
-      },
-      {
-       "id": 47467184275,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-05T02:22:54Z",
-       "duration_s": 32,
-       "head_sha": "00097b6a1c1d09c863a0732e2b15e262e86f82ed"
-      },
-      {
-       "id": 47269553534,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-04T04:51:02Z",
-       "duration_s": 23,
-       "head_sha": "952e1836e4bc91a447b972ed5a58efdcaff185a8"
-      },
-      {
-       "id": 47257056323,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-04T03:09:36Z",
-       "duration_s": 27,
-       "head_sha": "046e08764457ff98accb811017ffb5fef45b7c8b"
       }
      ],
      "daily": {
@@ -1288,6 +1288,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 34
+      },
+      "2026-12-23": {
+       "runs": 7,
+       "successes": 7,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 33
       }
      }
     }
@@ -1300,6 +1307,81 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 51331202470,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T12:22:49Z",
+       "duration_s": 14,
+       "head_sha": "18e6dae7b696afcd7824c790cb06315d8acba839",
+       "jobs": [
+        {
+         "name": "dns",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:22:56Z",
+         "completed_at": "2026-12-23T12:23:03Z",
+         "duration_s": 7,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Install DNSControl",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Check the config",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Fail without the token",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Preview",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Push",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 14,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 50573449499,
        "event": "pull_request",
@@ -1765,11 +1847,93 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 17
+      },
+      "2026-12-23": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 14
       }
      }
     },
     "push": {
      "recent": [
+      {
+       "id": 51331367197,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-23T12:23:40Z",
+       "duration_s": 15,
+       "head_sha": "8078ab368f581256ddc6eef8a8f200c82932713c",
+       "jobs": [
+        {
+         "name": "dns",
+         "conclusion": "success",
+         "started_at": "2026-12-23T12:23:48Z",
+         "completed_at": "2026-12-23T12:23:54Z",
+         "duration_s": 6,
+         "queue_s": 8,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Install DNSControl",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Check the config",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Fail without the token",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Preview",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Push",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 14,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 15,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 46758601457,
        "event": "push",
@@ -1996,7 +2160,15 @@
        ]
       }
      ],
-     "daily": {}
+     "daily": {
+      "2026-12-23": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 15
+      }
+     }
     }
    }
   }
