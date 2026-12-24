@@ -13,7 +13,11 @@ setup-gradle (writes caches on main only); `GRADLE_CACHE_ENCRYPTION_KEY` passed 
 Deploy (`deploy.yml`, push to main, not gated on CI): Jib image tagged by commit SHA -> ghcr, deploy over SSH Docker
 context via Tailscale, secrets from OpenBao by OIDC (`secrets-map.json`), `compose up --wait`; Trivy scan off the path.
 Rollback per README: re-run the deploy job of an earlier run (no rebuild, 30 days). The apps have no release pipeline:
-debug builds, installed by hand. Repo was created 12-20; 36 PRs in the first three days, mostly auto-merged.
+debug builds, installed by hand. Runtime (docker-compose.yml): server + mosquitto sidecar on nikolai-server, `unless-stopped`,
+TCP-only healthchecks (no HTTP route), json-file 10m x3, no memory limits; follows countdown's brokers (MQTT, backoff
+1 s..1 min), SSH to hosts/tablets (bounded), Tailscale, FCM. ContainerWatcher pushes alerts for unhealthy countdown
+containers, so devi is an alerter; nothing watches devi itself. App pings `/rpc` every 15 s and reconnects (#33).
+Repo was created 12-20; 36 PRs in the first three days, mostly auto-merged.
 
 ## Decisions
 
@@ -36,6 +40,11 @@ debug builds, installed by hand. Repo was created 12-20; 36 PRs in the first thr
   CLAUDE.md's commands (9/10 CLAUDE.md PRs also edited README). 1bb93d7 compiles for the iOS simulator on Linux (1m50
   cold); unused shared deps + empty proguard removed still build iOS sim and Android debug/release. docs/superpowers:
   9 unreferenced plan/spec files for shipped features. See #19.
+
+- **runtime-and-observability** (2026-12-24): logback.xml still `YYYY` (logback 1.6.10 prints 2026-12-27..31 as 2027)
+  and root `trace`: ApplicationTest writes 683 app log lines (400 per-WebSocket-frame, kRPC call args incl. Firebase
+  installation IDs; no tokens) vs 67 at `info`, 12/12 pass. Per-library mutes added instead (lettuce, then hivemq).
+  Outbound calls all bounded; server-side WS pings dropped as a rec since the app pings. See #20.
 
 - **releases-and-deployment** (2026-12-23): merge -> running median 2.2 min (Deploy, 40 sampled). 4/58 runs failed
   first time (1 initial setup, 2 OpenBao policy missing a new secret, 1 Gradle "Binary store" flake); all re-run by
