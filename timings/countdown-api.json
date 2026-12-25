@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/countdown-api",
- "collected_at": "2026-12-24T03:23:47Z",
+ "collected_at": "2026-12-25T03:24:13Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/ci.yml": {
@@ -10,6 +10,174 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 51691527207,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-25T00:08:38Z",
+       "duration_s": 47,
+       "head_sha": "b57cec81ad68748605a1ad6a8b03d13bfe0df75c",
+       "jobs": [
+        {
+         "name": "build",
+         "conclusion": "success",
+         "started_at": "2026-12-25T00:08:44Z",
+         "completed_at": "2026-12-25T00:09:25Z",
+         "duration_s": 41,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-node@v7",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Run actions/setup-java@v6",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Run actions/setup-go@v7",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 7,
+           "name": "Install the dev tools and the package",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 8,
+           "name": "Install openapi-typescript, TypeScript, Biome and openapi-generator",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 9,
+           "name": "Check src/countdown_api, cpp/countdown_api and go/countdownapi are up to date with store.yaml",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 10,
+           "name": "Check go.mod and go.sum are tidy",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Type-check the TypeScript types and client",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 12,
+           "name": "Test the TypeScript client",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 13,
+           "name": "Biome",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 14,
+           "name": "Ruff",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Test the contract",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 16,
+           "name": "Build the wheel",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 17,
+           "name": "Install the wheel, then import it",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 30,
+           "name": "Post Run actions/setup-go@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 31,
+           "name": "Post Run actions/setup-java@v6",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 32,
+           "name": "Post Run actions/setup-node@v7",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 33,
+           "name": "Post Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 34,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 35,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2026-12-25T00:08:46Z",
+         "completed_at": "2026-12-25T00:09:34Z",
+         "duration_s": 48,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
       {
        "id": 51492483705,
        "event": "pull_request",
@@ -3137,157 +3305,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-12T15:56:22Z",
        "duration_s": 50,
-       "head_sha": "bda4a5c9128bd6b6c8f777db563ac20f5236e5b3",
-       "jobs": [
-        {
-         "name": "build",
-         "conclusion": "success",
-         "started_at": "2026-12-12T15:56:24Z",
-         "completed_at": "2026-12-12T15:57:11Z",
-         "duration_s": 47,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@v10.4.2",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-node@v7",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 5,
-           "name": "Run actions/setup-java@v6",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/setup-go@v6",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 7,
-           "name": "Install the dev tools and the package",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 8,
-           "name": "Install openapi-typescript, TypeScript, Biome and openapi-generator",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 9,
-           "name": "Check src/countdown_api, cpp/countdown_api and go/countdownapi are up to date with store.yaml",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 10,
-           "name": "Check go.mod and go.sum are tidy",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Type-check the TypeScript types and client",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 12,
-           "name": "Test the TypeScript client",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 13,
-           "name": "Biome",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 14,
-           "name": "Ruff",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Test the contract",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 16,
-           "name": "Build the wheel",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Install the wheel, then import it",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 30,
-           "name": "Post Run actions/setup-go@v6",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 31,
-           "name": "Post Run actions/setup-java@v6",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 32,
-           "name": "Post Run actions/setup-node@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 33,
-           "name": "Post Run astral-sh/setup-uv@v10.4.2",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 34,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 35,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "bda4a5c9128bd6b6c8f777db563ac20f5236e5b3"
       },
       {
        "id": 48851061630,
@@ -3450,25 +3468,9 @@
        "created_at": "2026-12-10T05:47:23Z",
        "duration_s": 27,
        "head_sha": "d226f4095c5eaa406d3e2667bf50003c419510c0"
-      },
-      {
-       "id": 48482153301,
-       "event": "pull_request",
-       "conclusion": "failure",
-       "run_attempt": 1,
-       "created_at": "2026-12-10T05:46:55Z",
-       "duration_s": 33,
-       "head_sha": "c43d6e26c7521c426f7bfc758dd4abe330031c04"
       }
      ],
      "daily": {
-      "2026-12-04": {
-       "runs": 9,
-       "successes": 8,
-       "failures": 1,
-       "reruns": 1,
-       "median_s": 58
-      },
       "2026-12-05": {
        "runs": 6,
        "successes": 6,
@@ -3573,6 +3575,13 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 53
+      },
+      "2026-12-25": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 47
       }
      }
     },
@@ -6940,13 +6949,6 @@
       }
      ],
      "daily": {
-      "2026-12-04": {
-       "runs": 6,
-       "successes": 6,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 50
-      },
       "2026-12-05": {
        "runs": 6,
        "successes": 6,
@@ -9098,13 +9100,6 @@
       }
      ],
      "daily": {
-      "2026-12-04": {
-       "runs": 6,
-       "successes": 6,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 22
-      },
       "2026-12-05": {
        "runs": 6,
        "successes": 5,
@@ -9214,6 +9209,117 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 51691527350,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-25T00:08:38Z",
+       "duration_s": 43,
+       "head_sha": "b57cec81ad68748605a1ad6a8b03d13bfe0df75c",
+       "jobs": [
+        {
+         "name": "regenerate",
+         "conclusion": "success",
+         "started_at": "2026-12-25T00:08:44Z",
+         "completed_at": "2026-12-25T00:09:20Z",
+         "duration_s": 36,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Run actions/setup-node@v7",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run actions/setup-java@v6",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Run actions/setup-go@v7",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 7,
+           "name": "Install openapi-codegen, ruff, openapi-typescript and openapi-generator",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 8,
+           "name": "Regenerate src/countdown_api, cpp/countdown_api and go/countdownapi",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 9,
+           "name": "Commit the changes to the PR branch",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 14,
+           "name": "Post Run actions/setup-go@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 15,
+           "name": "Post Run actions/setup-java@v6",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 16,
+           "name": "Post Run actions/setup-node@v7",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 17,
+           "name": "Post Run astral-sh/setup-uv@v10.4.2",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 18,
+           "name": "Post Run actions/checkout@v7",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 19,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 51492483710,
        "event": "pull_request",
@@ -11429,109 +11535,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-11T11:25:23Z",
        "duration_s": 33,
-       "head_sha": "27f1df064e9d886f759d3d43877e590a3187eec6",
-       "jobs": [
-        {
-         "name": "regenerate",
-         "conclusion": "success",
-         "started_at": "2026-12-11T11:25:26Z",
-         "completed_at": "2026-12-11T11:25:56Z",
-         "duration_s": 30,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 4
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@v10.4.2",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Run actions/setup-node@v7",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 5,
-           "name": "Run actions/setup-java@v6",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Run actions/setup-go@v6",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 7,
-           "name": "Install openapi-codegen, ruff, openapi-typescript and openapi-generator",
-           "conclusion": "success",
-           "duration_s": 3
-          },
-          {
-           "number": 8,
-           "name": "Regenerate src/countdown_api, cpp/countdown_api and go/countdownapi",
-           "conclusion": "success",
-           "duration_s": 6
-          },
-          {
-           "number": 9,
-           "name": "Commit the changes to the PR branch",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 14,
-           "name": "Post Run actions/setup-go@v6",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 15,
-           "name": "Post Run actions/setup-java@v6",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 16,
-           "name": "Post Run actions/setup-node@v7",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 17,
-           "name": "Post Run astral-sh/setup-uv@v10.4.2",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@v7",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "27f1df064e9d886f759d3d43877e590a3187eec6"
       },
       {
        "id": 48772752353,
@@ -11703,25 +11707,9 @@
        "created_at": "2026-12-05T13:26:45Z",
        "duration_s": 21,
        "head_sha": "099cda6659b1fa7cc8dfd9a1001de624b1a48a11"
-      },
-      {
-       "id": 47460236244,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-05T01:16:27Z",
-       "duration_s": 33,
-       "head_sha": "1dec9b21973b56aeaa71df854dfdb5393d69921b"
       }
      ],
      "daily": {
-      "2026-12-04": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 24
-      },
       "2026-12-05": {
        "runs": 3,
        "successes": 3,
@@ -11795,6 +11783,13 @@
       "2026-12-24": {
        "runs": 3,
        "successes": 3,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 43
+      },
+      "2026-12-25": {
+       "runs": 1,
+       "successes": 1,
        "failures": 0,
        "reruns": 0,
        "median_s": 43

@@ -1,32 +1,32 @@
 # CI timings: nvor-labs/home-stack
 
-Collected 2026-12-24T03:23:47Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-25T03:24:13Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Checks | `.github/workflows/checks.yml` | ci | pull_request | 39 | 4 | 0.3 | 1.7 | -25% |
-| Deploy | `.github/workflows/deploy.yml` | release | push | 32 | 1 | 0.4 | 1.1 | -33% |
-| Deploy | `.github/workflows/deploy.yml` | release | other | 24 | 0 | 0.4 | 0.8 | +10% |
+| Checks | `.github/workflows/checks.yml` | ci | pull_request | 37 | 4 | 0.3 | 1.7 | -25% |
+| Deploy | `.github/workflows/deploy.yml` | release | push | 30 | 1 | 0.4 | 1.1 | -33% |
+| Deploy | `.github/workflows/deploy.yml` | release | other | 19 | 0 | 0.4 | 0.8 | +10% |
 | Embassy watcher | `.github/workflows/embassy-watcher.yml` | ci | push | 2 | 1 | 1.7 | 1.7 | too few runs |
 
-## Daily trend (oldest first, 2026-12-04 to 2026-12-24)
+## Daily trend (oldest first, 2026-12-05 to 2026-12-25)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Checks (pull_request)
-  - median: 1.1 0.2 . 0.4 0.3 . 0.8 . 0.4 0.3 . 0.3 . . . 2.0 0.3 0.3 1.7 0.3 .
-  - failed: 0 2 . 0 0 . 0 . 0 0 . 0 . . . 0 0 0 1 1 .
+  - median: 0.2 . 0.4 0.3 . 0.8 . 0.4 0.3 . 0.3 . . . 2.0 0.3 0.3 1.7 0.3 . 0.3
+  - failed: 2 . 0 0 . 0 . 0 0 . 0 . . . 0 0 0 1 1 . 0
 - Deploy (push)
-  - median: 0.6 0.7 . 0.5 1.1 . 0.8 . 1.0 0.2 . 0.3 . . . 1.4 0.9 0.6 0.3 0.2 .
-  - failed: 0 0 . 0 0 . 0 . 0 0 . 0 . . . 0 0 0 0 1 .
+  - median: 0.7 . 0.5 1.1 . 0.8 . 1.0 0.2 . 0.3 . . . 1.4 0.9 0.6 0.3 0.2 . .
+  - failed: 0 . 0 0 . 0 . 0 0 . 0 . . . 0 0 0 0 1 . .
 - Deploy (other)
-  - median: 0.3 0.3 . 0.3 0.3 . . . 0.3 0.3 . 0.4 . . . 0.4 . . 0.4 . .
-  - failed: 0 0 . 0 0 . . . 0 0 . 0 . . . 0 . . 0 . .
+  - median: 0.3 . 0.3 0.3 . . . 0.3 0.3 . 0.4 . . . 0.4 . . 0.4 . . .
+  - failed: 0 . 0 0 . . . 0 0 . 0 . . . 0 . . 0 . . .
 - Embassy watcher (push)
-  - median: . . . . . . . . . . . . . . . . . . . 1.7 .
-  - failed: . . . . . . . . . . . . . . . . . . . 1 .
+  - median: . . . . . . . . . . . . . . . . . . 1.7 . .
+  - failed: . . . . . . . . . . . . . . . . . . 1 . .
 
 ## Jobs (sampled runs with job detail)
 
@@ -35,11 +35,11 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
 | n8n | 6 | 1.1 | 1.6 | 2 |
-| Global PR Status | 15 | 0.5 | 1.8 | 0 |
-| caddy | 18 | 0.2 | 0.3 | 2 |
+| Global PR Status | 16 | 0.4 | 1.8 | 0 |
+| caddy | 17 | 0.2 | 0.3 | 2 |
 | lint | 20 | 0.2 | 0.3 | 2 |
 | compose | 20 | 0.2 | 0.2 | 2 |
-| embassy-watcher | 17 | 0.1 | 0.2 | 2 |
+| embassy-watcher | 18 | 0.1 | 0.2 | 2 |
 
 Slowest steps of n8n: Build n8n 0.4 (p90 0.9); Start n8n with the workflows 0.4 (p90 0.4).
 

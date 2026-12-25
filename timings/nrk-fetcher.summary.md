@@ -1,36 +1,36 @@
 # CI timings: nvorkinn/nrk-fetcher
 
-Collected 2026-12-24T03:23:47Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-25T03:24:13Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 3 | 0 | 0.2 | 0.3 | too few runs |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 3 | 0 | 1.1 | 1.2 | too few runs |
-| Lint | `.github/workflows/lint.yml` | ci | push | 2 | 0 | 0.2 | 0.3 | too few runs |
-| Tests | `.github/workflows/tests.yml` | ci | push | 2 | 0 | 1.1 | 1.3 | too few runs |
-| Release | `.github/workflows/release.yml` | release | other | 1 | 0 | 1.7 | 1.9 | too few runs |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 1 | 0 | 0.2 | 0.3 | too few runs |
+| Lint | `.github/workflows/lint.yml` | ci | push | 1 | 0 | 0.2 | 0.3 | too few runs |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 1 | 0 | 1.1 | 1.2 | too few runs |
+| Tests | `.github/workflows/tests.yml` | ci | push | 1 | 0 | 1.1 | 1.3 | too few runs |
+| Release | `.github/workflows/release.yml` | release | other | 0 | 0 | 1.7 | 1.9 | too few runs |
 
-## Daily trend (oldest first, 2026-12-04 to 2026-12-24)
+## Daily trend (oldest first, 2026-12-05 to 2026-12-25)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Lint (pull_request)
-  - median: 0.6 0.2 . . . . . . . . . . . . . . . . . . .
-  - failed: 0 0 . . . . . . . . . . . . . . . . . . .
-- Tests (pull_request)
-  - median: 1.6 1.2 . . . . . . . . . . . . . . . . . . .
-  - failed: 0 0 . . . . . . . . . . . . . . . . . . .
-- Lint (push)
-  - median: 0.2 0.4 . . . . . . . . . . . . . . . . . . .
-  - failed: 0 0 . . . . . . . . . . . . . . . . . . .
-- Tests (push)
-  - median: 1.3 0.9 . . . . . . . . . . . . . . . . . . .
-  - failed: 0 0 . . . . . . . . . . . . . . . . . . .
-- Release (other)
-  - median: 1.7 . . . . . . . . . . . . . . . . . . . .
+  - median: 0.2 . . . . . . . . . . . . . . . . . . . .
   - failed: 0 . . . . . . . . . . . . . . . . . . . .
+- Lint (push)
+  - median: 0.4 . . . . . . . . . . . . . . . . . . . .
+  - failed: 0 . . . . . . . . . . . . . . . . . . . .
+- Tests (pull_request)
+  - median: 1.2 . . . . . . . . . . . . . . . . . . . .
+  - failed: 0 . . . . . . . . . . . . . . . . . . . .
+- Tests (push)
+  - median: 0.9 . . . . . . . . . . . . . . . . . . . .
+  - failed: 0 . . . . . . . . . . . . . . . . . . . .
+- Release (other)
+  - median: . . . . . . . . . . . . . . . . . . . . .
+  - failed: . . . . . . . . . . . . . . . . . . . . .
 
 ## Jobs (sampled runs with job detail)
 
@@ -42,6 +42,14 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 | zizmor | 8 | 0.2 | 0.2 | 2 |
 | actionlint | 8 | 0.1 | 0.1 | 2 |
 | hadolint | 8 | 0.1 | 0.1 | 2 |
+
+### Lint (push, 7 successful runs)
+
+| Job | Runs | Median | p90 | Median queue (s) |
+|---|---|---|---|---|
+| zizmor | 7 | 0.2 | 0.2 | 2 |
+| actionlint | 7 | 0.1 | 0.1 | 2 |
+| hadolint | 7 | 0.1 | 0.1 | 2 |
 
 ### Tests (pull_request, 8 successful runs)
 
@@ -55,14 +63,6 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 Slowest steps of image: Build 0.9 (p90 0.9); Start and check 0.1 (p90 0.1).
 
 Slowest steps of test: Run uv run pytest 0.1 (p90 0.1).
-
-### Lint (push, 7 successful runs)
-
-| Job | Runs | Median | p90 | Median queue (s) |
-|---|---|---|---|---|
-| zizmor | 7 | 0.2 | 0.2 | 2 |
-| actionlint | 7 | 0.1 | 0.1 | 2 |
-| hadolint | 7 | 0.1 | 0.1 | 2 |
 
 ### Tests (push, 7 successful runs)
 

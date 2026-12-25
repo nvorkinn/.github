@@ -1,6 +1,6 @@
 # CI timings: nvor-labs/devi
 
-Collected 2026-12-24T03:23:47Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-25T03:24:13Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
@@ -12,25 +12,25 @@ Collected 2026-12-24T03:23:47Z; default branch `main`. Durations in minutes, wal
 | CI Android | `.github/workflows/ci-android.yml` | other | other | 13 | 2 | 4.9 | 5.7 | too few runs |
 | CI iOS | `.github/workflows/ci-ios.yml` | other | other | 1 | 0 | - | - | too few runs |
 
-## Daily trend (oldest first, 2026-12-04 to 2026-12-24)
+## Daily trend (oldest first, 2026-12-05 to 2026-12-25)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - CI (pull_request)
-  - median: . . . . . . . . . . . . . . . . 9.6 3.1 3.3 1.4 .
-  - failed: . . . . . . . . . . . . . . . . 0 2 7 0 .
+  - median: . . . . . . . . . . . . . . . 9.6 3.1 3.3 1.4 . .
+  - failed: . . . . . . . . . . . . . . . 0 2 7 0 . .
 - CI (push)
-  - median: . . . . . . . . . . . . . . . . 14.9 15.2 4.6 1.6 .
-  - failed: . . . . . . . . . . . . . . . . 0 3 1 0 .
+  - median: . . . . . . . . . . . . . . . 14.9 15.2 4.6 1.6 . .
+  - failed: . . . . . . . . . . . . . . . 0 3 1 0 . .
 - Deploy (push)
-  - median: . . . . . . . . . . . . . . . . . 1.2 2.0 2.0 .
-  - failed: . . . . . . . . . . . . . . . . . 1 0 0 .
+  - median: . . . . . . . . . . . . . . . . 1.2 2.0 2.0 . .
+  - failed: . . . . . . . . . . . . . . . . 1 0 0 . .
 - CI Android (other)
-  - median: . . . . . . . . . . . . . . . . . . 4.9 . .
-  - failed: . . . . . . . . . . . . . . . . . . 2 . .
+  - median: . . . . . . . . . . . . . . . . . 4.9 . . .
+  - failed: . . . . . . . . . . . . . . . . . 2 . . .
 - CI iOS (other)
-  - median: . . . . . . . . . . . . . . . . . . - . .
-  - failed: . . . . . . . . . . . . . . . . . . 0 . .
+  - median: . . . . . . . . . . . . . . . . . - . . .
+  - failed: . . . . . . . . . . . . . . . . . 0 . . .
 
 ## Jobs (sampled runs with job detail)
 
