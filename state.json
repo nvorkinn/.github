@@ -205,5 +205,10 @@
       "last_reviewed": "2026-12-20T03:39:59Z"
     }
   },
-  "checkpoint": null
+  "checkpoint": {
+    "repo": "nvorkinn/nrk-fetcher",
+    "since": "2026-12-25T03:27:09Z",
+    "summary": "# Checkpoint nrk-fetcher runtime-and-observability 2026-12-25\nDone: read playbook, notes (nrk-fetcher, media-stack runtime entry); cloned repo to work/nrk-fetcher (HEAD d482b04).\nContext: runs in media-stack (unless-stopped, image healthcheck per media-stack notes); no alert rules estate-wide (playbook); media-stack log caps none.\nNext: readers on entry/loop/healthcheck, outbound timeouts, logging, resources; gh incident search.\nFindings: (none yet)\n- Incidents: no PR/issue mentions crash/timeout/restart/hang/outage. Only near-incident: #12 (11-16) disk would have filled (9.7 GB free), fixed with MIN_FREE_GB=20 guard + Status page alert. media-stack still 404 to token.\n- Readers launched (4): entry/healthcheck, outbound timeouts, logging/except, resources.\n- No metrics/notification code in src (reader grep prometheus/otlp/statsd/ntfy/email/webhook/apprise: none).\n- Reader A (verify): Dockerfile:25-27 HEALTHCHECK -> /healthz every 30s; main.py:44-46 healthz returns \"ok\" static. engine.py:79-84 daemon thread; _loop engine.py:92-101 catches Exception + log.exception, continues -> thread death unlikely; a HANG (blocked call) would be invisible to healthz. Status page shows next_check_at. start() resets DOWNLOADING->WANTED and deletes incomplete dir.",
+    "theme": "runtime-and-observability"
+  }
 }
