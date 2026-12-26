@@ -204,6 +204,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Is a bot PR's merge a review or a click?** `gh pr list --json createdAt,mergedAt,autoMergeRequest` (leave out
   `commits`: with `authors` the query exceeds GraphQL's node limit) gives `autoMergeRequest.enabledAt`; a median of
   seconds after opening means the owner's action gates nothing the checks don't (countdown's submodule bumps: 0.5 min).
+- **Python app loggers under uvicorn.** `--log-level` configures only `uvicorn.*`; with no `basicConfig` the app's
+  `log.info` is dropped and warnings print bare via the last-resort handler (reproduced, uvicorn 0.54.0). Grep src for
+  `basicConfig|dictConfig|addHandler` before trusting info-level log lines (nrk-fetcher, 2026-12-26).
 - **Where the estate's telemetry goes.** countdown-server runs Fluent Bit (tails every container's json-file log on its
   host, OTLP on 127.0.0.1:4318), VictoriaLogs and VictoriaMetrics (vmui dashboards in `victoria-metrics/dashboards`);
   countdown's pool and countdown-esp32's boards (via the broker) export metrics there. No alert rules (vmalert or other)

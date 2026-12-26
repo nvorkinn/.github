@@ -30,6 +30,10 @@ dispatch button was used once, v0.1.2). GHCR keeps every released version (rollb
 
 One entry per theme, replaced on each review of it.
 
+- **runtime-and-observability** (2026-12-26): no incidents in PRs/issues (only #12 disk guard). App loggers have no
+  handler: info ("downloading", "filed") dropped, warnings printed bare (reproduced, uvicorn 0.54.0). Stalls end via
+  yt-dlp's default 20 s socket timeout (2026.11.23, networking/common.py:34), then retries 5/10, MAX_ATTEMPTS 3.
+  /healthz static; alerting none, as estate-wide. Issue: configure app logging.
 - **tests-and-checks** (2026-12-21): Tests `image` job is the path (median 62.5 s on 8 PR runs; Global PR Status
   67-156 s); 0 failures, 0 reruns; no change needed (issue filed closed).
 - **structure-and-build-tooling** (2026-12-21): Renovate's grouped PR (setup-uv, uv image, preset v1.8.0->v1.13.0,
