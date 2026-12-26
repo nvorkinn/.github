@@ -1,32 +1,32 @@
 # CI timings: nvor-labs/home-stack
 
-Collected 2026-12-25T03:24:13Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-26T03:22:49Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Checks | `.github/workflows/checks.yml` | ci | pull_request | 37 | 4 | 0.3 | 1.7 | -25% |
-| Deploy | `.github/workflows/deploy.yml` | release | push | 30 | 1 | 0.4 | 1.1 | -33% |
-| Deploy | `.github/workflows/deploy.yml` | release | other | 19 | 0 | 0.4 | 0.8 | +10% |
+| Checks | `.github/workflows/checks.yml` | ci | pull_request | 32 | 2 | 0.3 | 1.7 | -25% |
+| Deploy | `.github/workflows/deploy.yml` | release | push | 29 | 1 | 0.3 | 1.1 | -33% |
+| Deploy | `.github/workflows/deploy.yml` | release | other | 12 | 0 | 0.4 | 0.8 | +10% |
 | Embassy watcher | `.github/workflows/embassy-watcher.yml` | ci | push | 2 | 1 | 1.7 | 1.7 | too few runs |
 
-## Daily trend (oldest first, 2026-12-05 to 2026-12-25)
+## Daily trend (oldest first, 2026-12-06 to 2026-12-26)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Checks (pull_request)
-  - median: 0.2 . 0.4 0.3 . 0.8 . 0.4 0.3 . 0.3 . . . 2.0 0.3 0.3 1.7 0.3 . 0.3
-  - failed: 2 . 0 0 . 0 . 0 0 . 0 . . . 0 0 0 1 1 . 0
+  - median: . 0.4 0.3 . 0.8 . 0.4 0.3 . 0.3 . . . 2.0 0.3 0.3 1.7 0.3 . 0.3 .
+  - failed: . 0 0 . 0 . 0 0 . 0 . . . 0 0 0 1 1 . 0 .
 - Deploy (push)
-  - median: 0.7 . 0.5 1.1 . 0.8 . 1.0 0.2 . 0.3 . . . 1.4 0.9 0.6 0.3 0.2 . .
-  - failed: 0 . 0 0 . 0 . 0 0 . 0 . . . 0 0 0 0 1 . .
+  - median: . 0.5 1.1 . 0.8 . 1.0 0.2 . 0.3 . . . 1.4 0.9 0.6 0.3 0.2 . 0.2 .
+  - failed: . 0 0 . 0 . 0 0 . 0 . . . 0 0 0 0 1 . 0 .
 - Deploy (other)
-  - median: 0.3 . 0.3 0.3 . . . 0.3 0.3 . 0.4 . . . 0.4 . . 0.4 . . .
-  - failed: 0 . 0 0 . . . 0 0 . 0 . . . 0 . . 0 . . .
+  - median: . 0.3 0.3 . . . 0.3 0.3 . 0.4 . . . 0.4 . . 0.4 . . . .
+  - failed: . 0 0 . . . 0 0 . 0 . . . 0 . . 0 . . . .
 - Embassy watcher (push)
-  - median: . . . . . . . . . . . . . . . . . . 1.7 . .
-  - failed: . . . . . . . . . . . . . . . . . . 1 . .
+  - median: . . . . . . . . . . . . . . . . . 1.7 . . .
+  - failed: . . . . . . . . . . . . . . . . . 1 . . .
 
 ## Jobs (sampled runs with job detail)
 
