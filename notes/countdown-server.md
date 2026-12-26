@@ -6,17 +6,17 @@ Memory for the estate reviewer, not documentation. Keep it short; replace stale 
 
 The broker (Python, gunicorn, uv; `vendor/countdown-api` is the contract submodule, bumped by
 `bump-countdown-api.yml` on one reused branch `chore/bump-countdown-api`, which relocks uv.lock since 7335ca33,
-2026-12-05) plus infra images (caddy arm64-only, fluent-bit, victoria-metrics/logs, sqlite-web). Public repo, so
-runner minutes are free.
+2026-12-05); the infra images (caddy, fluent-bit, victoria-metrics, sqlite-web) are upstream ones since 2026-12-24.
+Public repo, so runner minutes are free.
 
 CI: `tests.yml` on PR and push to main: `changes` (dorny/paths-filter; PRs run `e2e` (browser tests), `ty` (+deptry)
-and each image's build only for what they change, main runs everything), `test` in 3 pytest-shard shards (Redis via
-docker, Codecov), `image` matrix (buildx, GHA cache scope `image-<name>`, mode=max, `cache-to` on push only since
-90ee489f; Trivy blocking, config checks; broker also starts its services). Critical path is `test image (broker)`
-(~60-100 s on a cache hit, level with the slowest shard). The broker image builds the pmtiles CLI from pinned Go source
-(a0d8f813, 2026-12-11): the release binary carries 47 fixed HIGH CVEs (Dockerfile comment); on a miss that stage
-costs 85-98 s. The broker build fetches geodata in per-file stages keyed on server ETags.
-`lint.yml` = pre-commit (Biome via npm ci). CodeQL on push and weekly only. Claude Code Review on PRs (skips
+and the broker image build only for what they change, main runs everything), `test` in 3 pytest-shard shards (`-n auto`,
+Redis and Mosquitto via docker, Codecov), `image` (broker only since f717eadf/62f7c651, 2026-12-23/24: the infra images
+went to upstream; amd64 on PRs, + arm64 on push; buildx GHA cache, `cache-to` on push only; Trivy blocking, config
+checks, starts its services). PR critical path: the slowest shard (~80 s, longest job in 16/20 PR runs), then broker
+image (~60-90 s). pytest has no `testpaths`, so it also runs vendor/countdown-api/tests (Go build/vet since that repo's
+566c4b65, 2026-12-11), unlike ty and deptry, which exclude vendor. The broker image builds pmtiles from pinned Go source
+(a0d8f813). `lint.yml` = pre-commit (Biome via npm ci). CodeQL on push and weekly only. Claude Code Review on PRs (skips
 Renovate). Cloudflare plans on PRs touching infra/cloudflare. Global PR Status in place (all-checks waits for Tests,
 Cloudflare, Lint, Claude Code Review, GHAS). Concurrency cancels superseded PR runs. Release uses registry cache,
 not GHA.
@@ -62,11 +62,12 @@ Python stand-in for the enqueue script on fakeredis (6035764d, 2026-12-10), so a
   12-04 from countdown's prune on the shared host ("failed commit on ref ... ingest", which `retry_lost_lease` doesn't
   match). Rollback across a migration fails (Alembic CommandError, reproduced) after `_back_up` deleted the only
   pre-migration copy. Issue: releases-and-deployment report of 2026-12-05.
-- **tests-and-checks** (2026-12-11): lupa compile gone (6035764d). New slow mode: broker `Build image` rebuilding the
-  pmtiles stage (RUN 85-98 s; PR Tests 188-193 s vs 80-116 s). It hit reading index-image-broker #198 (written by a
-  full build) and missed twice reading #199 (written 15:21 by an all-cached build); blobs still present, Dockerfile and
-  golang digest unchanged; cause unknown. Cache 10.7 GB (>10 GB) but no eviction misses. No flakes (3 reruns/400).
-  Issue: tests-and-checks report of 2026-12-11.
+- **tests-and-checks** (2026-12-26): PR Tests ~100 s (median 1.7 min); owner merges a median 2 min after opening, so
+  the check is the wait. pmtiles miss mode gone (Build image max 62 s in 40 runs). Shard time is vendor tests (go build
+  ~22 s on one worker, shards 1-2) and three Redis-down tests (redis-py 8.2.1 default retry: 3.8 s per failed call;
+  prod clients in app.py retry the same way, a runtime-theme question). Push "+79%" = queue 17-60 s + broker layer
+  rebuilds. Flakes: TTL test fixed 12-15 (3b0bb87a); one Docker Hub blob pull failure in 400 runs.
+  Issue: tests-and-checks report of 2026-12-26.
 - **structure-and-build-tooling** (2026-12-06): Renovate has updated no Python dependency since replacing
   Dependabot: pep621 detects none of the unconstrained deps, and the filelock security fix failed ("artifact update
   failed"; `uv lock` needs the submodule, countdown has `cloneSubmodules: true`). Broker image ships the `lint` group

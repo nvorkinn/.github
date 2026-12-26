@@ -108,7 +108,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   (countdown-api's Regenerate: 3 of 3 pushed commits never ran CI).
 - **When the test step dominates.** On a fresh copy, `pytest --durations=0` summed per test function (strip the
   `[param]`) finds parametrized tests whose per-case cost grows with the case count (countdown-api: 145 cases each
-  re-checking all 145 schemas, 95% of pytest). Fix that before reaching for xdist.
+  re-checking all 145 schemas, 95% of pytest). Fix that before reaching for xdist. Also look for tests that aren't
+  the repo's: without `testpaths`, pytest recurses into a submodule and reruns its suite (countdown-server ran
+  countdown-api's, Go builds included, ~22 s per shard on a cold Go cache; countdown unverified, its log isn't `-v`). And for
+  "dependency down" tests: redis-py 8's default retry makes each call to a closed port take 3.8 s (0 s with `retry=None`).
 - **Hidden first errors.** `cmd > /dev/null 2>&1 || fallback` logs only the fallback's error. Don't classify such a
   failure from that message; say the cause is unknown.
 - **Judging a fix for a rare failure.** Runs since the fix times the old failure rate gives the failures you'd expect
