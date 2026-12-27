@@ -10,7 +10,7 @@ entries rather than adding.
   nvorkinn/.github. Branch protection requires only that check, so path-filtered workflows can skip without blocking
   PRs. Corollaries: path filters and job skipping are safe in repos that use it; every workflow that runs on PRs must
   be listed in the caller's `workflow_run` trigger, or the check can settle before it finishes. Reference:
-  nvorkinn/the-max-mix. In nvor-labs (GitHub Free) only public repos can require it: on a private repo
+  nvor-labs/the-max-mix. In nvor-labs (GitHub Free) only public repos can require it: on a private repo
   `rules/branches/main` answers 403 "Upgrade to GitHub Pro" and the check is advisory (server-config #59 merged before
   it finished). Check that before relying on the corollaries.
 - **Post-check work off the required path.** Reports and screenshot uploads run in a separate workflow triggered by
@@ -67,8 +67,13 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   "Notes for coding agents" and point at READMEs. devi's CLAUDE.md repeats the README's module and command lists:
   9 of the 10 PRs that touched it also edited the README (12-20..23). Check co-edits before keeping two copies.
 - **After a repo transfer, check Renovate still runs.** server-config and the-max-mix (moved to nvor-labs 12-13) had
-  no Renovate PR or Dashboard edit after 12-13 ~00:50, while the other nvor-labs repos got Monday's PRs. Compare the
+  no Renovate PR or Dashboard edit after 12-13 ~00:50, while the other nvor-labs repos got Monday's PRs (the-max-mix
+  resumed 12-18, #1002). Compare the
   Dashboard's last edit (GraphQL `userContentEdits`) with siblings'; the Dashboard's Mend link names the old owner.
+- **Grouped Renovate PRs don't move nested npm copies.** With npm lockFileMaintenance off (preset), a transitive
+  advisory on a nested copy stays until someone runs `npm audit fix --package-lock-only` (the-max-mix: semver
+  GHSA-rfgr-cjwv-66j6 through 5 grouped PRs, 12-15..26; the fix was 24 lockfile lines). A scheduled `npm audit` is
+  the only detector; check its last runs.
 - **Base-image bumps don't move hardcoded codenames.** A bot bump of `FROM ubuntu` left `noble` apt repos in
   server-config's 26.04 test image, so its pre-downloaded Docker .debs (`~ubuntu.24.04~noble`) never match.
   Read the codename from `/etc/os-release` (`VERSION_CODENAME`) in the same RUN.

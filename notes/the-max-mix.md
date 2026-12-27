@@ -86,6 +86,10 @@ CI (`.github/workflows/`):
 - Lint binaries are not npm devDependencies (`lint.yml` comment): the npm wrappers download the same releases unchecked
   on every job, and actionlint's npm build is an unofficial lagging WebAssembly port.
 - `.github/actionlint.yaml` declares `ubuntu-26.04-arm` until actionlint knows it (1.7.12 is still latest on 2026-12-05).
+- Submodule bump PRs stay a manual merge and `bump-countdown-api.yml` stays a copy per repo (Nikolai, 2026-12-19,
+  countdown #420 closed not planned). Don't re-raise without new evidence.
+- Stale words is weekly, not a PR check (`stale-words.yml` comment): a second full cspell pass, and a stale word harms
+  nothing. Only repo in the estate with this check or `audit.yml` (gh search code, 2026-12-27).
 
 ## Rejected ideas
 
@@ -111,10 +115,10 @@ CI (`.github/workflows/`):
   was a 403 again: #1036 changed workflows 4 s after the new pre-check passed, 112 s before the tag POST. Base layer
   rebuilt by both Release and image.yml on 2/14 tags (~90 s, nobody waits). Two 250-290 s upload stalls on 12-22, no
   errors. See the releases-and-deployment issue.
-- structure-and-build-tooling, 2026-12-05: layout settled since the 11-27 restructure; Renovate and Node pins match the
-  estate. README local setup omits the submodule init (fresh-clone build fails, reproduced); 42 of 347 cspell words
-  unused, so the weekly Stale words run (failed 11-30) fails again until pruned; Audit passes `moderate` on today's
-  lockfiles (2 low). See the structure-and-build-tooling issue.
+- structure-and-build-tooling, 2026-12-27: README submodule init fixed. Stale words failed 12-15 and 12-21 (5 words
+  unused again after the 12-05 prune). Audit failed 12-21 (run 50832624820): nested semver 6.3.1/5.7.2,
+  GHSA-rfgr-cjwv-66j6 (12-15), untouched by 5 grouped Renovate PRs; `npm audit fix --package-lock-only` = 24 lock
+  lines. Renovate PRs need hand edits only for lint-rule majors (2/11). See the structure-and-build-tooling issue.
 - runtime-and-observability, 2026-12-05: recovery design is sound (restarts, heartbeat watchdog, A/B health check,
   capped journal); past incidents #822 (HA socket half-open 17 h) and 2ba186a (clock jump) fixed. #822's 30 s ping
   calls ws `ping()` while still CONNECTING, which throws and kills kiosk-server (reproduced with ws 8.23.1); kiosk-status
