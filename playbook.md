@@ -248,5 +248,8 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   host copy, so name the check (`ssh host diff`, the log tail) rather than assuming it is current.
 - **Cross-repo "keep identical" pointers.** `gh api 'repos/<r>/git/trees/HEAD?recursive=1'` shows whether the named
   path still exists; esp32's README pointed at countdown-server's `authentik-assets/`, deleted a month earlier.
+- **Manifests Argo CD pulls from another repo.** nvor-labs/cluster's CI checks only Applications whose `repoURL` is
+  cluster.git, so a source repo (media-stack) needs its own `kubectl kustomize . | kubeconform` (cluster's pins,
+  ~20 s). A hand render from a working tree sees files git ignores; only a clean checkout catches that (media-stack #78).
 - **Copied workflows across repos.** `gh search code --owner nvorkinn "<unique string>"` finds copies; compare
   `commits?path=` per copy to see whether changes were ported by hand before calling the duplication costly.

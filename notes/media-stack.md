@@ -4,28 +4,26 @@ Memory for the estate reviewer, not documentation. Keep it short; replace stale 
 
 ## What's here and why
 
-Docker Compose media server (private repo) for two servers. Since #63 (2026-12-01) `deploy.yml` deploys from a
-self-hosted runner on each server (`.github/scripts/deploy.sh`): push to `main` deploys Nikolai's server, a `v*` tag
-deploys Katrine's (`media-server`). Secrets come from OpenBao per `secrets-map.json` via the shared
-`openbao-secrets` action; per-server values are in `settings/<server>.env`. Doco-CD was removed in #65. `homepage/`,
-`decluttarr/`, `maintainerr/` are app config, bind-mounted from the per-commit deploy copy. No build and no local
-tooling: every image is pinned by digest; `maintainerr/configure.py` is stdlib-only in a pinned python image. Renovate
-extends the shared preset since #66. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate, left
-from when the repo sat next to app state. No PR checks: the only workflow is the deploy (category release, 0 hosted
-minutes); `.github/actionlint.yaml` exists but no lint workflow. Runtime: every long-running service `unless-stopped`; health checks
-only on gluetun, gluetun-norway (compose) and maintainerr, nrk-fetcher (image). No logging options, limits or alerting
-in the repo; host Docker settings live in server-config/home-stack (not readable by the reviewer's token).
+Media server config (private repo) for two servers. Since #78/#79 (2026-12-23) Nikolai's apps run on the k3s cluster:
+root `kustomization.yaml` + `k3s/`, applied from `main` by Argo CD (cluster `apps/media.yaml`, automated prune and
+selfHeal), so a push to main no longer runs any workflow here. Katrine's server (`media-server`) stays on Compose:
+`deploy.yml` runs on `v*` tags only, from the self-hosted runner (`.github/scripts/deploy.sh`), secrets from OpenBao per
+`secrets-map.json`. `homepage/`, `decluttarr/`, `maintainerr/` are shared app config (Compose bind mounts, k3s
+configMapGenerator). Every image pinned by digest; Renovate (shared preset, weekly) reads `k3s/*.yaml` via a
+`kubernetes` manager entry. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate. No PR checks;
+cluster's CI (Lint, k3s rollout) skips Applications whose repoURL isn't cluster.git, so these manifests are checked
+nowhere. Runtime: health checks only on gluetun, gluetun-norway, maintainerr, nrk-fetcher; no alerting in the repo.
 
 ## Decisions
 
-- Merging to `main` deploys to Nikolai's server, which is the test server; Katrine's only moves when a tag is pushed
-  (README, `deploy.yml` header). This is the repo's test gate instead of CI.
+- Merging to `main` reaches Nikolai's apps first (now via Argo CD), which is the test server; Katrine's only moves when
+  a tag is pushed (README, `deploy.yml` header). This is the repo's test gate instead of CI.
 - Renovate runs weekly (`before 6am on monday`), not the preset's daily, because each merge restarts services on every
   server (`renovate.json`). #66 also kept a docker-compose minor/patch/digest group; see structure finding.
 
 ## Rejected ideas
 
-- PR check running `docker compose config` (2026-11-30, re-checked 2026-12-04): glue is now ~3 lines (dummy values
+- PR check running `docker compose config` (2026-11-30, re-checked 2026-12-04; still no Compose fault 12-27): glue is now ~3 lines (dummy values
   for `secrets-map.json` names + `settings/<server>.env`, rc=0 both servers), but of 63 merged PRs only #29 had a
   fault it might have caught, none since. Re-raise only if broken deploys from static config errors recur.
 - Estate lint workflow (actionlint + shellcheck) as a PR check (2026-12-04): the one deploy fault since the runner
@@ -48,10 +46,11 @@ in the repo; host Docker settings live in server-config/home-stack (not readable
 - **structure-and-build-tooling** (2026-12-05): no build path to speed up. The kept `media stack images` group splits
   the preset's single weekly PR in two (no other repo has a group rule; majors were merged 1–5 min after the routine
   PR). Caddy comment copied 8x in docker-compose.yml; homepage kubernetes/proxmox.yaml equal Homepage's skeleton.
-  .gitignore allowlist judged not worth changing. See the structure-and-build-tooling issue.
-- **tests-and-checks** (2026-12-04): still no PR checks; PRs mergeable at once (#63–#65 open-to-merge 2.6/0.75/0.6
-  min). Deploy runs 13–15 s on push, 13–67 s on tags, self-hosted. One deploy failure (run 46702176876, #63), runtime
-  only. No change advised; see the tests-and-checks issue.
+  .gitignore allowlist judged not worth changing (12-05); it then hid the k3s files in #78 (fixed by #79). See the structure-and-build-tooling issue.
+- **tests-and-checks** (2026-12-27): #78 merged without `kustomization.yaml`/`k3s/` (allowlist .gitignore); Argo had
+  no manifests 40.6 min (cluster#31 10:15:57 -> #79 10:56:32). `kubectl kustomize .` fails on #78's tree (rc=1), passes
+  HEAD; pinned kubeconform (cluster's pins + CRDs catalog) 55/55 valid. cluster Lint job 14-23 s. Tag deploy v2.16.0
+  failed on maintainerr-config connection refused, retagged same commit as v2.17.0 (green). See the tests-and-checks issue.
 - **releases-and-deployment** (2026-12-05): merge -> Nikolai's 12–15 s; tag by hand -> Katrine's 13 s (67 s when
   pulling 9 images). Merge-to-release median ~19 min over 10 releases, max 57.8 h (v2.12.0, no runtime change). Same
   commit and digests promoted, no builds. Every deploy recreates homepage, decluttarr, maintainerr-config (per-commit
