@@ -1,88 +1,88 @@
 # CI timings: nvor-labs/the-max-mix
 
-Collected 2026-12-26T03:22:49Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-27T03:23:56Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| E2E reports and screenshots | `.github/workflows/e2e-publish.yml` | ci | other | 498 | 2 | 0.4 | 0.7 | -23% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 304 | 19 | 0.8 | 1.7 | +104% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 304 | 59 | 1.1 | 1.4 | -15% |
-| Image bundle | `.github/workflows/image.yml` | release | pull_request | 301 | 3 | 0.3 | 3.4 | -6% |
-| CodeQL | `.github/workflows/codeql.yml` | ci | push | 186 | 0 | 2.4 | 2.8 | +8% |
-| Image bundle | `.github/workflows/image.yml` | release | push | 186 | 0 | 3.0 | 4.5 | +15% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 186 | 0 | 1.9 | 2.3 | -17% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 186 | 5 | 1.2 | 1.4 | +17% |
-| Release | `.github/workflows/release.yml` | release | other | 57 | 2 | 3.1 | 4.6 | +4% |
-| Promote | `.github/workflows/promote.yml` | other | other | 47 | 3 | 4.5 | 5.4 | +11% |
-| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | other | 37 | 0 | 0.3 | 0.4 | +20% |
-| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | push | 33 | 0 | 0.3 | 0.4 | -16% |
-| Image bundle | `.github/workflows/image.yml` | release | other | 27 | 0 | 0.1 | 0.1 | too few runs |
+| E2E reports and screenshots | `.github/workflows/e2e-publish.yml` | ci | other | 496 | 2 | 0.4 | 0.7 | -26% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 303 | 19 | 0.8 | 1.7 | +96% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 303 | 59 | 1.1 | 1.4 | +14% |
+| Image bundle | `.github/workflows/image.yml` | release | pull_request | 300 | 3 | 0.3 | 3.4 | -16% |
+| CodeQL | `.github/workflows/codeql.yml` | ci | push | 185 | 0 | 2.4 | 2.8 | +16% |
+| Image bundle | `.github/workflows/image.yml` | release | push | 185 | 0 | 3.0 | 4.5 | +11% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 185 | 0 | 1.9 | 2.3 | +3% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 185 | 5 | 1.2 | 1.4 | +23% |
+| Release | `.github/workflows/release.yml` | release | other | 57 | 2 | 3.1 | 4.6 | +12% |
+| Promote | `.github/workflows/promote.yml` | other | other | 47 | 3 | 4.5 | 5.4 | +10% |
+| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | other | 36 | 0 | 0.3 | 0.4 | +17% |
+| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | push | 32 | 0 | 0.3 | 0.4 | -16% |
+| Image bundle | `.github/workflows/image.yml` | release | other | 25 | 0 | 0.1 | 0.1 | too few runs |
 | Accept screenshots | `.github/workflows/accept-screenshots.yml` | ci | pull_request | 15 | 0 | 0.6 | 1.0 | +3% |
 | Audit | `.github/workflows/audit.yml` | other | other | 3 | 1 | 0.3 | 0.4 | too few runs |
+| CodeQL | `.github/workflows/codeql.yml` | ci | other | 3 | 0 | 1.8 | 2.2 | too few runs |
 | Stale words | `.github/workflows/stale-words.yml` | other | other | 3 | 2 | 0.5 | 0.5 | too few runs |
-| CodeQL | `.github/workflows/codeql.yml` | ci | other | 2 | 0 | 1.8 | 1.9 | too few runs |
 | CodeQL | `.github/workflows/codeql.yml` | ci | pull_request | 0 | 0 | 1.5 | 1.6 | too few runs |
 | E2E | `.github/workflows/e2e.yml` | other | other | 0 | 0 | 1.4 | 1.6 | too few runs |
 | Flutter proof | `.github/workflows/flutter-proof.yml` | other | other | 0 | 0 | 1.5 | 1.6 | too few runs |
 | Kiosk shell | `.github/workflows/kiosk-shell.yml` | other | other | 0 | 0 | 5.6 | 5.6 | too few runs |
 
-## Daily trend (oldest first, 2026-12-06 to 2026-12-26)
+## Daily trend (oldest first, 2026-12-07 to 2026-12-27)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - E2E reports and screenshots (other)
-  - median: 0.4 0.5 0.5 0.6 0.4 0.3 0.3 0.4 . 0.3 0.5 . 0.4 0.4 0.4 0.5 0.4 0.4 0.4 0.3 0.3
-  - failed: 0 0 0 0 2 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0
+  - median: 0.5 0.5 0.6 0.4 0.3 0.3 0.4 . 0.3 0.5 . 0.4 0.4 0.4 0.5 0.4 0.4 0.4 0.3 0.3 0.5
+  - failed: 0 0 0 2 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0
 - Lint (pull_request)
-  - median: 1.3 0.8 0.8 1.5 0.9 0.8 0.8 0.9 . 0.8 0.9 . 2.3 1.1 0.8 1.7 0.8 0.8 0.9 1.7 1.9
-  - failed: 0 2 0 0 3 4 4 3 . 1 0 . 1 1 0 0 0 0 0 0 0
+  - median: 0.8 0.8 1.5 0.9 0.8 0.8 0.9 . 0.8 0.9 . 2.3 1.1 0.8 1.7 0.8 0.8 0.9 1.7 1.9 1.7
+  - failed: 2 0 0 3 4 4 3 . 1 0 . 1 1 0 0 0 0 0 0 0 0
 - Tests (pull_request)
-  - median: 1.1 1.0 1.1 1.0 1.1 1.0 0.9 0.9 . 1.1 1.0 . 1.4 1.4 1.1 1.0 1.1 1.0 1.4 1.0 0.9
-  - failed: 0 3 0 0 7 9 21 0 . 0 0 . 1 1 7 2 1 4 3 0 0
+  - median: 1.0 1.1 1.0 1.1 1.0 0.9 0.9 . 1.1 1.0 . 1.4 1.4 1.1 1.0 1.1 1.0 1.4 1.0 0.9 1.2
+  - failed: 3 0 0 7 9 21 0 . 0 0 . 1 1 7 2 1 4 3 0 0 0
 - Image bundle (pull_request)
-  - median: 0.2 0.2 0.2 0.2 0.2 0.2 0.2 1.4 . 0.3 3.5 . 4.2 0.3 0.2 0.2 0.5 0.3 0.2 0.2 0.3
-  - failed: 0 1 2 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0
+  - median: 0.2 0.2 0.2 0.2 0.2 0.2 1.4 . 0.3 3.5 . 4.2 0.3 0.2 0.2 0.5 0.3 0.2 0.2 0.3 0.2
+  - failed: 1 2 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0
 - CodeQL (push)
-  - median: 1.5 1.5 1.6 1.5 1.6 1.6 1.5 1.5 . 1.7 1.8 . 2.3 2.5 2.4 2.4 2.6 2.4 2.4 2.3 .
-  - failed: 0 0 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 .
+  - median: 1.5 1.6 1.5 1.6 1.6 1.5 1.5 . 1.7 1.8 . 2.3 2.5 2.4 2.4 2.6 2.4 2.4 2.3 2.8 .
+  - failed: 0 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 .
 - Image bundle (push)
-  - median: 4.0 4.9 4.2 2.9 2.9 2.7 2.7 3.0 . 3.0 4.0 . 4.1 3.2 2.8 3.8 3.6 2.9 3.5 3.3 .
-  - failed: 0 0 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 .
+  - median: 4.9 4.2 2.9 2.9 2.7 2.7 3.0 . 3.0 4.0 . 4.1 3.2 2.8 3.8 3.6 2.9 3.5 3.3 3.4 .
+  - failed: 0 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 .
 - Lint (push)
-  - median: 1.4 1.6 1.5 1.6 1.7 1.6 1.6 1.8 . 1.9 1.9 . 2.4 2.2 1.9 1.9 1.8 1.6 1.9 1.8 .
-  - failed: 0 0 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 .
+  - median: 1.6 1.5 1.6 1.7 1.6 1.6 1.8 . 1.9 1.9 . 2.4 2.2 1.9 1.9 1.8 1.6 1.9 1.8 2.0 .
+  - failed: 0 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 .
 - Tests (push)
-  - median: 1.0 1.1 1.1 1.1 1.1 0.9 0.9 1.1 . 1.1 1.1 . 1.4 1.3 1.1 1.5 1.0 1.4 1.1 1.3 .
-  - failed: 0 0 0 0 0 1 0 0 . 0 0 . 0 2 0 1 0 1 0 0 .
+  - median: 1.1 1.1 1.1 1.1 0.9 0.9 1.1 . 1.1 1.1 . 1.4 1.3 1.1 1.5 1.0 1.4 1.1 1.3 1.4 .
+  - failed: 0 0 0 0 1 0 0 . 0 0 . 0 2 0 1 0 1 0 0 0 .
 - Release (other)
-  - median: . . 4.2 4.9 3.8 3.5 3.2 2.8 . 2.9 . . . 3.1 2.7 . 3.9 3.5 2.8 . .
-  - failed: . . 2 0 0 0 0 0 . 0 . . . 0 0 . 0 0 0 . .
+  - median: . 4.2 4.9 3.8 3.5 3.2 2.8 . 2.9 . . . 3.1 2.7 . 3.9 3.5 2.8 . . .
+  - failed: . 2 0 0 0 0 0 . 0 . . . 0 0 . 0 0 0 . . .
 - Promote (other)
-  - median: . . 9.0 4.0 4.5 5.0 4.1 4.3 . 4.4 4.2 . . 4.3 4.1 . 5.4 5.0 4.8 . .
-  - failed: . . 0 0 1 1 0 0 . 0 0 . . 0 1 . 0 0 0 . .
+  - median: . 9.0 4.0 4.5 5.0 4.1 4.3 . 4.4 4.2 . . 4.3 4.1 . 5.4 5.0 4.8 . . .
+  - failed: . 0 0 1 1 0 0 . 0 0 . . 0 1 . 0 0 0 . . .
 - Bump countdown-api (other)
-  - median: 0.2 0.3 0.2 0.3 0.3 0.3 0.3 . . 0.3 . . . 0.4 . 0.3 0.3 . 0.4 0.6 .
-  - failed: 0 0 0 0 0 0 0 . . 0 . . . 0 . 0 0 . 0 0 .
+  - median: 0.3 0.2 0.3 0.3 0.3 0.3 . . 0.3 . . . 0.4 . 0.3 0.3 . 0.4 0.6 . .
+  - failed: 0 0 0 0 0 0 . . 0 . . . 0 . 0 0 . 0 0 . .
 - Bump countdown-api (push)
-  - median: 0.3 0.2 0.2 0.3 0.3 0.2 0.2 . . 0.3 . . . 0.3 . 0.3 0.3 . 0.5 0.3 .
-  - failed: 0 0 0 0 0 0 0 . . 0 . . . 0 . 0 0 . 0 0 .
+  - median: 0.2 0.2 0.3 0.3 0.2 0.2 . . 0.3 . . . 0.3 . 0.3 0.3 . 0.5 0.3 . .
+  - failed: 0 0 0 0 0 0 . . 0 . . . 0 . 0 0 . 0 0 . .
 - Image bundle (other)
-  - median: 0.1 0.1 0.1 . . . . . . . . . . . . . . . . . .
-  - failed: 0 0 0 . . . . . . . . . . . . . . . . . .
+  - median: 0.1 0.1 . . . . . . . . . . . . . . . . . . .
+  - failed: 0 0 . . . . . . . . . . . . . . . . . . .
 - Accept screenshots (pull_request)
-  - median: . . . . . . 0.5 . . . . . . . 0.6 0.8 . 0.8 0.6 . .
-  - failed: . . . . . . 0 . . . . . . . 0 0 . 0 0 . .
+  - median: . . . . . 0.5 . . . . . . . 0.6 0.8 . 0.8 0.6 . . .
+  - failed: . . . . . 0 . . . . . . . 0 0 . 0 0 . . .
 - Audit (other)
-  - median: . 0.2 . . . . . . . 0.4 . . . . . - . . . . .
-  - failed: . 0 . . . . . . . 0 . . . . . 1 . . . . .
-- Stale words (other)
-  - median: . 0.5 . . . . . . . - . . . . . - . . . . .
-  - failed: . 0 . . . . . . . 1 . . . . . 1 . . . . .
+  - median: 0.2 . . . . . . . 0.4 . . . . . - . . . . . .
+  - failed: 0 . . . . . . . 0 . . . . . 1 . . . . . .
 - CodeQL (other)
-  - median: . . . . . . . 1.9 . . . . . 2.3 . . . . . . .
-  - failed: . . . . . . . 0 . . . . . 0 . . . . . . .
+  - median: . . . . . . 1.9 . . . . . 2.3 . . . . . . 2.2 .
+  - failed: . . . . . . 0 . . . . . 0 . . . . . . 0 .
+- Stale words (other)
+  - median: 0.5 . . . . . . . - . . . . . - . . . . . .
+  - failed: 0 . . . . . . . 1 . . . . . 1 . . . . . .
 - CodeQL (pull_request)
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
@@ -108,7 +108,7 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 8 | 1.4 | 2.0 | 0 |
+| Global PR Status | 7 | 1.3 | 1.9 | 0 |
 | Lint | 20 | 0.6 | 0.8 | 8 |
 | Type-aware lint | 20 | 0.6 | 1.6 | 6 |
 
@@ -134,24 +134,24 @@ Slowest steps of e2e / test: Run npm run test:e2e 0.4 (p90 0.6).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| build / bundle | 5 | 2.2 | 3.9 | 5 |
-| Global PR Status | 4 | 1.7 | 4.7 | 0 |
-| build / artefacts | 5 | 0.3 | 0.3 | 7 |
+| build / bundle | 4 | 2.1 | 2.3 | 4 |
+| Global PR Status | 4 | 1.7 | 1.8 | 0 |
+| build / artefacts | 4 | 0.3 | 0.3 | 6 |
 | plan | 20 | 0.1 | 0.1 | 7 |
-| build | 15 | 0.0 | 0.0 | 0 |
+| build | 16 | 0.0 | 0.0 | 0 |
 
-Slowest steps of build / bundle: Build the bundle 1.5 (p90 1.7); Check the promoted bundle 0.2 (p90 0.2); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.1 (p90 0.2); Install the build tools 0.1 (p90 0.2).
+Slowest steps of build / bundle: Build the bundle 1.5 (p90 1.5); Check the promoted bundle 0.2 (p90 0.2); Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 0.1 (p90 0.2); Install the build tools 0.1 (p90 0.2).
 
 ### CodeQL (push, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Analyze (javascript-typescript) | 20 | 2.2 | 2.7 | 6 |
+| Analyze (javascript-typescript) | 20 | 2.4 | 2.7 | 6 |
 | Analyze (actions) | 20 | 0.7 | 0.7 | 6 |
 
-Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 1.9 (p90 2.4); Initialize CodeQL 0.2 (p90 0.2).
+Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 2.0 (p90 2.4); Initialize CodeQL 0.2 (p90 0.2).
 
-Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.4); Initialize CodeQL 0.2 (p90 0.2).
+Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.4); Initialize CodeQL 0.1 (p90 0.2).
 
 ### Image bundle (push, 20 successful runs)
 
@@ -172,9 +172,9 @@ Slowest steps of plan: Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba
 | Type-aware lint | 20 | 1.6 | 2.0 | 6 |
 | Lint | 20 | 0.6 | 0.7 | 6 |
 
-Slowest steps of Type-aware lint: Run npm run lint 1.2 (p90 1.5); Run npm run typecheck 0.2 (p90 0.2).
+Slowest steps of Type-aware lint: Run npm run lint 1.3 (p90 1.5); Run npm run typecheck 0.2 (p90 0.2).
 
-Slowest steps of Lint: Run npm run format:check 0.1 (p90 0.2).
+Slowest steps of Lint: Run npm run format:check 0.2 (p90 0.2).
 
 ### Tests (push, 20 successful runs)
 
@@ -183,13 +183,13 @@ Slowest steps of Lint: Run npm run format:check 0.1 (p90 0.2).
 | tests | 20 | 0.9 | 1.2 | 7 |
 | e2e / test | 20 | 0.7 | 0.8 | 7 |
 | visual | 20 | 0.7 | 0.8 | 7 |
-| wizard | 20 | 0.2 | 0.4 | 7 |
+| wizard | 20 | 0.2 | 0.4 | 6 |
 
 Slowest steps of tests: Run npm run test:coverage 0.7 (p90 0.8).
 
 Slowest steps of e2e / test: Run npm run test:e2e 0.5 (p90 0.5).
 
-Slowest steps of visual: Run npm run test:visual 0.5 (p90 0.5).
+Slowest steps of visual: Run npm run test:visual 0.4 (p90 0.5).
 
 ### Release (other, 20 successful runs)
 
@@ -250,6 +250,17 @@ Slowest steps of accept-screenshots / accept: Copy the checks to the new commit 
 |---|---|---|---|---|
 | audit | 2 | 0.3 | 0.3 | 2 |
 
+### CodeQL (other, 7 successful runs)
+
+| Job | Runs | Median | p90 | Median queue (s) |
+|---|---|---|---|---|
+| Analyze (javascript-typescript) | 7 | 1.8 | 2.1 | 2 |
+| Analyze (actions) | 7 | 0.7 | 0.7 | 2 |
+
+Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 1.4 (p90 1.8); Initialize CodeQL 0.2 (p90 0.2).
+
+Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.3 (p90 0.4); Initialize CodeQL 0.1 (p90 0.2).
+
 ### Stale words (other, 1 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
@@ -257,17 +268,6 @@ Slowest steps of accept-screenshots / accept: Copy the checks to the new commit 
 | stale-words | 1 | 0.4 | 0.4 | 2 |
 
 Slowest steps of stale-words: Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce 0.2 (p90 0.2); Run npm run lint:stale-words 0.1 (p90 0.1).
-
-### CodeQL (other, 6 successful runs)
-
-| Job | Runs | Median | p90 | Median queue (s) |
-|---|---|---|---|---|
-| Analyze (javascript-typescript) | 6 | 1.7 | 1.8 | 2 |
-| Analyze (actions) | 6 | 0.7 | 0.7 | 2 |
-
-Slowest steps of Analyze (javascript-typescript): Perform CodeQL Analysis 1.4 (p90 1.4); Initialize CodeQL 0.2 (p90 0.2).
-
-Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.4 (p90 0.4); Initialize CodeQL 0.1 (p90 0.2).
 
 ### CodeQL (pull_request, 20 successful runs)
 

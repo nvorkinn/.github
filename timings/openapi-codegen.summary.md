@@ -1,33 +1,33 @@
 # CI timings: nvorkinn/openapi-codegen
 
-Collected 2026-12-26T03:22:49Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-27T03:23:56Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 23 | 0 | 0.8 | 1.2 | +33% |
-| CI | `.github/workflows/ci.yml` | ci | pull_request | 10 | 0 | 0.4 | 0.5 | too few runs |
-| CI | `.github/workflows/ci.yml` | ci | push | 10 | 0 | 0.4 | 0.5 | too few runs |
+| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 20 | 0 | 0.8 | 1.2 | +33% |
+| CI | `.github/workflows/ci.yml` | ci | pull_request | 9 | 0 | 0.4 | 0.5 | too few runs |
+| CI | `.github/workflows/ci.yml` | ci | push | 9 | 0 | 0.4 | 0.5 | too few runs |
 | Release | `.github/workflows/release.yml` | release | other | 2 | 0 | 0.5 | 1.0 | too few runs |
 | GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 0 | 0 | 0.5 | 0.5 | too few runs |
 
-## Daily trend (oldest first, 2026-12-06 to 2026-12-26)
+## Daily trend (oldest first, 2026-12-07 to 2026-12-27)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - CodeQL (other)
-  - median: 0.8 . 0.8 . . 0.8 . 0.9 0.8 0.8 0.9 . 1.2 . 1.2 0.9 . 1.2 . . .
-  - failed: 0 . 0 . . 0 . 0 0 0 0 . 0 . 0 0 . 0 . . .
+  - median: . 0.8 . . 0.8 . 0.9 0.8 0.8 0.9 . 1.2 . 1.2 0.9 . 1.2 . . . .
+  - failed: . 0 . . 0 . 0 0 0 0 . 0 . 0 0 . 0 . . . .
 - CI (pull_request)
-  - median: 0.4 . 0.5 . . 0.4 . 0.4 0.3 . 0.2 . 0.4 . . 0.6 . 0.5 . . .
-  - failed: 0 . 0 . . 0 . 0 0 . 0 . 0 . . 0 . 0 . . .
+  - median: . 0.5 . . 0.4 . 0.4 0.3 . 0.2 . 0.4 . . 0.6 . 0.5 . . . .
+  - failed: . 0 . . 0 . 0 0 . 0 . 0 . . 0 . 0 . . . .
 - CI (push)
-  - median: 0.4 . 0.4 . . 0.4 . 0.5 . 0.3 0.3 . 0.3 . . 0.4 . 0.4 . . .
-  - failed: 0 . 0 . . 0 . 0 . 0 0 . 0 . . 0 . 0 . . .
+  - median: . 0.4 . . 0.4 . 0.5 . 0.3 0.3 . 0.3 . . 0.4 . 0.4 . . . .
+  - failed: . 0 . . 0 . 0 . 0 0 . 0 . . 0 . 0 . . . .
 - Release (other)
-  - median: . . . . . . . . . 0.6 . . . . . . 1.0 . . . .
-  - failed: . . . . . . . . . 0 . . . . . . 0 . . . .
+  - median: . . . . . . . . 0.6 . . . . . . 1.0 . . . . .
+  - failed: . . . . . . . . 0 . . . . . . 0 . . . . .
 - GitHub Advanced Security (other)
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
