@@ -98,6 +98,11 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   patches. ESLint's cache hashes `process.version` into every entry: a mismatch relints everything (the-max-mix,
   71 s vs 16.5 s). Name the setup action's `node-version` output in the key rather than pinning the patch (works:
   after #921 the-max-mix PRs missed only on real key changes, 2026-12-20).
+- **Docker builds on hosted runners.** Runner images ship Docker 29 with the containerd image store, so `docker build`
+  compresses every layer and then unpacks it again: 42 s of server-config's 96 s test-image build (420 MB). Moving
+  from a self-hosted runner loses the host's layer cache (58-76 s runs became 143-178 s). A buildx cache hit still
+  pays the load (~16 s, reproduced with a local cache), so measure that before quoting a gain. Look for jobs that
+  build an image only to run one tool from it (server-config's lint: 9 s with uv).
 - **Cache hit, slow install.** Check what the cached path holds: download archives still get unpacked every run.
   countdown-esp32 cached `~/.platformio/.cache` (1.1 GB) and spent 53-68 s per job unpacking 4.2 GB of toolchains;
   the unpacked tree compresses to the same 1.1 GB (zstd) and extracts in ~16 s. Grep the log for `Unpacking`.
