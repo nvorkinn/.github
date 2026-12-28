@@ -209,5 +209,10 @@
       "last_reviewed": "2026-12-20T03:39:59Z"
     }
   },
-  "checkpoint": null
+  "checkpoint": {
+    "repo": "nvor-labs/the-max-mix",
+    "since": "2026-12-28T21:54:52Z",
+    "summary": "# Checkpoint runtime-and-observability the-max-mix 2026-12-28\nDone: read playbook, notes, prior issue #859 (closed 12-19 completed; recs: HA ping readyState guard, kiosk-status nightly unit/priority filter/README).\nNext: verify both fixes in code; incidents since 12-05; new runtime code since 12-05.\nFindings so far:\n- #859 fixes landed (#861 home-assistant.ts:313-321 readyState guard; #862 kiosk-status nightly/health, journal priorities).\n- #860 (Nikolai, 12-05) reversed #859's \"alerts not advised\": kiosks are in friends' homes. Built: health report every 15 min (web/src/countdown/health.ts, server/src/health-report.ts) -> countdown-server kiosk_health.py -> VictoriaMetrics kiosk_up, VictoriaLogs service=countdown-kiosk, MQTT retained v1/devices/<id>/status -> Devi shows live. NOT built: #860's alerts (offline 12h, missed nightly 26h, stuck update, failed update, crash loop). countdown-server tree: no vmalert; telegram.py only for tailnet joins (routes/devices.py). Devi notifications: ContainerWatcher, PullRequestWatcher only; no kiosk/tablet/problem in notification code (grep of fetched files in work/devi).\n- health.ts send/read failures caught and never logged (bare catch return false), backoff 60s..15min.\n- Real device incidents since 12-05: #1046 (Spotify text leaked via health report errors, fixed), #1048 (journalctl --unit=kiosk* 45s+ lookup, errors missing, fixed).\nPending: silent-failure reader result.\n- Devi app: DeviceInWords.kt:14 OFFLINE_AFTER 20 min badge, DeviceCard.kt:30 highlights status.problem; pull only (no push). MQTT payload (device_status.py docstring) = received_at,name,version,status,vitals: update_failure NOT in it -> failed nightly/rollback only in VictoriaLogs (no alerts) + on-screen About.\n- Draft rec1: kiosk watcher in Devi (like ContainerWatcher->FCM) for offline + failed update (needs update result in MQTT payload, countdown-server device_status.py). Draft rec2: log health-report failures once on transition (health.ts:53-55,94-96, 137).",
+    "theme": "runtime-and-observability"
+  }
 }
