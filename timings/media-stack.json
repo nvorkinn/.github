@@ -1,8 +1,79 @@
 {
  "repo": "nvor-labs/media-stack",
- "collected_at": "2026-12-27T03:23:56Z",
+ "collected_at": "2026-12-28T21:32:48Z",
  "default_branch": "main",
  "workflows": {
+  ".github/workflows/ci.yml": {
+   "id": 471828970,
+   "name": "CI",
+   "category": "ci",
+   "contexts": {
+    "pull_request": {
+     "recent": [
+      {
+       "id": 52340450934,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-28T16:47:53Z",
+       "duration_s": 20,
+       "head_sha": "1331334d774a8dd8519f208d29a3b09d61014a85",
+       "jobs": [
+        {
+         "name": "Manifests",
+         "conclusion": "success",
+         "started_at": "2026-12-28T16:47:59Z",
+         "completed_at": "2026-12-28T16:48:12Z",
+         "duration_s": 13,
+         "queue_s": 5,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "kubeconform (what Kustomize builds against the Kubernetes schemas)",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "daily": {
+      "2026-12-28": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 20
+      }
+     }
+    }
+   }
+  },
   ".github/workflows/deploy.yml": {
    "id": 437294227,
    "name": "Deploy",
@@ -648,13 +719,6 @@
       }
      ],
      "daily": {
-      "2026-12-07": {
-       "runs": 1,
-       "successes": 1,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 59
-      },
       "2026-12-12": {
        "runs": 1,
        "successes": 1,
@@ -687,6 +751,15 @@
     },
     "other": {
      "recent": [
+      {
+       "id": 52186535692,
+       "event": "push",
+       "conclusion": "cancelled",
+       "run_attempt": 1,
+       "created_at": "2026-12-27T23:13:56Z",
+       "duration_s": 9059,
+       "head_sha": "0e85ea37bf9f77366b071ef11d7db7fc1860c798"
+      },
       {
        "id": 51007624209,
        "event": "push",
@@ -1124,6 +1197,13 @@
        "failures": 1,
        "reruns": 0,
        "median_s": 13
+      },
+      "2026-12-27": {
+       "runs": 1,
+       "successes": 0,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": null
       }
      }
     }

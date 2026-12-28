@@ -1,36 +1,36 @@
 # CI timings: nvorkinn/openapi-codegen
 
-Collected 2026-12-27T03:23:56Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-28T21:32:48Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 20 | 0 | 0.8 | 1.2 | +33% |
-| CI | `.github/workflows/ci.yml` | ci | pull_request | 9 | 0 | 0.4 | 0.5 | too few runs |
-| CI | `.github/workflows/ci.yml` | ci | push | 9 | 0 | 0.4 | 0.5 | too few runs |
-| Release | `.github/workflows/release.yml` | release | other | 2 | 0 | 0.5 | 1.0 | too few runs |
-| GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 0 | 0 | 0.5 | 0.5 | too few runs |
+| CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 26 | 0 | 0.8 | 1.1 | +11% |
+| CI | `.github/workflows/ci.yml` | ci | pull_request | 12 | 0 | 0.4 | 0.6 | +44% |
+| CI | `.github/workflows/ci.yml` | ci | push | 11 | 0 | 0.4 | 0.5 | +0% |
+| Release | `.github/workflows/release.yml` | release | other | 3 | 0 | 0.6 | 1.0 | too few runs |
+| GitHub Advanced Security | `dynamic/agents/github-advanced-security` | other | other | 3 | 0 | 0.6 | 0.8 | too few runs |
 
-## Daily trend (oldest first, 2026-12-07 to 2026-12-27)
+## Daily trend (oldest first, 2026-12-08 to 2026-12-28)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - CodeQL (other)
-  - median: . 0.8 . . 0.8 . 0.9 0.8 0.8 0.9 . 1.2 . 1.2 0.9 . 1.2 . . . .
-  - failed: . 0 . . 0 . 0 0 0 0 . 0 . 0 0 . 0 . . . .
+  - median: 0.8 . . 0.8 . 0.9 0.8 0.8 0.9 . 1.2 . 1.2 0.9 . 1.2 . . . 0.9 0.9
+  - failed: 0 . . 0 . 0 0 0 0 . 0 . 0 0 . 0 . . . 0 0
 - CI (pull_request)
-  - median: . 0.5 . . 0.4 . 0.4 0.3 . 0.2 . 0.4 . . 0.6 . 0.5 . . . .
-  - failed: . 0 . . 0 . 0 0 . 0 . 0 . . 0 . 0 . . . .
+  - median: 0.5 . . 0.4 . 0.4 0.3 . 0.2 . 0.4 . . 0.6 . 0.5 . . . . 0.5
+  - failed: 0 . . 0 . 0 0 . 0 . 0 . . 0 . 0 . . . . 0
 - CI (push)
-  - median: . 0.4 . . 0.4 . 0.5 . 0.3 0.3 . 0.3 . . 0.4 . 0.4 . . . .
-  - failed: . 0 . . 0 . 0 . 0 0 . 0 . . 0 . 0 . . . .
+  - median: 0.4 . . 0.4 . 0.5 . 0.3 0.3 . 0.3 . . 0.4 . 0.4 . . . . 0.3
+  - failed: 0 . . 0 . 0 . 0 0 . 0 . . 0 . 0 . . . . 0
 - Release (other)
-  - median: . . . . . . . . 0.6 . . . . . . 1.0 . . . . .
-  - failed: . . . . . . . . 0 . . . . . . 0 . . . . .
+  - median: . . . . . . . 0.6 . . . . . . 1.0 . . . . . 1.0
+  - failed: . . . . . . . 0 . . . . . . 0 . . . . . 0
 - GitHub Advanced Security (other)
-  - median: . . . . . . . . . . . . . . . . . . . . .
-  - failed: . . . . . . . . . . . . . . . . . . . . .
+  - median: . . . . . . . . . . . . . . . . . . . . 0.7
+  - failed: . . . . . . . . . . . . . . . . . . . . 0
 
 ## Jobs (sampled runs with job detail)
 
@@ -39,10 +39,10 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
 | Global PR Status | 9 | 0.9 | 1.2 | 0 |
-| Analyze (python) | 20 | 0.8 | 0.9 | 2 |
-| Analyze (actions) | 20 | 0.6 | 0.7 | 2 |
+| Analyze (python) | 20 | 0.8 | 0.9 | 6 |
+| Analyze (actions) | 20 | 0.6 | 0.7 | 5 |
 
-Slowest steps of Analyze (python): Perform CodeQL Analysis 0.5 (p90 0.6); Initialize CodeQL 0.2 (p90 0.2).
+Slowest steps of Analyze (python): Perform CodeQL Analysis 0.5 (p90 0.7); Initialize CodeQL 0.2 (p90 0.2).
 
 Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.3 (p90 0.4); Initialize CodeQL 0.1 (p90 0.2).
 
@@ -54,30 +54,30 @@ Slowest steps of Analyze (actions): Perform CodeQL Analysis 0.3 (p90 0.4); Initi
 | test (3.14) | 20 | 0.2 | 0.2 | 2 |
 | wheel | 20 | 0.1 | 0.2 | 2 |
 
-Slowest steps of test (3.15): Install 0.2 (p90 0.2).
+Slowest steps of test (3.15): Install 0.1 (p90 0.2).
 
 ### CI (push, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| test (3.15) | 20 | 0.4 | 0.5 | 2 |
+| test (3.15) | 20 | 0.3 | 0.5 | 2 |
 | test (3.14) | 20 | 0.2 | 0.2 | 2 |
 | wheel | 20 | 0.1 | 0.2 | 2 |
 
 Slowest steps of test (3.15): Install 0.2 (p90 0.2).
 
-### Release (other, 4 successful runs)
+### Release (other, 5 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| release | 4 | 0.1 | 0.2 | 2 |
-| build | 4 | 0.1 | 0.2 | 2 |
-| verify-tag | 4 | 0.1 | 0.1 | 2 |
+| release | 5 | 0.1 | 0.2 | 3 |
+| build | 5 | 0.1 | 0.2 | 2 |
+| verify-tag | 5 | 0.1 | 0.1 | 2 |
 
-### GitHub Advanced Security (other, 2 successful runs)
+### GitHub Advanced Security (other, 5 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| github-advanced-security | 2 | 0.3 | 0.4 | 7 |
+| github-advanced-security | 5 | 0.5 | 0.6 | 8 |
 
-Slowest steps of github-advanced-security: Prepare Copilot (Linux) 0.1 (p90 0.1); Processing Request (Linux) 0.1 (p90 0.1).
+Slowest steps of github-advanced-security: Processing Request (Linux) 0.2 (p90 0.3); Prepare Copilot (Linux) 0.1 (p90 0.1).

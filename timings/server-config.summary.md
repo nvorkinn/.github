@@ -1,28 +1,28 @@
 # CI timings: nvor-labs/server-config
 
-Collected 2026-12-27T03:23:56Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-28T21:32:48Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Test | `.github/workflows/test.yml` | ci | pull_request | 19 | 3 | 1.5 | 2.8 | -50% |
-| Test | `.github/workflows/test.yml` | ci | push | 14 | 0 | 1.1 | 1.5 | +9% |
-| Release | `.github/workflows/release.yml` | release | other | 8 | 0 | 1.4 | 1.7 | too few runs |
+| Test | `.github/workflows/test.yml` | ci | pull_request | 29 | 5 | 2.0 | 2.8 | +39% |
+| Test | `.github/workflows/test.yml` | ci | push | 22 | 0 | 1.2 | 2.6 | +144% (regression) |
+| Release | `.github/workflows/release.yml` | release | other | 10 | 2 | 1.4 | 1.7 | too few runs |
 
-## Daily trend (oldest first, 2026-12-07 to 2026-12-27)
+## Daily trend (oldest first, 2026-12-08 to 2026-12-28)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Test (pull_request)
-  - median: . . . . . 1.9 8.9 . 2.5 . . . 1.9 . 2.4 1.9 1.2 . . . .
-  - failed: . . . . . 0 0 . 0 . . . 1 . 1 0 1 . . . .
+  - median: . . . . 1.9 8.9 . 2.5 . . . 1.9 . 2.4 1.9 1.2 . . . . 2.7
+  - failed: . . . . 0 0 . 0 . . . 1 . 1 0 1 . . . . 2
 - Test (push)
-  - median: . . . . . 1.2 1.1 . 2.1 . . . 1.1 . 1.0 1.3 1.1 . . . .
-  - failed: . . . . . 0 0 . 0 . . . 0 . 0 0 0 . . . .
+  - median: . . . . 1.2 1.1 . 2.1 . . . 1.1 . 1.0 1.3 1.1 . . . . 2.7
+  - failed: . . . . 0 0 . 0 . . . 0 . 0 0 0 . . . . 0
 - Release (other)
-  - median: . . . . . 0.9 1.6 . 1.2 . . . 1.2 . . 1.1 . . . . .
-  - failed: . . . . . 0 0 . 0 . . . 0 . . 0 . . . . .
+  - median: . . . . 0.9 1.6 . 1.2 . . . 1.2 . . 1.1 . . . . - -
+  - failed: . . . . 0 0 . 0 . . . 0 . . 0 . . . . 1 1
 
 ## Jobs (sampled runs with job detail)
 
@@ -30,24 +30,28 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 20 | 2.0 | 2.9 | 0 |
-| converge | 20 | 1.6 | 2.6 | 2 |
-| lint | 20 | 0.7 | 1.8 | 2 |
+| Global PR Status | 19 | 2.6 | 2.9 | 0 |
+| converge | 20 | 2.5 | 2.7 | 2 |
+| converge (without Docker) | 1 | 2.5 | 2.5 | 8 |
+| lint | 20 | 1.6 | 1.9 | 2 |
 
-Slowest steps of converge: Apply the playbook 0.7 (p90 0.9); Build the test image 0.3 (p90 1.3); Apply it again and check nothing changed 0.1 (p90 0.2).
+Slowest steps of converge: Build the test image 1.2 (p90 1.5); Apply the playbook 0.7 (p90 0.9); Apply it again and check nothing changed 0.2 (p90 0.2).
 
-Slowest steps of lint: Build the test image 0.3 (p90 1.3); ansible-lint 0.2 (p90 0.4).
+Slowest steps of converge (without Docker): Build the test image 1.6 (p90 1.6); Apply the playbook 0.5 (p90 0.5); Apply it again and check nothing changed 0.1 (p90 0.1); Start a fresh machine 0.1 (p90 0.1).
 
 ### Test (push, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| converge | 20 | 1.0 | 1.4 | 2 |
-| lint | 20 | 0.3 | 0.4 | 2 |
+| converge (without Docker) | 1 | 2.3 | 2.3 | 8 |
+| converge | 20 | 1.5 | 2.7 | 2 |
+| lint | 20 | 0.8 | 2.0 | 2 |
 
-Slowest steps of converge: Apply the playbook 0.7 (p90 0.9); Apply it again and check nothing changed 0.1 (p90 0.2).
+Slowest steps of converge (without Docker): Build the test image 1.4 (p90 1.4); Apply the playbook 0.6 (p90 0.6); Apply it again and check nothing changed 0.2 (p90 0.2).
 
-Slowest steps of lint: ansible-lint 0.2 (p90 0.2).
+Slowest steps of converge: Apply the playbook 0.7 (p90 0.8); Build the test image 0.4 (p90 1.5); Apply it again and check nothing changed 0.1 (p90 0.2).
+
+Slowest steps of lint: Build the test image 0.4 (p90 1.6); ansible-lint 0.2 (p90 0.4).
 
 ### Release (other, 16 successful runs)
 
