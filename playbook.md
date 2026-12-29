@@ -181,6 +181,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **What is waiting for a hand release?** In tag-only repos, `compare/<latest tag>...main` lists unreleased files;
   diff `package.json` `dependencies` (not dev) to see whether anything users run is waiting (github-dashboard 12-19:
   two runtime patch bumps, 3 d). A slow push step with every layer CACHED is the registry: grep `pushing layers <s>`.
+- **Deploys that never started.** The timings file lists a run with no jobs and a long `duration_s` (media-stack
+  v2.18.0: 9059 s, cancelled); `actions/runs/<id>/jobs` with `runner_name: ""` means no runner took it. GitHub drops a
+  self-hosted job queued 24 h, and nothing re-runs it when the host returns: check the latest tag's run is green.
+  A host-wide outage also shows as server-config Release failures at the same times.
 - **Tags made with GITHUB_TOKEN on an older commit.** `POST git/refs` with GITHUB_TOKEN got `Resource not accessible
   by integration (HTTP 403)` in the-max-mix's Promote twice, both times when main's workflow files differed from the
   tagged commit's: a beta 11 commits behind (12-10), and a merge changing 4 workflows that landed mid-run (12-20, 112 s

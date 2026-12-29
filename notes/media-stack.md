@@ -10,9 +10,8 @@ selfHeal), so a push to main no longer runs any workflow here. Katrine's server 
 `deploy.yml` runs on `v*` tags only, from the self-hosted runner (`.github/scripts/deploy.sh`), secrets from OpenBao per
 `secrets-map.json`. `homepage/`, `decluttarr/`, `maintainerr/` are shared app config (Compose bind mounts, k3s
 configMapGenerator). Every image pinned by digest; Renovate (shared preset, weekly) reads `k3s/*.yaml` via a
-`kubernetes` manager entry. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate. No PR checks;
-cluster's CI (Lint, k3s rollout) skips Applications whose repoURL isn't cluster.git, so these manifests are checked
-nowhere. Runtime: health checks only on gluetun, gluetun-norway, maintainerr, nrk-fetcher; no alerting in the repo.
+`kubernetes` manager entry. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate. Since #86 (12-28) `ci.yml`
+(PR only) runs `kubectl kustomize . | kubeconform` with the cluster's pins (cluster CI skips other repos' Applications). Runtime: health checks only on gluetun, gluetun-norway, maintainerr, nrk-fetcher; no alerting in the repo.
 
 ## Decisions
 
@@ -34,6 +33,8 @@ nowhere. Runtime: health checks only on gluetun, gluetun-norway, maintainerr, nr
   per-service exclusion. No deploy has left an unhealthy container that we know of. Re-raise if one does.
 - Monitoring/alerting service (Uptime Kuma, Gatus, ntfy) or autoheal sidecar (2026-12-05): no such tool in any readable
   estate repo and no recorded outage; Docker's `unless-stopped` covers crashes. Re-raise if an outage goes unnoticed.
+- Alert on a deploy stuck in the queue (2026-12-29): the 12-27 runner outage was noticed (v2.18.0 cancelled by hand,
+  server-config releases tried), so it falls under the monitoring rejection above. Re-raise if a tag sits unnoticed.
 - Releasing to Katrine's server automatically after a green main deploy: the hand-made tag is the test gate (Decisions).
 
 ## Recent findings
@@ -51,7 +52,8 @@ nowhere. Runtime: health checks only on gluetun, gluetun-norway, maintainerr, nr
   no manifests 40.6 min (cluster#31 10:15:57 -> #79 10:56:32). `kubectl kustomize .` fails on #78's tree (rc=1), passes
   HEAD; pinned kubeconform (cluster's pins + CRDs catalog) 55/55 valid. cluster Lint job 14-23 s. Tag deploy v2.16.0
   failed on maintainerr-config connection refused, retagged same commit as v2.17.0 (green). See the tests-and-checks issue.
-- **releases-and-deployment** (2026-12-05): merge -> Nikolai's 12–15 s; tag by hand -> Katrine's 13 s (67 s when
-  pulling 9 images). Merge-to-release median ~19 min over 10 releases, max 57.8 h (v2.12.0, no runtime change). Same
-  commit and digests promoted, no builds. Every deploy recreates homepage, decluttarr, maintainerr-config (per-commit
-  bind-mount dir). Dispatch rollback never run (0 dispatch runs). No change advised; see the releases-and-deployment issue.
+- **releases-and-deployment** (2026-12-29): Katrine's server stuck on v2.17.0 (12-22). v2.18.0 queued 2.5 h with no
+  runner, cancelled; v2.19.0 (8 image bumps, first post-#78 deploy.yml/deploy.sh) queued 19.7 h at 00:14 12-29, so it
+  hits GitHub's 24 h self-hosted queue limit. server-config Release failed 14 and 4 min after each tag (media-server
+  likely down; cause unreadable). v2.16.0 failure was fixed by a new tag on the same commit, not a re-run. Argo CD
+  polls media-stack main (no reconciliation override; webhooks unreadable). See the releases-and-deployment issue.
