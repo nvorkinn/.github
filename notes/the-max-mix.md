@@ -62,9 +62,12 @@ CI (`.github/workflows/`):
   user unit `kiosk-server.service` (Node; spawns Soloist), both `Restart=always`, 2 s; no `StartLimit*`, `MemoryMax` or
   process-level crash handlers, so an uncaught error restarts kiosk-server (and Soloist with it). App heartbeat
   watchdog restarts a silent Chromium (3 min, backoff to 1 h). `kiosk-health` checks only the boot after an update. HW
-  watchdog 15 s. Journal persistent, 64 MB, on /data; app errors reach it via `POST /log`. Nothing reports off the Pi;
-  `sudo kiosk-status` over SSH/Tailscale is the diagnostic. Node's stdout and stderr both land at journal priority
-  info, so `-p warning` filters show none of them.
+  watchdog 15 s. Journal persistent, 64 MB, on /data; app errors reach it via `POST /log`, at real priority since #862.
+  Off the Pi (#860/#863/#1045): the web app sends a health report (`web/src/countdown/health.ts`, every 15 min, silent
+  on failure by design) to countdown-server, which publishes MQTT `v1/devices/<id>/status` for Devi (OFFLINE badge
+  after 20 min, pull only), `kiosk_up` + vitals to VictoriaMetrics, errors, problem changes and failed nightly updates
+  to VictoriaLogs (`service=countdown-kiosk`). No alert rules, no kiosk dashboard; a failed update is not in the MQTT
+  status. `sudo kiosk-status` over Tailscale is the on-Pi diagnostic.
 
 ## Decisions
 
@@ -88,6 +91,8 @@ CI (`.github/workflows/`):
 - `.github/actionlint.yaml` declares `ubuntu-26.04-arm` until actionlint knows it (1.7.12 is still latest on 2026-12-05).
 - Submodule bump PRs stay a manual merge and `bump-countdown-api.yml` stays a copy per repo (Nikolai, 2026-12-19,
   countdown #420 closed not planned). Don't re-raise without new evidence.
+- #860's alerts (offline, missed nightly, stuck/failed update, crash loop) were trimmed on 2026-12-05: health ping
+  plus update-failure logs only (countdown-server PR 684 closed). Re-raise only with a kiosk problem found late.
 - Stale words is weekly, not a PR check (`stale-words.yml` comment): a second full cspell pass, and a stale word harms
   nothing. Only repo in the estate with this check or `audit.yml` (gh search code, 2026-12-27).
 
@@ -119,7 +124,7 @@ CI (`.github/workflows/`):
   unused again after the 12-05 prune). Audit failed 12-21 (run 50832624820): nested semver 6.3.1/5.7.2,
   GHSA-rfgr-cjwv-66j6 (12-15), untouched by 5 grouped Renovate PRs; `npm audit fix --package-lock-only` = 24 lock
   lines. Renovate PRs need hand edits only for lint-rule majors (2/11). See the structure-and-build-tooling issue.
-- runtime-and-observability, 2026-12-05: recovery design is sound (restarts, heartbeat watchdog, A/B health check,
-  capped journal); past incidents #822 (HA socket half-open 17 h) and 2ba186a (clock jump) fixed. #822's 30 s ping
-  calls ws `ping()` while still CONNECTING, which throws and kills kiosk-server (reproduced with ws 8.23.1); kiosk-status
-  and README miss the nightly update unit and rollback lines. See the runtime-and-observability issue.
+- runtime-and-observability, 2026-12-29: #859's fixes landed (#861, #862). Since 12-05 the kiosks report off the Pi;
+  incidents #1046 (Spotify text in reported errors) and #1048 (journal lookup 45 s+, errors dropped) were found and
+  fixed the same day. Health-report failures are unlogged on the Pi but refusals show in countdown-server's access log;
+  a failed nightly reaches only VictoriaLogs. No change advised (estate: no push alerts until a problem is found late).
