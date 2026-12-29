@@ -11,7 +11,10 @@ selfHeal), so a push to main no longer runs any workflow here. Katrine's server 
 `secrets-map.json`. `homepage/`, `decluttarr/`, `maintainerr/` are shared app config (Compose bind mounts, k3s
 configMapGenerator). Every image pinned by digest; Renovate (shared preset, weekly) reads `k3s/*.yaml` via a
 `kubernetes` manager entry. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate; its original reason (app state in the checkout) lapsed 11-02. Since #86 (12-28) `ci.yml`
-(PR only) runs `kubectl kustomize . | kubeconform` with the cluster's pins (cluster CI skips other repos' Applications). Runtime: health checks only on gluetun, gluetun-norway, maintainerr, nrk-fetcher; no alerting in the repo.
+(PR only) runs `kubectl kustomize . | kubeconform` with the cluster's pins (cluster CI skips other repos' Applications). Runtime: Compose (Katrine) has `unless-stopped` everywhere, a healthcheck only on gluetun (maintainerr's from its image), log caps from
+the daemon (server-config#65). k3s: readiness probes on all but flaresolverr/decluttarr, no liveness, memory requests
+but no limits; pod logs reach VictoriaLogs via cluster's Fluent Bit; Maintainerr rules are a PostSync Job (backoffLimit 3).
+No alerting in either repo (Argo health shows on Homepage's tile since #84).
 
 ## Decisions
 
@@ -42,11 +45,11 @@ configMapGenerator). Every image pinned by digest; Renovate (shared preset, week
 
 ## Recent findings
 
-- **runtime-and-observability** (2026-12-05): restart policies fine; `maintainerr-config` (configure.py) is the one
-  silent failure: deploy ends <1 s after it starts (5/5 runs), exit code and log unread; failed once before (#56).
-  `docker compose wait` fails on an already-exited container (rc=1, compose 5.1.3); `docker logs -f` + `docker wait`
-  work. No image prune (digest-pinned images aren't dangling) or log caps in repo; host side unknown. See the
-  runtime-and-observability issue.
+- **runtime-and-observability** (2026-12-29): #70 done (#76 check, log caps). #76 caught v2.16.0 (run 50997585090):
+  configure.py's direct Sonarr call refused 1.6 s after Sonarr started; Maintainerr kept running so its health wait gave
+  no slack (v2.15.0 passed only because Maintainerr restarted too: 10.3 s). Hits Renovate PRs bumping sonarr/radarr
+  without maintainerr (12-07, 12-21). k3s Job retries, unaffected. #83: qBittorrent DNS broken in the Gluetun pod up to
+  4.4 d (12-23 to 12-27); no probe sees it, when it was noticed unknown. See the runtime-and-observability issue.
 - **structure-and-build-tooling** (2026-12-29): 12-05 items fixed (#69 dropped the images group and the copied Caddy
   comment). No build path (CI 0.3 min, deploy 0.2 min). The allowlist .gitignore dates from a7625ec1, when compose
   mounted `./config/<app>` state inside the checkout; state moved to /srv/appdata in 3aa493d1 (11-02) and deploy.sh

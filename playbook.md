@@ -172,6 +172,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   no message (reproduced twice, compose 5.1.3); only `unhealthy` fails it, so keep `start_period` + `retries` x
   `interval` inside the job. OpenBao: `bao status` with `BAO_ADDR=http://127.0.0.1:8200` exits 2 sealed, 0 unsealed
   (2.7.3, reproduced), a ready healthcheck for any repo running it.
+- **One-shot jobs that wait for one dependency.** A config job gated on one service's health also gets slack from that
+  service's restart, so it passes when everything restarts and fails when only its other dependencies do (media-stack
+  v2.16.0: Sonarr refused 1.6 s after start; 10.3 s of slack the deploy before). Check green runs by which containers
+  were recreated, and have the job wait for every service it calls. A Kubernetes PostSync Job with `backoffLimit` retries it.
 - **Rollback by older tag vs forward-only migrations.** "Promote an older tag" is a rollback only if the old code
   starts on the newer schema. Read what startup does with an unknown revision and reproduce it against the pinned
   migration library (Alembic 1.20.1 raises `CommandError: Can't locate revision`); check backup rotation that runs
@@ -225,7 +229,8 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   `log.info` is dropped and warnings print bare via the last-resort handler (reproduced, uvicorn 0.54.0). Grep src for
   `basicConfig|dictConfig|addHandler` before trusting info-level log lines (nrk-fetcher, 2026-12-26).
 - **Where the estate's telemetry goes.** countdown-server runs Fluent Bit (tails every container's json-file log on its
-  host, OTLP on 127.0.0.1:4318), VictoriaLogs and VictoriaMetrics (vmui dashboards in `victoria-metrics/dashboards`);
+  host, OTLP on 127.0.0.1:4318); on the k3s cluster a Fluent Bit DaemonSet tails every pod's log into the same
+  VictoriaLogs (nvor-labs/cluster `logs/`), VictoriaLogs and VictoriaMetrics (vmui dashboards in `victoria-metrics/dashboards`);
   countdown's pool and countdown-esp32's boards (via the broker) export metrics there. No alert rules (vmalert or other)
   in any readable repo; the only push alerts are devi's (ContainerWatcher -> FCM, unhealthy countdown containers), and
   devi shows the-max-mix kiosks' MQTT status (pull). New alerting was rejected in media-stack, countdown,
