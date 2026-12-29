@@ -10,7 +10,7 @@ selfHeal), so a push to main no longer runs any workflow here. Katrine's server 
 `deploy.yml` runs on `v*` tags only, from the self-hosted runner (`.github/scripts/deploy.sh`), secrets from OpenBao per
 `secrets-map.json`. `homepage/`, `decluttarr/`, `maintainerr/` are shared app config (Compose bind mounts, k3s
 configMapGenerator). Every image pinned by digest; Renovate (shared preset, weekly) reads `k3s/*.yaml` via a
-`kubernetes` manager entry. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate. Since #86 (12-28) `ci.yml`
+`kubernetes` manager entry. `.gitignore` is an allowlist (`/*` plus `!` entries), unique in the estate; its original reason (app state in the checkout) lapsed 11-02. Since #86 (12-28) `ci.yml`
 (PR only) runs `kubectl kustomize . | kubeconform` with the cluster's pins (cluster CI skips other repos' Applications). Runtime: health checks only on gluetun, gluetun-norway, maintainerr, nrk-fetcher; no alerting in the repo.
 
 ## Decisions
@@ -18,7 +18,7 @@ configMapGenerator). Every image pinned by digest; Renovate (shared preset, week
 - Merging to `main` reaches Nikolai's apps first (now via Argo CD), which is the test server; Katrine's only moves when
   a tag is pushed (README, `deploy.yml` header). This is the repo's test gate instead of CI.
 - Renovate runs weekly (`before 6am on monday`), not the preset's daily, because each merge restarts services on every
-  server (`renovate.json`). #66 also kept a docker-compose minor/patch/digest group; see structure finding.
+  server. No repo-level group since #69.
 
 ## Rejected ideas
 
@@ -35,6 +35,9 @@ configMapGenerator). Every image pinned by digest; Renovate (shared preset, week
   estate repo and no recorded outage; Docker's `unless-stopped` covers crashes. Re-raise if an outage goes unnoticed.
 - Alert on a deploy stuck in the queue (2026-12-29): the 12-27 runner outage was noticed (v2.18.0 cancelled by hand,
   server-config releases tried), so it falls under the monitoring rejection above. Re-raise if a tag sits unnoticed.
+- Renovate customManager for ci.yml's KUBERNETES_VERSION/KUBECONFORM_IMAGE/CRDS_CATALOG_REF (2026-12-29): they are
+  hand-copied from cluster's ci.yml and must track the real cluster; separate bumps per repo would drift. Re-raise if
+  they fall out of step with cluster.
 - Releasing to Katrine's server automatically after a green main deploy: the hand-made tag is the test gate (Decisions).
 
 ## Recent findings
@@ -44,10 +47,13 @@ configMapGenerator). Every image pinned by digest; Renovate (shared preset, week
   `docker compose wait` fails on an already-exited container (rc=1, compose 5.1.3); `docker logs -f` + `docker wait`
   work. No image prune (digest-pinned images aren't dangling) or log caps in repo; host side unknown. See the
   runtime-and-observability issue.
-- **structure-and-build-tooling** (2026-12-05): no build path to speed up. The kept `media stack images` group splits
-  the preset's single weekly PR in two (no other repo has a group rule; majors were merged 1–5 min after the routine
-  PR). Caddy comment copied 8x in docker-compose.yml; homepage kubernetes/proxmox.yaml equal Homepage's skeleton.
-  .gitignore allowlist judged not worth changing (12-05); it then hid the k3s files in #78 (fixed by #79). See the structure-and-build-tooling issue.
+- **structure-and-build-tooling** (2026-12-29): 12-05 items fixed (#69 dropped the images group and the copied Caddy
+  comment). No build path (CI 0.3 min, deploy 0.2 min). The allowlist .gitignore dates from a7625ec1, when compose
+  mounted `./config/<app>` state inside the checkout; state moved to /srv/appdata in 3aa493d1 (11-02) and deploy.sh
+  runs from a tar copy without .git, so the reason has lapsed (4 of the last 40 PRs edited it; #78 outage). busybox
+  in k3s/nrk.yaml is tag-only (#79), Renovate won't add the digest. actionlint.yaml still names `nikolai-server`.
+  Compose/k3s image pins duplicated but moved together by Renovate; no hand PR touched both since #78. See the
+  structure-and-build-tooling issue.
 - **tests-and-checks** (2026-12-27): #78 merged without `kustomization.yaml`/`k3s/` (allowlist .gitignore); Argo had
   no manifests 40.6 min (cluster#31 10:15:57 -> #79 10:56:32). `kubectl kustomize .` fails on #78's tree (rc=1), passes
   HEAD; pinned kubeconform (cluster's pins + CRDs catalog) 55/55 valid. cluster Lint job 14-23 s. Tag deploy v2.16.0

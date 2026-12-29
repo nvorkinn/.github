@@ -56,7 +56,7 @@ setup-uv without `version-file` takes the latest uv. Renovate's pre-commit manag
 hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hook, so uv.lock is its one pin
 (openapi-codegen's remote hook sat at 0.17.0 against 0.17.6).
   `config:recommended` updates existing digests but never adds one: an image added tag-only (e.g. when the registry
-  was unreachable) stays tag-only (home-stack: 4 images). Grep `image:` lines without `@sha256`; estate-wide
+  was unreachable) stays tag-only (home-stack: 4 images; media-stack busybox, added in #79). Grep `image:` lines without `@sha256`; estate-wide
   `docker:pinDigests` would also pin intentionally mutable tags (home-stack's dashboard `:main`).
 - **Narrow schedules on quiet repos.** Renovate opens PRs only when a run falls inside the schedule window.
   nrk-fetcher's `schedule:weekly` (Mon 0-3) gave 0 PRs in 3 Mondays (12-07..12-21) with a grouped update "Awaiting
