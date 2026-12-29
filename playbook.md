@@ -18,7 +18,10 @@ entries rather than adding.
 - **Main writes caches, PRs only read them.** A PR's cache is restorable only by that PR, and most PRs run once
   (countdown: 52/76), so a save on a PR run costs time and is rarely read. Buildx `cache-to` on a PR cost 9-42 s
   on the critical path in countdown (now `cache-to: ${{ github.event_name == 'push' && '...' || '' }}`, 9ca5f50c),
-  1-17 s in countdown-server; the-max-mix saves `.eslintcache` from main only.
+  1-17 s in countdown-server; the-max-mix saves `.eslintcache` from main only. Gradle's configuration cache kept
+  by `actions/cache` must follow this too: setup-gradle restores main's Gradle home, so a PR-saved configuration
+  entry can point at JARs that home lacks (devi 52485103140: ClassNotFoundException dev.detekt.cli.Main, green on
+  re-run). Use `actions/cache/restore` everywhere and `actions/cache/save` on push only.
 - **One setup-uv saver per cache key.** setup-uv saves by default, and its key (lockfile hash + Python) is the same in
   every job, so the first job to finish wins; a job that never runs `uv sync` saves an empty entry, and an exact hit is
   never re-saved. Only the job that installs the project saves (`save-cache: false` elsewhere). Costly only when
@@ -247,6 +250,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   them FROM-CACHE, so the path is never created and `actions/cache` saves nothing ("Path Validation Error"); only PRs
   that run them save, readable by that PR alone (devi's Robolectric JARs: 2 empty main runs, 223 MB per PR, first main
   save on the third). Check main's post-step log before calling such a cache working or broken.
+- **accept-screenshots trusts the whole job.** The shared workflow forces the named job's copied check to success
+  whatever step failed (nvorkinn/.github v1.14.0, `accept-screenshots.yml` ~l.204). Any check in that job that can
+  fail, or is skipped once the tests fail, goes unchecked on the accepted commit (devi's Kover floors). Keep such
+  steps out of the job, or gate the redraw on them.
 - **Cache pressure.** `gh api repos/<r>/actions/cache/usage` plus the oldest `last_accessed_at` in
   `actions/caches`: an oldest access well under 7 days means size eviction. Before calling it harmful, look for misses
   in step times (bimodal build or install steps); countdown-server at 10.9 GB showed none.

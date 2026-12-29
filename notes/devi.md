@@ -6,11 +6,13 @@ Memory for the estate reviewer, not documentation. Keep it short; replace stale 
 
 Kotlin Multiplatform: Ktor server (`:server`, image by Jib, Deploy on push to main), Compose app (`:app:shared`,
 Android, iOS), shared `:core`. Public, nvor-labs, Global PR Status (`create_global_pr_status.yml` + `all-checks.yml`).
-`ci.yml` has a `changes` job (dorny/paths-filter) feeding reusable `ci-server.yml`, `ci-android.yml`, `ci-ios.yml`;
+`ci.yml` has a `changes` job (dorny/paths-filter) feeding reusable `ci-server.yml`, `ci-android.yml` (jobs `test`,
+`build-and-lint`), `ci-ios.yml`, and `ci-e2e.yml` (Maestro on an emulator, push to main or by hand only);
 iOS (macos-26) runs only on workflow_dispatch since #47 (12-22); none dispatched by 12-24. `ci-lint.yml` (actionlint, zizmor,
 check-compose, spotless+detekt) runs inside CI. Build settings shared through `build-logic/` (#37); lefthook pre-commit. Gradle via
-setup-gradle (writes caches on main only); `GRADLE_CACHE_ENCRYPTION_KEY` passed to every job since #34 (12-22).
-Deploy (`deploy.yml`, push to main, not gated on CI): Jib image tagged by commit SHA -> ghcr, deploy over SSH Docker
+setup-gradle (writes caches on main only); configuration cache kept by separate actions/cache steps (d440097, 12-29).
+Screenshot tests (Roborazzi) fail on diffs by design; the `accept-screenshots` label commits new ones and copies checks.
+Deploy (now `release.yml` on a `v*` tag or by hand, PR to nvor-labs/cluster; the next lines describe the old deploy.yml): Jib image tagged by commit SHA -> ghcr, deploy over SSH Docker
 context via Tailscale, secrets from OpenBao by OIDC (`secrets-map.json`), `compose up --wait`; Trivy scan off the path.
 Rollback per README: re-run the deploy job of an earlier run (no rebuild, 30 days). The apps have no release pipeline:
 debug builds, installed by hand. Runtime (docker-compose.yml): server + mosquitto sidecar on nikolai-server, `unless-stopped`,
@@ -33,6 +35,7 @@ Repo was created 12-20; 36 PRs in the first three days, mostly auto-merged.
 - 2026-12-22 Drop the `changes` job: it now skips Android or server on about half of PR runs (12-21..22, 23 runs).
 - 2026-12-22 iOS on Renovate PRs (raised 12-21): #13's toolchain built green on main, and 2/21 main iOS jobs never got
   a macOS runner, so a gated Renovate PR would stall. Re-raise only if a Renovate merge breaks iOS on main.
+- 2026-12-29 Merge queue or strict up-to-date branches: 1 semantic merge break in 111 main pushes (12-09..29).
 
 ## Recent findings
 
@@ -52,6 +55,9 @@ Repo was created 12-20; 36 PRs in the first three days, mostly auto-merged.
   every new tag: 33/58 deploys restarted the server (~5 s down) for an identical image. JsonFile has no
   ignoreUnknownKeys: rollback across 734b809 would empty notifications.json. See the issue.
 
-- **tests-and-checks** (2026-12-22): PR check median 88 s (23 runs), Android job is the path (~147 s). Config-cache
-  key since #34 saved no entry (0 in actions/caches, 4/4 runs "no cached configuration"). Cache at 10.5 GB cap, oldest
-  entry ~2.5 h old; no PR-path misses seen. Main iOS: 7/18 queued 5-10 min, 2/21 never acquired.
+- **tests-and-checks** (2026-12-29): 12-29 added R8 release + lintRelease, typed detekt, Kover floors to ci-android
+  (the "+41%" flag is scope, not slowdown); build-and-lint 335-483 s on 5 PR runs, all config-cache misses from
+  build-script churn. Steady state caches fine (52550158511: config cache reused, 65 from cache). Config-cache
+  actions/cache steps save on PRs: one ClassNotFoundException dev.detekt.cli.Main flake (52485103140 attempt 1).
+  accept-screenshots forces "android / test" green, and the coverage floors are skipped when tests fail. Main broke
+  once (#102, stale base, detekt LongMethod). See the issue.
