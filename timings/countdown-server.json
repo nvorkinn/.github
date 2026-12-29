@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/countdown-server",
- "collected_at": "2026-12-28T21:32:48Z",
+ "collected_at": "2026-12-29T00:07:27Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/claude-code-review.yml": {
@@ -10,6 +10,72 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 52399958296,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-28T22:33:01Z",
+       "duration_s": 49,
+       "head_sha": "523b97c7e161fa8b96fd3845f666f3705288bb84",
+       "jobs": [
+        {
+         "name": "Global PR Status",
+         "conclusion": "failure",
+         "started_at": "2026-12-28T22:33:08Z",
+         "completed_at": "2026-12-28T22:35:10Z",
+         "duration_s": 122,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "claude-review",
+         "conclusion": "success",
+         "started_at": "2026-12-28T22:33:08Z",
+         "completed_at": "2026-12-28T22:33:49Z",
+         "duration_s": 41,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Checkout repository",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run Claude Code Review",
+           "conclusion": "success",
+           "duration_s": 36
+          },
+          {
+           "number": 5,
+           "name": "Post Run Claude Code Review",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 6,
+           "name": "Post Checkout repository",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 52360153481,
        "event": "pull_request",
@@ -1181,55 +1247,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-27T12:29:05Z",
        "duration_s": 50,
-       "head_sha": "f0346da4b11a232ba281276f781ba4aa2d0a2f41",
-       "jobs": [
-        {
-         "name": "claude-review",
-         "conclusion": "success",
-         "started_at": "2026-12-27T12:29:23Z",
-         "completed_at": "2026-12-27T12:29:55Z",
-         "duration_s": 32,
-         "queue_s": 17,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Checkout repository",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run Claude Code Review",
-           "conclusion": "success",
-           "duration_s": 27
-          },
-          {
-           "number": 5,
-           "name": "Post Run Claude Code Review",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 6,
-           "name": "Post Checkout repository",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 7,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "f0346da4b11a232ba281276f781ba4aa2d0a2f41"
       },
       {
        "id": 51880846881,
@@ -1374,25 +1392,9 @@
        "created_at": "2026-12-23T12:07:06Z",
        "duration_s": 75,
        "head_sha": "35e5836da9804d371363a45ef41c4b7c2b0a99e9"
-      },
-      {
-       "id": 51235546313,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-23T03:13:28Z",
-       "duration_s": 40,
-       "head_sha": "20c501f094478faa3627defeede7f1dd5bb6051c"
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 8,
-       "successes": 5,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 40
-      },
       "2026-12-09": {
        "runs": 33,
        "successes": 30,
@@ -1513,11 +1515,11 @@
        "median_s": 50
       },
       "2026-12-28": {
-       "runs": 21,
-       "successes": 18,
+       "runs": 22,
+       "successes": 19,
        "failures": 0,
        "reruns": 0,
-       "median_s": 39
+       "median_s": 40
       }
      }
     }
@@ -1530,6 +1532,15 @@
    "contexts": {
     "other": {
      "recent": [
+      {
+       "id": 52400077805,
+       "event": "issue_comment",
+       "conclusion": "skipped",
+       "run_attempt": 1,
+       "created_at": "2026-12-28T22:33:46Z",
+       "duration_s": 1,
+       "head_sha": "e19fb285f2021c9f1dfa2a53f122028188af9c80"
+      },
       {
        "id": 52360590713,
        "event": "issue_comment",
@@ -1880,25 +1891,9 @@
        "created_at": "2026-12-24T01:16:25Z",
        "duration_s": 1,
        "head_sha": "e389356e9e69ea62f452fe5ef8379cf79e1b80a5"
-      },
-      {
-       "id": 51456139097,
-       "event": "issue_comment",
-       "conclusion": "skipped",
-       "run_attempt": 1,
-       "created_at": "2026-12-23T22:44:07Z",
-       "duration_s": 1,
-       "head_sha": "e3807370b88b590a574ce99f05037d75901d5c2e"
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 3,
-       "successes": 0,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": null
-      },
       "2026-12-09": {
        "runs": 9,
        "successes": 0,
@@ -2012,7 +2007,7 @@
        "median_s": null
       },
       "2026-12-28": {
-       "runs": 22,
+       "runs": 23,
        "successes": 0,
        "failures": 0,
        "reruns": 0,
@@ -6763,13 +6758,6 @@
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 1,
-       "successes": 1,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 21
-      },
       "2026-12-13": {
        "runs": 2,
        "successes": 2,
@@ -11506,13 +11494,6 @@
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 24
-      },
       "2026-12-09": {
        "runs": 9,
        "successes": 9,
@@ -16417,13 +16398,6 @@
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 74
-      },
       "2026-12-09": {
        "runs": 9,
        "successes": 9,
@@ -17321,6 +17295,87 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 52399958338,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-28T22:33:01Z",
+       "duration_s": 27,
+       "head_sha": "523b97c7e161fa8b96fd3845f666f3705288bb84",
+       "jobs": [
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2026-12-28T22:33:11Z",
+         "completed_at": "2026-12-28T22:33:28Z",
+         "duration_s": 17,
+         "queue_s": 9,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Install Biome",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 6,
+           "name": "Run pre-commit",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 12,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 13,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 52360153566,
        "event": "pull_request",
@@ -18921,79 +18976,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-27T23:45:40Z",
        "duration_s": 25,
-       "head_sha": "41f027325e9e049e68c46d9105a0d0dab89973f1",
-       "jobs": [
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-27T23:45:46Z",
-         "completed_at": "2026-12-27T23:46:04Z",
-         "duration_s": 18,
-         "queue_s": 5,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Install Biome",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 6,
-           "name": "Run pre-commit",
-           "conclusion": "success",
-           "duration_s": 7
-          },
-          {
-           "number": 10,
-           "name": "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 11,
-           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 12,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 13,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "41f027325e9e049e68c46d9105a0d0dab89973f1"
       },
       {
        "id": 52108616478,
@@ -19147,25 +19130,9 @@
        "created_at": "2026-12-23T03:10:52Z",
        "duration_s": 33,
        "head_sha": "dd5d512da8ba9beb3c37d6844929adb1c599ba6c"
-      },
-      {
-       "id": 51234625816,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-23T03:07:41Z",
-       "duration_s": 27,
-       "head_sha": "62f7c651406436364cb57b0c9d00b5a5a6c82ba0"
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 8,
-       "successes": 7,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 136
-      },
       "2026-12-09": {
        "runs": 33,
        "successes": 26,
@@ -19286,8 +19253,8 @@
        "median_s": 27
       },
       "2026-12-28": {
-       "runs": 21,
-       "successes": 19,
+       "runs": 22,
+       "successes": 20,
        "failures": 0,
        "reruns": 0,
        "median_s": 32
@@ -21098,13 +21065,6 @@
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 95
-      },
       "2026-12-09": {
        "runs": 9,
        "successes": 9,
@@ -24460,13 +24420,6 @@
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 2,
-       "successes": 2,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 141
-      },
       "2026-12-09": {
        "runs": 2,
        "successes": 2,
@@ -45238,13 +45191,6 @@
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 2,
-       "successes": 2,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 126
-      },
       "2026-12-09": {
        "runs": 2,
        "successes": 2,
@@ -45361,6 +45307,15 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 52399958332,
+       "event": "pull_request",
+       "conclusion": "failure",
+       "run_attempt": 1,
+       "created_at": "2026-12-28T22:33:01Z",
+       "duration_s": 112,
+       "head_sha": "523b97c7e161fa8b96fd3845f666f3705288bb84"
+      },
       {
        "id": 52360153104,
        "event": "pull_request",
@@ -55803,25 +55758,9 @@
        "created_at": "2026-12-23T03:10:52Z",
        "duration_s": 117,
        "head_sha": "dd5d512da8ba9beb3c37d6844929adb1c599ba6c"
-      },
-      {
-       "id": 51234625672,
-       "event": "pull_request",
-       "conclusion": "failure",
-       "run_attempt": 1,
-       "created_at": "2026-12-23T03:07:41Z",
-       "duration_s": 112,
-       "head_sha": "62f7c651406436364cb57b0c9d00b5a5a6c82ba0"
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 8,
-       "successes": 4,
-       "failures": 3,
-       "reruns": 0,
-       "median_s": 218
-      },
       "2026-12-09": {
        "runs": 33,
        "successes": 10,
@@ -55942,9 +55881,9 @@
        "median_s": 132
       },
       "2026-12-28": {
-       "runs": 21,
+       "runs": 22,
        "successes": 16,
-       "failures": 0,
+       "failures": 1,
        "reruns": 0,
        "median_s": 108
       }
@@ -69324,13 +69263,6 @@
       }
      ],
      "daily": {
-      "2026-12-08": {
-       "runs": 4,
-       "successes": 4,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 144
-      },
       "2026-12-09": {
        "runs": 9,
        "successes": 9,

@@ -1,70 +1,70 @@
 # CI timings: nvor-labs/countdown-server
 
-Collected 2026-12-28T21:32:48Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-29T00:07:27Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 253 | 0 | 0.7 | 1.1 | +12% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 244 | 4 | 0.5 | 0.8 | +10% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 244 | 40 | 1.8 | 2.5 | +48% |
-| Claude Code | `.github/workflows/claude.yml` | other | other | 154 | 0 | - | - | too few runs |
-| Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 148 | 0 | 0.5 | 1.1 | +46% |
-| CodeQL | `.github/workflows/codeql.yml` | ci | push | 148 | 0 | 1.4 | 1.8 | +3% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 148 | 0 | 0.5 | 0.8 | -17% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 148 | 1 | 1.9 | 3.1 | +43% |
-| Release | `.github/workflows/release.yml` | release | other | 47 | 4 | 2.8 | 3.7 | -3% |
-| Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 37 | 0 | 0.5 | 0.7 | +11% |
-| Promote | `.github/workflows/promote.yml` | release | other | 35 | 1 | 2.1 | 3.9 | -58% |
+| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 246 | 0 | 0.7 | 1.1 | +14% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 237 | 4 | 0.5 | 0.8 | +10% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 237 | 38 | 1.8 | 2.5 | +48% |
+| Claude Code | `.github/workflows/claude.yml` | other | other | 152 | 0 | - | - | too few runs |
+| Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 144 | 0 | 0.5 | 1.1 | +46% |
+| CodeQL | `.github/workflows/codeql.yml` | ci | push | 144 | 0 | 1.4 | 1.8 | +3% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 144 | 0 | 0.5 | 0.8 | -17% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 144 | 1 | 1.9 | 3.1 | +43% |
+| Release | `.github/workflows/release.yml` | release | other | 45 | 4 | 2.8 | 3.7 | -3% |
+| Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 36 | 0 | 0.5 | 0.7 | +11% |
+| Promote | `.github/workflows/promote.yml` | release | other | 33 | 1 | 2.1 | 3.9 | -58% |
 | CodeQL | `.github/workflows/codeql.yml` | ci | other | 3 | 0 | 1.2 | 1.3 | too few runs |
 | Tests | `.github/workflows/tests.yml` | ci | other | 1 | 0 | 2.4 | 2.4 | too few runs |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | other | 0 | 0 | 13.2 | 147.4 | too few runs |
 | CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 0 | 0 | 1.1 | 1.4 | too few runs |
 
-## Daily trend (oldest first, 2026-12-08 to 2026-12-28)
+## Daily trend (oldest first, 2026-12-09 to 2026-12-29)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Claude Code Review (pull_request)
-  - median: 0.7 0.6 0.6 0.7 0.9 0.6 - 0.6 . . 0.7 0.7 0.6 1.6 0.8 0.7 0.8 0.7 - 0.8 0.7
-  - failed: 0 0 0 0 0 0 0 0 . . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 0.6 0.6 0.7 0.9 0.6 - 0.6 . . 0.7 0.7 0.6 1.6 0.8 0.7 0.8 0.7 - 0.8 0.7 .
+  - failed: 0 0 0 0 0 0 0 . . 0 0 0 0 0 0 0 0 0 0 0 .
 - Lint (pull_request)
-  - median: 2.3 0.5 0.4 0.5 0.4 0.4 0.4 0.5 . . 0.5 0.5 0.5 0.5 0.5 0.4 0.5 0.4 0.4 0.5 0.5
-  - failed: 0 0 0 0 0 0 0 0 . . 0 2 0 0 1 1 0 0 0 0 0
+  - median: 0.5 0.4 0.5 0.4 0.4 0.4 0.5 . . 0.5 0.5 0.5 0.5 0.5 0.4 0.5 0.4 0.4 0.5 0.5 .
+  - failed: 0 0 0 0 0 0 0 . . 0 2 0 0 1 1 0 0 0 0 0 .
 - Tests (pull_request)
-  - median: 3.6 1.9 1.4 1.8 1.5 2.0 1.7 1.6 . . 2.4 1.7 1.6 1.7 1.7 1.7 1.8 1.7 1.9 2.2 1.8
-  - failed: 3 11 3 11 0 1 0 2 . . 3 1 0 0 2 1 2 0 0 0 0
+  - median: 1.9 1.4 1.8 1.5 2.0 1.7 1.6 . . 2.4 1.7 1.6 1.7 1.7 1.7 1.8 1.7 1.9 2.2 1.8 .
+  - failed: 11 3 11 0 1 0 2 . . 3 1 0 0 2 1 2 0 0 0 1 .
 - Claude Code (other)
-  - median: - - - - - - . - . . - - - - - - - - - - -
-  - failed: 0 0 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0
+  - median: - - - - - . - . . - - - - - - - - - - - .
+  - failed: 0 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 .
 - Cloudflare (push)
-  - median: 0.4 0.3 0.4 0.4 0.4 0.3 . 0.4 . . 0.5 0.5 0.5 0.8 0.5 0.4 0.5 1.1 0.5 0.6 0.5
-  - failed: 0 0 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 0.3 0.4 0.4 0.4 0.3 . 0.4 . . 0.5 0.5 0.5 0.8 0.5 0.4 0.5 1.1 0.5 0.6 0.5 .
+  - failed: 0 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 .
 - CodeQL (push)
-  - median: 1.2 1.2 1.3 1.3 1.2 1.2 . 1.2 . . 1.4 1.3 1.1 1.5 1.4 1.4 1.4 2.0 1.4 1.3 1.4
-  - failed: 0 0 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 1.2 1.3 1.3 1.2 1.2 . 1.2 . . 1.4 1.3 1.1 1.5 1.4 1.4 1.4 2.0 1.4 1.3 1.4 .
+  - failed: 0 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 .
 - Lint (push)
-  - median: 1.6 0.5 0.5 0.4 0.4 0.5 . 0.5 . . 0.5 0.4 0.6 0.5 0.5 0.5 0.7 0.8 0.4 0.5 0.5
-  - failed: 0 0 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 0.5 0.5 0.4 0.4 0.5 . 0.5 . . 0.5 0.4 0.6 0.5 0.5 0.5 0.7 0.8 0.4 0.5 0.5 .
+  - failed: 0 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 .
 - Tests (push)
-  - median: 2.4 1.5 1.7 2.6 2.1 2.1 . 1.6 . . 4.9 2.0 1.8 2.5 1.7 1.7 1.9 3.1 2.3 2.3 2.5
-  - failed: 0 0 0 1 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 1.5 1.7 2.6 2.1 2.1 . 1.6 . . 4.9 2.0 1.8 2.5 1.7 1.7 1.9 3.1 2.3 2.3 2.5 .
+  - failed: 0 0 1 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 .
 - Release (other)
-  - median: 2.1 3.1 2.4 2.0 3.3 3.4 3.1 2.9 2.8 . . 3.2 2.6 . 2.9 2.3 2.3 . . 2.7 2.4
-  - failed: 0 0 0 2 0 0 0 0 0 . . 0 0 . 1 1 0 . . 0 0
+  - median: 3.1 2.4 2.0 3.3 3.4 3.1 2.9 2.8 . . 3.2 2.6 . 2.9 2.3 2.3 . . 2.7 2.4 .
+  - failed: 0 0 2 0 0 0 0 0 . . 0 0 . 1 1 0 . . 0 0 .
 - Cloudflare (pull_request)
-  - median: 0.3 . . . . 0.5 0.4 0.4 . . 0.5 0.5 . . 0.5 0.5 0.4 . . 0.7 0.5
-  - failed: 0 . . . . 0 0 0 . . 0 0 . . 0 0 0 . . 0 0
+  - median: . . . . 0.5 0.4 0.4 . . 0.5 0.5 . . 0.5 0.5 0.4 . . 0.7 0.5 .
+  - failed: . . . . 0 0 0 . . 0 0 . . 0 0 0 . . 0 0 .
 - Promote (other)
-  - median: 2.4 2.4 1.9 2.9 2.1 2.1 . 1.7 1.7 . . 2.5 1.8 . 2.4 0.9 6.1 . . 0.9 2.1
-  - failed: 0 0 0 0 0 0 . 0 0 . . 0 0 . 1 0 0 . . 0 0
+  - median: 2.4 1.9 2.9 2.1 2.1 . 1.7 1.7 . . 2.5 1.8 . 2.4 0.9 6.1 . . 0.9 2.1 .
+  - failed: 0 0 0 0 0 . 0 0 . . 0 0 . 1 0 0 . . 0 0 .
 - CodeQL (other)
-  - median: . . . . . . 1.1 . . . . . . 1.2 . . . . . . 1.3
-  - failed: . . . . . . 0 . . . . . . 0 . . . . . . 0
+  - median: . . . . . 1.1 . . . . . . 1.2 . . . . . . 1.3 .
+  - failed: . . . . . 0 . . . . . . 0 . . . . . . 0 .
 - Tests (other)
-  - median: . . . . . . . . . . . . . . . . . . . . 2.4
-  - failed: . . . . . . . . . . . . . . . . . . . . 0
+  - median: . . . . . . . . . . . . . . . . . . . 2.4 .
+  - failed: . . . . . . . . . . . . . . . . . . . 0 .
 - Cloudflare (other)
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
@@ -78,8 +78,8 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 6 | 1.7 | 1.8 | 0 |
-| claude-review | 20 | 0.5 | 0.7 | 7 |
+| Global PR Status | 7 | 1.8 | 2.0 | 0 |
+| claude-review | 20 | 0.6 | 0.7 | 7 |
 
 Slowest steps of claude-review: Run Claude Code Review 0.5 (p90 0.6).
 

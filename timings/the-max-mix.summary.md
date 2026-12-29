@@ -1,88 +1,85 @@
 # CI timings: nvor-labs/the-max-mix
 
-Collected 2026-12-28T21:32:48Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-29T00:07:27Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| E2E reports and screenshots | `.github/workflows/e2e-publish.yml` | ci | other | 520 | 2 | 0.4 | 0.5 | +9% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 312 | 17 | 0.9 | 1.7 | -25% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 312 | 63 | 1.2 | 1.7 | +38% |
-| Image bundle | `.github/workflows/image.yml` | release | pull_request | 309 | 2 | 0.3 | 2.8 | -18% |
-| CodeQL | `.github/workflows/codeql.yml` | ci | push | 199 | 0 | 2.5 | 3.1 | -10% |
-| Image bundle | `.github/workflows/image.yml` | release | push | 199 | 0 | 3.3 | 4.8 | +13% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 199 | 0 | 1.9 | 2.2 | -3% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 199 | 6 | 1.1 | 1.4 | -10% |
-| Release | `.github/workflows/release.yml` | release | other | 61 | 2 | 3.1 | 4.3 | +21% |
-| Promote | `.github/workflows/promote.yml` | other | other | 51 | 3 | 4.5 | 7.3 | +30% (regression) |
-| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | other | 40 | 0 | 0.3 | 0.5 | +0% |
-| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | push | 35 | 0 | 0.3 | 0.4 | -8% |
+| E2E reports and screenshots | `.github/workflows/e2e-publish.yml` | ci | other | 477 | 2 | 0.4 | 0.5 | +9% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 286 | 17 | 0.9 | 1.7 | -25% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 286 | 63 | 1.2 | 1.7 | +38% |
+| Image bundle | `.github/workflows/image.yml` | release | pull_request | 284 | 0 | 0.3 | 2.8 | -18% |
+| CodeQL | `.github/workflows/codeql.yml` | ci | push | 183 | 0 | 2.5 | 3.1 | -10% |
+| Image bundle | `.github/workflows/image.yml` | release | push | 183 | 0 | 3.3 | 4.8 | +13% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 183 | 0 | 1.9 | 2.2 | -3% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 183 | 6 | 1.1 | 1.4 | -10% |
+| Release | `.github/workflows/release.yml` | release | other | 52 | 0 | 3.1 | 4.3 | +21% |
+| Promote | `.github/workflows/promote.yml` | other | other | 46 | 3 | 4.5 | 7.3 | +30% (regression) |
+| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | other | 38 | 0 | 0.3 | 0.5 | +0% |
+| Bump countdown-api | `.github/workflows/bump-countdown-api.yml` | ci | push | 33 | 0 | 0.3 | 0.4 | -8% |
 | Accept screenshots | `.github/workflows/accept-screenshots.yml` | ci | pull_request | 20 | 0 | 0.6 | 1.0 | +26% |
-| Image bundle | `.github/workflows/image.yml` | release | other | 16 | 0 | 0.1 | 0.1 | too few runs |
 | Audit | `.github/workflows/audit.yml` | other | other | 3 | 1 | 0.3 | 0.4 | too few runs |
 | CodeQL | `.github/workflows/codeql.yml` | ci | other | 3 | 0 | 1.8 | 2.2 | too few runs |
 | Stale words | `.github/workflows/stale-words.yml` | other | other | 3 | 2 | 0.4 | 0.5 | too few runs |
 | CodeQL | `.github/workflows/codeql.yml` | ci | pull_request | 0 | 0 | 1.5 | 1.6 | too few runs |
 | E2E | `.github/workflows/e2e.yml` | other | other | 0 | 0 | 1.4 | 1.6 | too few runs |
 | Flutter proof | `.github/workflows/flutter-proof.yml` | other | other | 0 | 0 | 1.5 | 1.6 | too few runs |
+| Image bundle | `.github/workflows/image.yml` | release | other | 0 | 0 | 0.1 | 0.1 | too few runs |
 | Kiosk shell | `.github/workflows/kiosk-shell.yml` | other | other | 0 | 0 | 5.6 | 5.6 | too few runs |
 
-## Daily trend (oldest first, 2026-12-08 to 2026-12-28)
+## Daily trend (oldest first, 2026-12-09 to 2026-12-29)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - E2E reports and screenshots (other)
-  - median: 0.5 0.6 0.4 0.3 0.3 0.4 . 0.3 0.5 . 0.4 0.4 0.4 0.5 0.4 0.4 0.4 0.3 0.3 0.5 0.4
-  - failed: 0 0 2 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 0.6 0.4 0.3 0.3 0.4 . 0.3 0.5 . 0.4 0.4 0.4 0.5 0.4 0.4 0.4 0.3 0.3 0.5 0.4 .
+  - failed: 0 2 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0 .
 - Lint (pull_request)
-  - median: 0.8 1.5 0.9 0.8 0.8 0.9 . 0.8 0.9 . 2.3 1.1 0.8 1.7 0.8 0.8 0.9 1.7 1.9 1.7 0.8
-  - failed: 0 0 3 4 4 3 . 1 0 . 1 1 0 0 0 0 0 0 0 0 0
+  - median: 1.5 0.9 0.8 0.8 0.9 . 0.8 0.9 . 2.3 1.1 0.8 1.7 0.8 0.8 0.9 1.7 1.9 1.7 0.8 .
+  - failed: 0 3 4 4 3 . 1 0 . 1 1 0 0 0 0 0 0 0 0 0 .
 - Tests (pull_request)
-  - median: 1.1 1.0 1.1 1.0 0.9 0.9 . 1.1 1.0 . 1.4 1.4 1.1 1.0 1.1 1.0 1.4 1.0 0.9 1.2 1.3
-  - failed: 0 0 7 9 21 0 . 0 0 . 1 1 7 2 1 4 3 0 0 0 7
+  - median: 1.0 1.1 1.0 0.9 0.9 . 1.1 1.0 . 1.4 1.4 1.1 1.0 1.1 1.0 1.4 1.0 0.9 1.2 1.3 .
+  - failed: 0 7 9 21 0 . 0 0 . 1 1 7 2 1 4 3 0 0 0 7 .
 - Image bundle (pull_request)
-  - median: 0.2 0.2 0.2 0.2 0.2 1.4 . 0.3 3.5 . 4.2 0.3 0.2 0.2 0.5 0.3 0.2 0.2 0.3 0.3 0.3
-  - failed: 2 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 0.2 0.2 0.2 0.2 1.4 . 0.3 3.5 . 4.2 0.3 0.2 0.2 0.5 0.3 0.2 0.2 0.3 0.3 0.3 .
+  - failed: 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0 .
 - CodeQL (push)
-  - median: 1.6 1.5 1.6 1.6 1.5 1.5 . 1.7 1.8 . 2.3 2.5 2.4 2.4 2.6 2.4 2.4 2.3 2.8 2.3 2.4
-  - failed: 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 1.5 1.6 1.6 1.5 1.5 . 1.7 1.8 . 2.3 2.5 2.4 2.4 2.6 2.4 2.4 2.3 2.8 2.3 2.4 .
+  - failed: 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0 .
 - Image bundle (push)
-  - median: 4.2 2.9 2.9 2.7 2.7 3.0 . 3.0 4.0 . 4.1 3.2 2.8 3.8 3.6 2.9 3.5 3.3 3.4 3.0 3.5
-  - failed: 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 2.9 2.9 2.7 2.7 3.0 . 3.0 4.0 . 4.1 3.2 2.8 3.8 3.6 2.9 3.5 3.3 3.4 3.0 3.5 .
+  - failed: 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0 .
 - Lint (push)
-  - median: 1.5 1.6 1.7 1.6 1.6 1.8 . 1.9 1.9 . 2.4 2.2 1.9 1.9 1.8 1.6 1.9 1.8 2.0 2.1 1.9
-  - failed: 0 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0
+  - median: 1.6 1.7 1.6 1.6 1.8 . 1.9 1.9 . 2.4 2.2 1.9 1.9 1.8 1.6 1.9 1.8 2.0 2.1 1.9 .
+  - failed: 0 0 0 0 0 . 0 0 . 0 0 0 0 0 0 0 0 0 0 0 .
 - Tests (push)
-  - median: 1.1 1.1 1.1 0.9 0.9 1.1 . 1.1 1.1 . 1.4 1.3 1.1 1.5 1.0 1.4 1.1 1.3 1.4 1.1 1.1
-  - failed: 0 0 0 1 0 0 . 0 0 . 0 2 0 1 0 1 0 0 0 0 1
+  - median: 1.1 1.1 0.9 0.9 1.1 . 1.1 1.1 . 1.4 1.3 1.1 1.5 1.0 1.4 1.1 1.3 1.4 1.1 1.1 .
+  - failed: 0 0 1 0 0 . 0 0 . 0 2 0 1 0 1 0 0 0 0 1 .
 - Release (other)
-  - median: 4.2 4.9 3.8 3.5 3.2 2.8 . 2.9 . . . 3.1 2.7 . 3.9 3.5 2.8 . . 3.4 3.7
-  - failed: 2 0 0 0 0 0 . 0 . . . 0 0 . 0 0 0 . . 0 0
+  - median: 4.9 3.8 3.5 3.2 2.8 . 2.9 . . . 3.1 2.7 . 3.9 3.5 2.8 . . 3.4 3.7 .
+  - failed: 0 0 0 0 0 . 0 . . . 0 0 . 0 0 0 . . 0 0 .
 - Promote (other)
-  - median: 9.0 4.0 4.5 5.0 4.1 4.3 . 4.4 4.2 . . 4.3 4.1 . 5.4 5.0 4.8 . . 4.7 6.2
-  - failed: 0 0 1 1 0 0 . 0 0 . . 0 1 . 0 0 0 . . 0 0
+  - median: 4.0 4.5 5.0 4.1 4.3 . 4.4 4.2 . . 4.3 4.1 . 5.4 5.0 4.8 . . 4.7 6.2 .
+  - failed: 0 1 1 0 0 . 0 0 . . 0 1 . 0 0 0 . . 0 0 .
 - Bump countdown-api (other)
-  - median: 0.2 0.3 0.3 0.3 0.3 . . 0.3 . . . 0.4 . 0.3 0.3 . 0.4 0.6 . 0.3 0.5
-  - failed: 0 0 0 0 0 . . 0 . . . 0 . 0 0 . 0 0 . 0 0
+  - median: 0.3 0.3 0.3 0.3 . . 0.3 . . . 0.4 . 0.3 0.3 . 0.4 0.6 . 0.3 0.5 .
+  - failed: 0 0 0 0 . . 0 . . . 0 . 0 0 . 0 0 . 0 0 .
 - Bump countdown-api (push)
-  - median: 0.2 0.3 0.3 0.2 0.2 . . 0.3 . . . 0.3 . 0.3 0.3 . 0.5 0.3 . 0.2 0.3
-  - failed: 0 0 0 0 0 . . 0 . . . 0 . 0 0 . 0 0 . 0 0
+  - median: 0.3 0.3 0.2 0.2 . . 0.3 . . . 0.3 . 0.3 0.3 . 0.5 0.3 . 0.2 0.3 .
+  - failed: 0 0 0 0 . . 0 . . . 0 . 0 0 . 0 0 . 0 0 .
 - Accept screenshots (pull_request)
-  - median: . . . . 0.5 . . . . . . . 0.6 0.8 . 0.8 0.6 . . . 0.8
-  - failed: . . . . 0 . . . . . . . 0 0 . 0 0 . . . 0
-- Image bundle (other)
-  - median: 0.1 . . . . . . . . . . . . . . . . . . . .
-  - failed: 0 . . . . . . . . . . . . . . . . . . . .
+  - median: . . . 0.5 . . . . . . . 0.6 0.8 . 0.8 0.6 . . . 0.8 .
+  - failed: . . . 0 . . . . . . . 0 0 . 0 0 . . . 0 .
 - Audit (other)
-  - median: . . . . . . . 0.4 . . . . . - . . . . . . 0.3
-  - failed: . . . . . . . 0 . . . . . 1 . . . . . . 0
+  - median: . . . . . . 0.4 . . . . . - . . . . . . 0.3 .
+  - failed: . . . . . . 0 . . . . . 1 . . . . . . 0 .
 - CodeQL (other)
-  - median: . . . . . 1.9 . . . . . 2.3 . . . . . . 2.2 . .
-  - failed: . . . . . 0 . . . . . 0 . . . . . . 0 . .
+  - median: . . . . 1.9 . . . . . 2.3 . . . . . . 2.2 . . .
+  - failed: . . . . 0 . . . . . 0 . . . . . . 0 . . .
 - Stale words (other)
-  - median: . . . . . . . - . . . . . - . . . . . . 0.4
-  - failed: . . . . . . . 1 . . . . . 1 . . . . . . 0
+  - median: . . . . . . - . . . . . - . . . . . . 0.4 .
+  - failed: . . . . . . 1 . . . . . 1 . . . . . . 0 .
 - CodeQL (pull_request)
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
@@ -90,6 +87,9 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
 - Flutter proof (other)
+  - median: . . . . . . . . . . . . . . . . . . . . .
+  - failed: . . . . . . . . . . . . . . . . . . . . .
+- Image bundle (other)
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
 - Kiosk shell (other)
@@ -233,15 +233,6 @@ Slowest steps of bump: Move the submodule to countdown-api's main and open or up
 
 Slowest steps of accept-screenshots / accept: Copy the checks to the new commit 0.1 (p90 0.1).
 
-### Image bundle (other, 20 successful runs)
-
-| Job | Runs | Median | p90 | Median queue (s) |
-|---|---|---|---|---|
-| forget | 20 | 0.1 | 0.1 | 2 |
-| build | 20 | 0.0 | 0.0 | 0 |
-| plan | 20 | 0.0 | 0.0 | 0 |
-| publish | 20 | 0.0 | 0.0 | 0 |
-
 ### Audit (other, 3 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
@@ -304,6 +295,15 @@ Slowest steps of test (3): Run Playwright shard 0.7 (p90 0.8); Run npm run test:
 | Global PR Status | 2 | 0.8 | 0.9 | 0 |
 
 Slowest steps of bundle: Install Flutter and flutterpi_tool 0.9 (p90 0.9); Run flutterpi_tool build --arch=arm64 --cpu=pi5 --release 0.3 (p90 0.4); Run flutter analyze 0.1 (p90 0.1).
+
+### Image bundle (other, 20 successful runs)
+
+| Job | Runs | Median | p90 | Median queue (s) |
+|---|---|---|---|---|
+| forget | 20 | 0.1 | 0.1 | 2 |
+| build | 20 | 0.0 | 0.0 | 0 |
+| plan | 20 | 0.0 | 0.0 | 0 |
+| publish | 20 | 0.0 | 0.0 | 0 |
 
 ### Kiosk shell (other, 1 successful runs)
 
