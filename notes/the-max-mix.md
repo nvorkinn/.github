@@ -50,7 +50,8 @@ CI (`.github/workflows/`):
   Rollback: dispatch `release.yml` with an older tag (beta tag re-points `beta`, stable tag marks it latest); beta
   path used once (12-08, 21 s), stable never; both only move pointers. A beta no longer re-marks latest when latest is
   stable (1c9bbdbb). A Promote that failed before the release was out leaves tag + draft and a re-run finishes them;
-  after it, the tag is refused. Promote's check refuses a beta whose workflows differ from main's (403 otherwise).
+  after it, the tag is refused. Promote's check refuses a beta whose workflows differ from main's (403 otherwise) and makes the stable tag right
+  after (#1081).
 - Signing key from OpenBao via GitHub OIDC (since 2026-12-01; fetch 1-2 s); the summary's "Vaultwarden" row is the old
   step name. Since b634a2a4/2b498caa the jobs that run `image/build.sh` (Release's bundle, Promote) also hold
   `contents: write`, on purpose: passing the 1.1 GB bundle as artifacts took up to 4 min. GH_TOKEN goes only to gh
@@ -103,6 +104,8 @@ CI (`.github/workflows/`):
   gates (SECURITY.md, README); merge-to-beta-tag lag 21-83 s for 3 of 5 tags on 12-08.
 - Minimum beta age before Promote (2026-12-08): one-off logic, and would block hotfixes; how long a beta soaks is
   Nikolai's call (12-08 promotions came 17-97 s after the beta).
+- Retry or time out the release uploads (2026-12-23, again 12-29): stalls finish on their own with no error, and
+  nobody waits on them (Pis install nightly).
 - Reuse main's `image.yml` bundle for the beta (2026-12-23): impossible, the tag is baked into the manifest and
   config.json and the check build is signed with a throwaway cert (bundle.yml:171-176, build.sh:329-361).
 - Shard the unit tests (2026-12-03, kept 2026-12-07): ~15-20 s off a ~70 s path at the cost of a second job's setup and
@@ -115,11 +118,11 @@ CI (`.github/workflows/`):
   misses among the latest three. baseline-only skipped 12/234 PR runs since 12-08, all before label accept (12-12),
   0/97 after, yet delays `tests` start (p50 18 s vs 7 s). Flakes: PersonSwitcher fixed 55d0b42b (unproven),
   sonos-listener timeout once on main 12-19 (cause unknown). See the tests-and-checks issue.
-- releases-and-deployment, 2026-12-23: since 12-19, 14 betas all green, Promote 13/14; merge to Promote end p50 624 s
-  (n=13), mostly scripted (tag p50 33 s after merge, dispatch p50 18 s after the beta). The one failure (12-20, run 50586496097)
-  was a 403 again: #1036 changed workflows 4 s after the new pre-check passed, 112 s before the tag POST. Base layer
-  rebuilt by both Release and image.yml on 2/14 tags (~90 s, nobody waits). Two 250-290 s upload stalls on 12-22, no
-  errors. See the releases-and-deployment issue.
+- releases-and-deployment, 2026-12-29: since 12-23, 9 betas and 7 promotions all green; #1057's race fix landed
+  (#1081, 16b64d8e: tag POST right after the workflows check, promote.yml:95-105), not yet tested by an overlapping
+  merge. Release/Promote "regressions" are upload time (Release upload median 38 s on 12-19/20 -> 58 s on 12-27..29,
+  bundle 1089 -> 1158 MB on 12-22) plus silent `gh release upload` stalls (5 of 15 promotions since 12-22, 142-291 s,
+  no errors). Merge-to-tag lag now 19 s-3 h (human gate). No change advised; see the closed releases-and-deployment issue.
 - structure-and-build-tooling, 2026-12-27: README submodule init fixed. Stale words failed 12-15 and 12-21 (5 words
   unused again after the 12-05 prune). Audit failed 12-21 (run 50832624820): nested semver 6.3.1/5.7.2,
   GHSA-rfgr-cjwv-66j6 (12-15), untouched by 5 grouped Renovate PRs; `npm audit fix --package-lock-only` = 24 lock
