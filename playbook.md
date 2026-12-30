@@ -57,7 +57,11 @@ entries rather than adding.
   `biome migrate` after every bump. uv and Python come from `.tool-versions` (countdown, countdown-server, countdown-api);
 setup-uv without `version-file` takes the latest uv. Renovate's pre-commit manager is off by default, so a remote
 hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hook, so uv.lock is its one pin
-(openapi-codegen's remote hook sat at 0.17.0 against 0.17.6).
+(openapi-codegen's remote hook sat at 0.17.0 against 0.17.6). Versions copied into READMEs drift the same way
+(countdown's providers README ran Redis 8.10 against CI's 8.12): leave them out of docs. Go: Renovate moved the
+`golang:` image but not go.mod's `go` directive (countdown #453), so the two pins split until a hand fix.
+- **Unused dev dependencies.** deptry checks `[project]` deps only, not `[dependency-groups]`; grep for imports,
+  fixtures (`mocker`) and CLI use (countdown: pytest-mock and pyinstrument, 12-30).
   `config:recommended` updates existing digests but never adds one: an image added tag-only (e.g. when the registry
   was unreachable) stays tag-only (home-stack: 4 images; media-stack busybox, added in #79). Grep `image:` lines without `@sha256`; estate-wide
   `docker:pinDigests` would also pin intentionally mutable tags (home-stack's dashboard `:main`).

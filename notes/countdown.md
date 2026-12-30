@@ -9,7 +9,7 @@ Python (uv workspace: `shared/`, `renderer/`, `providers/`) that draws frames fo
 `chore/bump-countdown-api` reused for every bump PR). Public repo, so runner minutes are free.
 
 CI: `tests.yml` on pull_request and push to main, 4 parallel jobs (`test`, `snapshots`, `renderer-image`,
-`providers-image`), no `needs:`, no concurrency group. `snapshots` pulls `ghcr.io/nvorkinn/countdown-snapshots:<hash of
+`providers-image`), no `needs:`; superseded PR runs of Tests and Lint are cancelled (#493). `snapshots` pulls `ghcr.io/nvorkinn/countdown-snapshots:<hash of
 Dockerfile, uv.lock, pyprojects>` when main has published it (only push builds/publishes), else builds
 (`dev/snapshots.Dockerfile`, layer cache scope `snapshots`, written on push only). `test` runs pytest against Redis
 from its image (no apt since #430). Image jobs build the Dockerfiles, smoke-test, and run a blocking Trivy scan (the
@@ -38,9 +38,12 @@ kills the worker (faulthandler) and compose restarts it.
 
 Build tooling: one uv.lock for everything, lint tools included (`lint` group; ruff/ty pre-commit hooks are local `uv run
 --frozen`). Images install only the release's wheels (`dev/build_dist.sh`: `uv build` + `uv export` ->
-`pip --require-hashes`, then pip removed). uv and Python are pinned once in `.tool-versions` (uv 0.13.13, python 3.15; #425), which
-Renovate may bump (#426). `bump-countdown-api.yml` is a near copy
-of the same file in countdown-server (identical bar the path) and the-max-mix (no `uv lock`).
+`pip --require-hashes`, then pip removed). Python is pinned once in `.tool-versions` (#425; passed to the image builds
+as UV_PYTHON, release bases float on `python:<v>-slim` on purpose, APT_UPGRADES); uv (0.14.0) sits in `.tool-versions`,
+snapshots.Dockerfile and three `uv_build` ranges, which Renovate moves in one PR (6312405). Go provider
+`providers/bikes`: `go` directive in go.mod (setup-go reads it) and the `golang:` tag in its Dockerfile, two pins;
+Renovate moved only the image in #453, aligned by hand in #497. `bump-countdown-api.yml` relocks uv.lock and tidies
+bikes' go.mod itself; it is a per-repo copy by decision (#420).
 
 ## Decisions
 
@@ -66,7 +69,10 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
   incident PR, and the estate has no alerting tool (media-stack rejected one too). Re-raise if an outage is noticed late.
 - 2026-12-05 Capping the render queue: the enqueue flag's TTL equals the tick (60 s), so jobs pile up only while no
   worker drains and the ticker runs; workers restart on their own and the script is countdown-api's contract.
-- 2026-12-05 Concurrency group on tests.yml: only 3/114 PR runs overlapped a superseded run, and minutes are free.
+- 2026-12-19 (#420, owner) Auto-merging submodule bump PRs and one shared bump workflow: bump PRs stay hand-merged,
+  the workflow stays a copy per repo.
+- 2026-12-30 Renovate rule to bump go.mod's `go` directive with the golang image: one drift (12-12..19) cost nothing
+  measurable. Re-raise if a Go toolchain mismatch breaks CI or the image.
 
 ## Recent findings
 
@@ -75,10 +81,10 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
   miss the uv cache (`.tool-versions` in key), at most 42 s more because the snapshot rebuild runs in parallel;
   nobody waits (merged 29 min-2.5 h after opening). Failures 12-11..14 all real or deliberate. Render-queue fix
   39536634 still unproven. Issue: tests-and-checks report of 2026-12-15 (closed).
-- **structure-and-build-tooling** (2026-12-05): layout and pins sound; `uv sync --frozen` 0 s median in CI. Every
-  submodule bump PR needs a hand action (27 in 3 weeks; auto-merge enabled a median 0.5 min after opening). Fresh clone
-  without submodule fails `uv sync` (reproduced); pyproject-runner and pyyaml unused. Bump workflow copied in 3 repos,
-  3 hand ports, no drift. Issue: structure-and-build-tooling report of 2026-12-05.
+- **structure-and-build-tooling** (2026-12-30): layout, pins and lock sound; Docker deploy removal left no dead refs;
+  12-05 items fixed (#503) or settled (#420). Left: dev deps pytest-mock (no `mocker` anywhere) and pyinstrument
+  referenced only in pyproject.toml; Redis version hand-copied into README.md:179 and providers/README.md:154 (8.10,
+  stale vs tests.yml 8.12). Issue: structure-and-build-tooling report of 2026-12-30.
 - **runtime-and-observability** (2026-12-05): no change needed. Timeouts on every HTTP call, bounded retries with
   backoff, Redis loss retried, restarts by compose, metrics and dashboard exist; no incident PRs. Deploy's `--wait`
   sees containers "Up 1-2 s" only (run 47531837452). Gaps are push alerting (none estate-wide) and two overclaiming

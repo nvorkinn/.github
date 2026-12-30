@@ -73,8 +73,8 @@
       "last_reviewed": "2026-12-05T15:52:25Z"
     },
     "countdown/structure-and-build-tooling": {
-      "issue": 420,
-      "last_reviewed": "2026-12-05T15:47:33Z"
+      "issue": 540,
+      "last_reviewed": "2026-12-30T04:24:45Z"
     },
     "countdown/tests-and-checks": {
       "issue": 435,
@@ -209,10 +209,5 @@
       "last_reviewed": "2026-12-20T03:39:59Z"
     }
   },
-  "checkpoint": {
-    "repo": "nvor-labs/countdown",
-    "since": "2026-12-30T03:42:46Z",
-    "summary": "# Checkpoint: countdown / structure-and-build-tooling (2026-12-30)\nDone: read playbook+notes; cloned repo to work/countdown (294 commits since 12-05). No open issue.\nPrevious theme report 2026-12-05: submodule bumps need hand action (27/3wk), fresh clone w/o submodule fails uv sync, pyproject-runner & pyyaml unused, bump wf copied 3 repos.\nNext: survey layout (reader), check which of 12-05 findings were fixed, history friction.\n- SETTLED (issue countdown#420 closed 12-19, Nikolai): bump PRs stay manual merge; bump wf stays a copy per repo. #503 did README clone/test + dropped pyproject-runner. -> don't re-raise.\n- 46 bump PRs merged since 12-05, 45 by nvorkinn by hand; relock/tidy commits are by the workflow (github-actions[bot]), not hand.\n- New since 12-05: Go bikes provider (12-11), Docker deploy removed for k3s (12-28, ce7a7c9), provider base classes (12-30), uv 0.14.0 now.\n- pyyaml now used (cluster group, smoke_cluster.py, workflow_graph.py) -> 12-05 finding obsolete.\n- CANDIDATE: dev deps pyinstrument (5.1.4) and pytest-mock (3.17.0) referenced nowhere but pyproject.toml:32,35 (rg, excl uv.lock/api); no `mocker` in tests ever; deptry doesn't check dependency-groups.\n- Docker deploy removal ce7a7c9 was clean (no compose files left).",
-    "theme": "structure-and-build-tooling"
-  }
+  "checkpoint": null
 }
