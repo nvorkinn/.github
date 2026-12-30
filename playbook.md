@@ -197,6 +197,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   tagged commit's: a beta 11 commits behind (12-10), and a merge changing 4 workflows that landed mid-run (12-20, 112 s
   between a job-start check and the POST). A check at job start doesn't cover a merge during the run: create the ref
   right after the check. Matters wherever a release tags a soaked or older commit.
+- **GitOps bumps record deployments early.** A job with `environment:` that only opens a PR in nvor-labs/cluster
+  (`bump.yml`) records a successful deployment when the PR opens; Argo CD rolls out only after a hand merge. A promote
+  gate reading `deployments` then proves nothing (countdown: 5/6 promotes dispatched before the dev PR merged;
+  countdown-server has the same gate). cluster is public, so a gate can check the merged `Move <app> to <tag>` PR.
 - **Is the release build the tested one?** Download the push run's artifact for the tagged commit (`gh run download`)
   and the release assets, then `cmp -l`: countdown-esp32's differ only by the `__DATE__`/`__TIME__` string and the
   hashes over it (69 bytes), so the rebuild is equivalent and promoting the artifact buys only minutes.
@@ -215,7 +219,7 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Pruning digest-pinned images.** Images pulled as `repo:tag@sha256:...` list with tag `<none>` but are not
   dangling (reproduced, Docker 29), so `docker image prune -f` frees nothing; it takes `-a` (countdown-server).
 - **Deploy failures on a shared Docker host.** Image cleanup at the end of one deploy (countdown's `image rm` and
-  `prune -f`, countdown-server's `prune -af`) can break another project's pull in flight on the same daemon, with
+  `prune -f`, countdown-server's `prune -af`, both before their 12-28 move to k3s) can break another project's pull in flight on the same daemon, with
   containerd "lease does not exist" or "failed commit on ref ... ingest ... no such file". Before calling such a
   failure a flake, compare its time with other repos' deploy step ends on that host (countdown and countdown-server:
   3/3 failures in the same second the other deploy ended). A retry has to match both messages, by their own text:

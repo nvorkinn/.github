@@ -21,17 +21,17 @@ jobs, bump and release run setup-uv without cache, release without `uv sync` (4a
 so it builds from source (~2.5-3 min) on a uv cache miss and in every snapshot image build. `bikes.yml` (Go provider,
 path-filtered) and `accept-screenshots.yml` (label) since 12-11/12. Global PR Status pattern in place (all-checks
 waits for Tests, Lint, CodeQL, GHAS, Bikes provider, Accept screenshots); CodeQL Analyze (python) ends within ~6 s of
-`test` on PRs. Releases: tag made by
-hand (`gh release create`, often seconds after a countdown-server release) -> `release.yml` builds per-arch images
-(registry cache), tags by version, attests, deploys dev (~2.3 min). `promote.yml` (dispatch + `approve-prod`) deploys
-prod by the same tag, no rebuild; rollback = promote an older tag. Deploys run from the runner over
-`DOCKER_HOST=ssh://`, pull by tag. The dev host is shared with countdown-server's dev deploy, and both deploys prune
-images at the end. Renovate (shared preset,
-daily grouped PR) since 2026-12-04, replacing Dependabot.
+`test` on PRs. Releases (k3s since 12-22..28, Docker deploy removed ce7a7c98): tag made by hand (`gh release
+create`, often seconds after a countdown-server release) -> `release.yml` builds per-arch images (registry cache),
+tags by version, attests, then calls nvor-labs/cluster `bump.yml` (pinned sha, PAT `COUNTDOWN_API_BUMP_TOKEN`),
+which opens a PR moving `countdown/kustomization.yaml` newTag; a person merges it, Argo CD (auto-sync, prune,
+selfHeal, tracks cluster main, default poll) rolls dev. `promote.yml` (dispatch + `approve-prod`) calls the same
+bump.yml for `prod/countdown` (separate k3s cluster): another hand-merged PR. No rebuild; rollback = promote an older
+tag. The bump job runs in environment dev/prod, so the GitHub deployment turns success when the PR opens, not when
+Argo syncs. Renovate (shared preset, daily grouped PR) since 2026-12-04, replacing Dependabot.
 
-Runtime (dev and prod hosts, beside countdown-server and its Redis, host networking): 15 provider containers, 2 render
-workers (mem_limit 512m) and a ticker, all `unless-stopped`, json-file 10m x3, no health checks (as countdown-server's
-own providers). Logs -> countdown-server's Fluent Bit -> VictoriaLogs; workers' OTLP metrics (last_success,
+Runtime (k3s, dev and prod clusters, beside countdown-server): providers Deployments (Recreate, 1 replica),
+render-worker StatefulSet (2 replicas) and a ticker; images pinned by tag, no probes. Logs -> countdown-server's Fluent Bit -> VictoriaLogs; workers' OTLP metrics (last_success,
 expired_panels, api.status, problem, queued) -> VictoriaMetrics, "Screens" dashboard in countdown-server. No alert rules
 in any readable repo. Every HTTP call has a timeout; Redis loss is retried (workers back off 1-30 s); a render past 20 s
 kills the worker (faulthandler) and compose restarts it.
@@ -46,10 +46,11 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
 
 - Trivy blocks PRs on purpose: `.trivyignore` entries carry `exp:` so an accepted finding "fails CI again" when it
   expires; fixes go in the Dockerfiles (pip removed, `apt-get upgrade`) rather than ignores.
-- Production is promoted by hand, when the owner chooses (promote.yml header): 4 promotes vs 39 releases in 21 days
-  is the design, not a pipeline delay.
+- Production is promoted by hand, when the owner chooses (promote.yml header): 4 promotes vs 39 releases to 12-22,
+  6 of 10 since (k3s), is the design, not a pipeline delay.
 - Snapshot image python base is pinned by digest; since #426 (2026-12-07) Renovate may bump it (and Python), reversing
   the earlier hands-only rule; a new base can still change the goldens' pixels.
+- Dev cluster PRs are merged by hand, not by the release (f359a4f9, 2026-12-22; reason not recorded).
 - Images never install from an index, only the release's wheels (README "The store contract").
 
 ## Rejected ideas
@@ -82,7 +83,7 @@ of the same file in countdown-server (identical bar the path) and the-max-mix (n
   backoff, Redis loss retried, restarts by compose, metrics and dashboard exist; no incident PRs. Deploy's `--wait`
   sees containers "Up 1-2 s" only (run 47531837452). Gaps are push alerting (none estate-wide) and two overclaiming
   comments (runner.py:9, http_session.py:17). Issue: runtime-and-observability report of 2026-12-05 (closed).
-- **releases-and-deployment** (2026-12-05): merge->release median 7 min (hand tags), release 2.3 min, promote 1.8 min
-  + approval. 3 dev-deploy failures (2 here, 1 countdown-server) each at the moment the other repo's deploy pruned
-  images on the shared dev host; countdown-server's `retry_lost_lease` exists but misses the ingest-error variant,
-  countdown has none. OpenBao cut secrets 22-27 s -> 2-3 s. Issue: releases-and-deployment report of 2026-12-05.
+- **releases-and-deployment** (2026-12-30): deploy is now GitOps (cluster PR + Argo CD); shared-host prune race and
+  12-15 SSH promote failures gone with the Docker deploy. Tag -> prod PR merged median 9.7 min (6 promotes), release
+  2.6 min, 0 failures. promote's dev gate passes when the dev PR opens: 5/6 promotes dispatched before it merged.
+  Argo sync time unmeasurable from GitHub. Issue: releases-and-deployment report of 2026-12-30.
