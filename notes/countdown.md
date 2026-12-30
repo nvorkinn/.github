@@ -30,11 +30,15 @@ bump.yml for `prod/countdown` (separate k3s cluster): another hand-merged PR. No
 tag. The bump job runs in environment dev/prod, so the GitHub deployment turns success when the PR opens, not when
 Argo syncs. Renovate (shared preset, daily grouped PR) since 2026-12-04, replacing Dependabot.
 
-Runtime (k3s, dev and prod clusters, beside countdown-server): providers Deployments (Recreate, 1 replica),
-render-worker StatefulSet (2 replicas) and a ticker; images pinned by tag, no probes. Logs -> countdown-server's Fluent Bit -> VictoriaLogs; workers' OTLP metrics (last_success,
-expired_panels, api.status, problem, queued) -> VictoriaMetrics, "Screens" dashboard in countdown-server. No alert rules
-in any readable repo. Every HTTP call has a timeout; Redis loss is retried (workers back off 1-30 s); a render past 20 s
-kills the worker (faulthandler) and compose restarts it.
+Runtime (nvor-labs/cluster `countdown/`, dev and prod k3s, prod one node): 22 provider Deployments (Recreate, 1 replica,
+96/256Mi), render-worker StatefulSet (2, 256/512Mi), ticker (64/256Mi); read-only FS, no probes (no livenessProbe
+anywhere in cluster), default restart. Redis in-cluster: no persistence, maxmemory 128mb, readiness ping only. Logs:
+JSON on stderr -> cluster Fluent Bit -> VictoriaLogs (`device`/`worker` field, no screen location). Workers' OTLP
+metrics -> VictoriaMetrics ("Screens" dashboard); providers export no metrics but publish a retained MQTT state per
+cycle (`v1/providers/<id>/state`, 7-day expiry, since #535 / cluster a73ab51, 12-29) which Devi reads (no UI, no age
+check yet). Devi's ContainerWatcher now reads Argo CD's resource tree (k3s), so crash loops reach FCM. Every HTTP call
+has a timeout; Redis loss retried (workers back off 1-30 s; providers' runner client has no read timeout by design,
+config.py:25); a render past 20 s kills the worker (faulthandler) and kubelet restarts it. No alert rules anywhere.
 
 Build tooling: one uv.lock for everything, lint tools included (`lint` group; ruff/ty pre-commit hooks are local `uv run
 --frozen`). Images install only the release's wheels (`dev/build_dist.sh`: `uv build` + `uv export` ->
@@ -85,10 +89,11 @@ bikes' go.mod itself; it is a per-repo copy by decision (#420).
   12-05 items fixed (#503) or settled (#420). Left: dev deps pytest-mock (no `mocker` anywhere) and pyinstrument
   referenced only in pyproject.toml; Redis version hand-copied into README.md:179 and providers/README.md:154 (8.10,
   stale vs tests.yml 8.12). Issue: structure-and-build-tooling report of 2026-12-30.
-- **runtime-and-observability** (2026-12-05): no change needed. Timeouts on every HTTP call, bounded retries with
-  backoff, Redis loss retried, restarts by compose, metrics and dashboard exist; no incident PRs. Deploy's `--wait`
-  sees containers "Up 1-2 s" only (run 47531837452). Gaps are push alerting (none estate-wide) and two overclaiming
-  comments (runner.py:9, http_session.py:17). Issue: runtime-and-observability report of 2026-12-05 (closed).
+- **runtime-and-observability** (2026-12-30): k3s move kept the behaviour (exit -> restart, timeouts, backoff); no
+  outage PR since 12-05 (12-19 hardening batch, #537 two Pocket ID ConnectionErrors on dev). Gap: provider MQTT state
+  has no staleness check, so a stalled loop or dead publisher shows its last state up to 7 days; Devi already shows
+  hosts' lastSeen. runner.py:11-12 still overclaims "Nothing in a cycle crashes". Issue: runtime-and-observability
+  report of 2026-12-30.
 - **releases-and-deployment** (2026-12-30): deploy is now GitOps (cluster PR + Argo CD); shared-host prune race and
   12-15 SSH promote failures gone with the Docker deploy. Tag -> prod PR merged median 9.7 min (6 promotes), release
   2.6 min, 0 failures. promote's dev gate passes when the dev PR opens: 5/6 promotes dispatched before it merged.

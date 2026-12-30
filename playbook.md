@@ -243,10 +243,12 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   host, OTLP on 127.0.0.1:4318); on the k3s cluster a Fluent Bit DaemonSet tails every pod's log into the same
   VictoriaLogs (nvor-labs/cluster `logs/`), VictoriaLogs and VictoriaMetrics (vmui dashboards in `victoria-metrics/dashboards`);
   countdown's pool and countdown-esp32's boards (via the broker) export metrics there. No alert rules (vmalert or other)
-  in any readable repo; the only push alerts are devi's (ContainerWatcher -> FCM, unhealthy countdown containers), and
+  in any readable repo; the only push alerts are devi's (ContainerWatcher -> FCM, unhealthy workloads in Argo CD's k3s resource tree), and
   devi shows the-max-mix kiosks' MQTT status (pull). New alerting was rejected in media-stack, countdown,
   countdown-server and the-max-mix until a problem is found late; look for one (fix PRs, how it was noticed) first. Check that each emitted series is on a dashboard: list the
-  dashboard `expr`s and grep the estate for the metric names (esp32's 7 fields appeared on none, 12-10).
+  dashboard `expr`s and grep the estate for the metric names (esp32's 7 fields appeared on none, 12-10). A retained MQTT status (countdown
+  providers -> Devi) shows the last report until its expiry (7 d): check the reader compares the report's time with
+  its interval, or a stalled sender looks healthy.
 - **Buildx GHA cache: a stage that hit, then missed.** Each push export writes a numbered index entry
   (`actions/caches?key=index-image-<name>`, `#N`); match created/last-accessed times to runs to see which index a build
   read, and check the stage's blobs still exist before blaming eviction. countdown-server's pmtiles stage hit from an
