@@ -36,3 +36,6 @@ Shared by nvorkinn's repositories:
   run them locally. Actions are pinned to commit SHAs, and every workflow starts from `permissions: {}`.
 - `.claude/CLAUDE.md`: the global Claude Code instructions, used across these repositories. `~/.claude/CLAUDE.md` is a
   symlink to this file, so edits here apply globally.
+- `iterm2/`: iTerm2's settings. On a new Mac, turn on "Load settings from a custom folder or URL" (Settings, General,
+  Settings) and choose this folder. The profile's font is `brew install --cask font-meslo-lg-nerd-font`. This repository
+  is public, so check the file for secrets before committing a change.
