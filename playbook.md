@@ -203,8 +203,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   right after the check. Matters wherever a release tags a soaked or older commit.
 - **GitOps bumps record deployments early.** A job with `environment:` that only opens a PR in nvor-labs/cluster
   (`bump.yml`) records a successful deployment when the PR opens; Argo CD rolls out only after a hand merge. A promote
-  gate reading `deployments` then proves nothing (countdown: 5/6 promotes dispatched before the dev PR merged;
-  countdown-server has the same gate). cluster is public, so a gate can check the merged `Move <app> to <tag>` PR.
+  gate reading `deployments` then proves nothing (countdown 5/6, countdown-server 5/10 promotes dispatched before the
+  dev PR merged). cluster is public, so a gate can check the merged `Move <app> to <tag>` PR, but `gh pr list` stops
+  at 30 by default and the bump branch is reused (countdown-server: 18 merged in 8 days): search by title instead.
 - **Is the release build the tested one?** Download the push run's artifact for the tagged commit (`gh run download`)
   and the release assets, then `cmp -l`: countdown-esp32's differ only by the `__DATE__`/`__TIME__` string and the
   hashes over it (69 bytes), so the rebuild is equivalent and promoting the artifact buys only minutes.

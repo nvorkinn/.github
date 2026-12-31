@@ -21,14 +21,15 @@ Renovate). Cloudflare plans on PRs touching infra/cloudflare. Global PR Status i
 Cloudflare, Lint, Claude Code Review, GHAS). Concurrency cancels superseded PR runs. Release uses registry cache,
 not GHA.
 
-Release path: tag made by hand (`gh release create`, 82/84 in 21 days; often within seconds of a countdown release,
-35/84 within 3 min) -> `release.yml` per-arch builds (registry cache) -> `images` join -> `deploy (dev)` (starts with
-the builds, waits for the tag's images, pulls and `up --wait` over `DOCKER_HOST=ssh://`, then `image prune -af`).
-`promote.yml` (dispatch, `approve-prod`) deploys prod by the same tag, no rebuild; rollback = promote an older tag.
-Secrets from OpenBao since e342dff4 (2026-12-01; 21-26 s -> 3-6 s). Dev host shared with countdown's dev deploy.
-The broker's migrations are forward-only; the only pre-migration copy is `data/broker.db.bak-<revision>` (db.py).
+Release path (GitOps since 12-22..28, Docker deploy removed 8569bf38): hand `gh release create` (49/50 tag pushes since
+12-10) -> `release.yml` per-arch builds (registry cache) -> `image` join -> `deploy (dev, cluster)` = nvor-labs/cluster
+`bump.yml` (PR on reused `bump/countdown-server`, PAT `COUNTDOWN_API_BUMP_TOKEN`; hand merge; Argo CD auto-sync on
+main, default poll). `promote.yml` (dispatch, `approve-prod`) -> same `bump.yml` for prod (`bump/countdown-server-prod`),
+no rebuild; rollback = promote an older tag (+ restore the `.bak` if a migration lies between). Promotes now follow
+almost every release within minutes. k3s: 1 replica, `Recreate`, DB on hostPath `/opt/countdown-server/data`.
+Migrations forward-only; db.py refuses an unknown revision before backing up and keeps one `.bak` (by design, docstring).
 
-Runtime: compose runs the broker (1 gunicorn gthread worker, 32 threads; healthcheck = DB query) and six providers on
+Runtime (moved to k3s 12-28; the compose details below are from before): compose ran the broker (1 gunicorn gthread worker, 32 threads; healthcheck = DB query) and six providers on
 the same image, all on `broker/providers/loop.py` (cycle errors logged, next tick retries; no healthcheck, by design:
 stale data expires and shows as "Not available" on the screens dashboard). CI's `check_image_starts.py` starts every
 service on the image. Logs json-file 10m x3 -> Fluent Bit -> VictoriaLogs (1 week); no alert rules.
@@ -45,7 +46,9 @@ Python stand-in for the enqueue script on fakeredis (6035764d, 2026-12-10), so a
 
 - Python's minor/major moves by hand in .tool-versions (renovate.json5): untested versions can lack wheels.
 - Trivy blocks PRs; `.trivyignore` entries carry an expiry (tests.yml comment), as in countdown.
-- Production is promoted by hand when the owner chooses (4 promotes vs 84 releases in 21 days): design, not delay.
+- Production is promoted by hand when the owner chooses: design, not delay (now ~1 promote per release, 10 in 12-23..30).
+- The release does not merge the dev cluster PR (auto-merge removed f359a4f9, 12-22; countdown the same).
+- One pre-migration `.bak` only, same disk (db.py `_back_up` docstring): guards a bad migration, not a lost disk.
 - Bump PRs stay red until the server serves what the new contract adds (contract tests); that is the check working.
   They are the largest share of PR failures (39 of 86 since 11-23), with Trivy blocks on newly published CVEs.
 - pmtiles is built from source, not taken as the release binary, for Trivy (Dockerfile:40-47).
@@ -57,11 +60,10 @@ Python stand-in for the enqueue script on fakeredis (6035764d, 2026-12-10), so a
 
 ## Recent findings
 
-- **releases-and-deployment** (2026-12-05): merge->release median 2.5 min (hand tags), release ~2.2 min, promote
-  ~2.3 min + approval (13-16 s). Failures: 4 on 11-16 from the change (db-viewer unhealthy x3, missing secret), 1 on
-  12-04 from countdown's prune on the shared host ("failed commit on ref ... ingest", which `retry_lost_lease` doesn't
-  match). Rollback across a migration fails (Alembic CommandError, reproduced) after `_back_up` deleted the only
-  pre-migration copy. Issue: releases-and-deployment report of 2026-12-05.
+- **releases-and-deployment** (2026-12-31): GitOps path; published -> prod PR merged median 11.7 min (10), release
+  run 138 s, dev PR merge median 3.3 min (18), Argo poll unmeasured. 0 failures since 12-28 (the 5 earlier ones were all
+  in the removed Docker deploy). promote's dev check passes on PR open: 5/10 promotes dispatched before the dev merge,
+  same as countdown #539. 12-05 rollback fix done (refuse before backup). Issue: releases-and-deployment report of 2026-12-31.
 - **tests-and-checks** (2026-12-26): PR Tests ~100 s (median 1.7 min); owner merges a median 2 min after opening, so
   the check is the wait. pmtiles miss mode gone (Build image max 62 s in 40 runs). Shard time is vendor tests (go build
   ~22 s on one worker, shards 1-2) and three Redis-down tests (redis-py 8.2.1 default retry: 3.8 s per failed call;
