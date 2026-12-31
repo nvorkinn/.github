@@ -1,6 +1,6 @@
 # CI timings: nvorkinn/nrk-fetcher
 
-Collected 2026-12-30T04:19:41Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-31T03:24:26Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
@@ -12,25 +12,25 @@ Collected 2026-12-30T04:19:41Z; default branch `main`. Durations in minutes, wal
 | Tests | `.github/workflows/tests.yml` | ci | push | 5 | 0 | 1.2 | 1.3 | too few runs |
 | Release | `.github/workflows/release.yml` | release | other | 1 | 0 | 1.8 | 2.6 | too few runs |
 
-## Daily trend (oldest first, 2026-12-10 to 2026-12-30)
+## Daily trend (oldest first, 2026-12-11 to 2026-12-31)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Lint (pull_request)
-  - median: . . . . . . . . . . . . . . . . . . 0.3 . 0.3
-  - failed: . . . . . . . . . . . . . . . . . . 1 . 0
+  - median: . . . . . . . . . . . . . . . . . 0.3 . 0.3 .
+  - failed: . . . . . . . . . . . . . . . . . 1 . 0 .
 - Tests (pull_request)
-  - median: . . . . . . . . . . . . . . . . . . 1.2 . 1.2
-  - failed: . . . . . . . . . . . . . . . . . . 0 . 0
+  - median: . . . . . . . . . . . . . . . . . 1.2 . 1.2 .
+  - failed: . . . . . . . . . . . . . . . . . 0 . 0 .
 - Lint (push)
-  - median: . . . . . . . . . . . . . . . . . . 0.3 . 0.3
-  - failed: . . . . . . . . . . . . . . . . . . 0 . 0
+  - median: . . . . . . . . . . . . . . . . . 0.3 . 0.3 .
+  - failed: . . . . . . . . . . . . . . . . . 0 . 0 .
 - Tests (push)
-  - median: . . . . . . . . . . . . . . . . . . 1.2 . 1.2
-  - failed: . . . . . . . . . . . . . . . . . . 0 . 0
+  - median: . . . . . . . . . . . . . . . . . 1.2 . 1.2 .
+  - failed: . . . . . . . . . . . . . . . . . 0 . 0 .
 - Release (other)
-  - median: . . . . . . . . . . . . . . . . . . 2.6 . .
-  - failed: . . . . . . . . . . . . . . . . . . 0 . .
+  - median: . . . . . . . . . . . . . . . . . 2.6 . . .
+  - failed: . . . . . . . . . . . . . . . . . 0 . . .
 
 ## Jobs (sampled runs with job detail)
 

@@ -1,70 +1,70 @@
 # CI timings: nvor-labs/countdown-server
 
-Collected 2026-12-30T04:19:41Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2026-12-31T03:24:26Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 230 | 0 | 0.8 | 1.2 | +20% |
-| Lint | `.github/workflows/lint.yml` | ci | pull_request | 219 | 4 | 0.5 | 0.8 | +0% |
-| Tests | `.github/workflows/tests.yml` | ci | pull_request | 219 | 32 | 1.8 | 2.5 | -6% |
-| Claude Code | `.github/workflows/claude.yml` | other | other | 165 | 0 | - | - | too few runs |
-| Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 143 | 0 | 0.5 | 0.9 | -23% |
-| CodeQL | `.github/workflows/codeql.yml` | ci | push | 143 | 0 | 1.4 | 1.6 | +10% |
-| Lint | `.github/workflows/lint.yml` | ci | push | 143 | 0 | 0.5 | 0.8 | +0% |
-| Tests | `.github/workflows/tests.yml` | ci | push | 143 | 2 | 1.9 | 3.1 | +8% |
-| Release | `.github/workflows/release.yml` | release | other | 47 | 4 | 2.6 | 3.6 | -16% |
+| Claude Code Review | `.github/workflows/claude-code-review.yml` | ci | pull_request | 212 | 0 | 0.7 | 1.2 | -11% |
+| Lint | `.github/workflows/lint.yml` | ci | pull_request | 201 | 4 | 0.5 | 0.8 | +10% |
+| Tests | `.github/workflows/tests.yml` | ci | pull_request | 201 | 34 | 1.9 | 2.2 | +12% |
+| Claude Code | `.github/workflows/claude.yml` | other | other | 169 | 0 | - | - | too few runs |
+| Cloudflare | `.github/workflows/cloudflare.yml` | ci | push | 128 | 0 | 0.5 | 0.9 | -22% |
+| CodeQL | `.github/workflows/codeql.yml` | ci | push | 128 | 0 | 1.4 | 1.6 | +6% |
+| Lint | `.github/workflows/lint.yml` | ci | push | 128 | 0 | 0.5 | 0.7 | -7% |
+| Tests | `.github/workflows/tests.yml` | ci | push | 128 | 2 | 2.0 | 3.1 | +22% |
+| Release | `.github/workflows/release.yml` | release | other | 45 | 4 | 2.6 | 3.6 | -22% |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | pull_request | 36 | 0 | 0.5 | 0.7 | +11% |
-| Promote | `.github/workflows/promote.yml` | release | other | 33 | 1 | 2.1 | 3.3 | -60% |
+| Promote | `.github/workflows/promote.yml` | release | other | 30 | 1 | 1.9 | 3.3 | -61% |
 | CodeQL | `.github/workflows/codeql.yml` | ci | other | 3 | 0 | 1.2 | 1.3 | too few runs |
 | Tests | `.github/workflows/tests.yml` | ci | other | 1 | 0 | 2.4 | 2.4 | too few runs |
 | Cloudflare | `.github/workflows/cloudflare.yml` | ci | other | 0 | 0 | 13.2 | 147.4 | too few runs |
 | CodeQL | `dynamic/github-code-scanning/codeql` | other | other | 0 | 0 | 1.1 | 1.4 | too few runs |
 
-## Daily trend (oldest first, 2026-12-10 to 2026-12-30)
+## Daily trend (oldest first, 2026-12-11 to 2026-12-31)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - Claude Code Review (pull_request)
-  - median: 0.6 0.7 0.9 0.6 - 0.6 . . 0.7 0.7 0.6 1.6 0.8 0.7 0.8 0.7 - 0.8 0.7 1.0 0.7
-  - failed: 0 0 0 0 0 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0
+  - median: 0.7 0.9 0.6 - 0.6 . . 0.7 0.7 0.6 1.6 0.8 0.7 0.8 0.7 - 0.8 0.7 1.0 0.7 0.7
+  - failed: 0 0 0 0 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 - Lint (pull_request)
-  - median: 0.4 0.5 0.4 0.4 0.4 0.5 . . 0.5 0.5 0.5 0.5 0.5 0.4 0.5 0.4 0.4 0.5 0.5 0.5 0.5
-  - failed: 0 0 0 0 0 0 . . 0 2 0 0 1 1 0 0 0 0 0 0 0
+  - median: 0.5 0.4 0.4 0.4 0.5 . . 0.5 0.5 0.5 0.5 0.5 0.4 0.5 0.4 0.4 0.5 0.5 0.5 0.5 0.8
+  - failed: 0 0 0 0 0 . . 0 2 0 0 1 1 0 0 0 0 0 0 0 0
 - Tests (pull_request)
-  - median: 1.4 1.8 1.5 2.0 1.7 1.6 . . 2.4 1.7 1.6 1.7 1.7 1.7 1.8 1.7 1.9 2.2 1.8 1.8 1.6
-  - failed: 3 11 0 1 0 2 . . 3 1 0 0 2 1 2 0 0 0 1 4 1
+  - median: 1.8 1.5 2.0 1.7 1.6 . . 2.4 1.7 1.6 1.7 1.7 1.7 1.8 1.7 1.9 2.2 1.8 1.8 1.9 1.9
+  - failed: 11 0 1 0 2 . . 3 1 0 0 2 1 2 0 0 0 1 4 6 0
 - Claude Code (other)
-  - median: - - - - . - . . - - - - - - - - - - - - -
-  - failed: 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0
+  - median: - - - . - . . - - - - - - - - - - - - - -
+  - failed: 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 - Cloudflare (push)
-  - median: 0.4 0.4 0.4 0.3 . 0.4 . . 0.5 0.5 0.5 0.8 0.5 0.4 0.5 1.1 0.5 0.6 0.5 0.5 0.4
-  - failed: 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0
+  - median: 0.4 0.4 0.3 . 0.4 . . 0.5 0.5 0.5 0.8 0.5 0.4 0.5 1.1 0.5 0.6 0.5 0.5 0.4 0.6
+  - failed: 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 - CodeQL (push)
-  - median: 1.3 1.3 1.2 1.2 . 1.2 . . 1.4 1.3 1.1 1.5 1.4 1.4 1.4 2.0 1.4 1.3 1.4 1.4 1.5
-  - failed: 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0
+  - median: 1.3 1.2 1.2 . 1.2 . . 1.4 1.3 1.1 1.5 1.4 1.4 1.4 2.0 1.4 1.3 1.4 1.4 1.5 1.4
+  - failed: 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 - Lint (push)
-  - median: 0.5 0.4 0.4 0.5 . 0.5 . . 0.5 0.4 0.6 0.5 0.5 0.5 0.7 0.8 0.4 0.5 0.5 0.5 0.5
-  - failed: 0 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0
+  - median: 0.4 0.4 0.5 . 0.5 . . 0.5 0.4 0.6 0.5 0.5 0.5 0.7 0.8 0.4 0.5 0.5 0.5 0.4 0.4
+  - failed: 0 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 - Tests (push)
-  - median: 1.7 2.6 2.1 2.1 . 1.6 . . 4.9 2.0 1.8 2.5 1.7 1.7 1.9 3.1 2.3 2.3 2.5 2.1 1.8
-  - failed: 0 1 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 1 0
+  - median: 2.6 2.1 2.1 . 1.6 . . 4.9 2.0 1.8 2.5 1.7 1.7 1.9 3.1 2.3 2.3 2.5 2.1 2.3 2.5
+  - failed: 1 0 0 . 0 . . 0 0 0 0 0 0 0 0 0 0 0 1 0 0
 - Release (other)
-  - median: 2.4 2.0 3.3 3.4 3.1 2.9 2.8 . . 3.2 2.6 . 2.9 2.3 2.3 . . 2.7 2.4 2.3 .
-  - failed: 0 2 0 0 0 0 0 . . 0 0 . 1 1 0 . . 0 0 0 .
+  - median: 2.0 3.3 3.4 3.1 2.9 2.8 . . 3.2 2.6 . 2.9 2.3 2.3 . . 2.7 2.4 2.3 2.0 .
+  - failed: 2 0 0 0 0 0 . . 0 0 . 1 1 0 . . 0 0 0 0 .
 - Cloudflare (pull_request)
-  - median: . . . 0.5 0.4 0.4 . . 0.5 0.5 . . 0.5 0.5 0.4 . . 0.7 0.5 . .
-  - failed: . . . 0 0 0 . . 0 0 . . 0 0 0 . . 0 0 . .
+  - median: . . 0.5 0.4 0.4 . . 0.5 0.5 . . 0.5 0.5 0.4 . . 0.7 0.5 . . .
+  - failed: . . 0 0 0 . . 0 0 . . 0 0 0 . . 0 0 . . .
 - Promote (other)
-  - median: 1.9 2.9 2.1 2.1 . 1.7 1.7 . . 2.5 1.8 . 2.4 0.9 6.1 . . 0.9 2.1 1.0 0.9
-  - failed: 0 0 0 0 . 0 0 . . 0 0 . 1 0 0 . . 0 0 0 0
+  - median: 2.9 2.1 2.1 . 1.7 1.7 . . 2.5 1.8 . 2.4 0.9 6.1 . . 0.9 2.1 1.0 0.9 .
+  - failed: 0 0 0 . 0 0 . . 0 0 . 1 0 0 . . 0 0 0 0 .
 - CodeQL (other)
-  - median: . . . . 1.1 . . . . . . 1.2 . . . . . . 1.3 . .
-  - failed: . . . . 0 . . . . . . 0 . . . . . . 0 . .
+  - median: . . . 1.1 . . . . . . 1.2 . . . . . . 1.3 . . .
+  - failed: . . . 0 . . . . . . 0 . . . . . . 0 . . .
 - Tests (other)
-  - median: . . . . . . . . . . . . . . . . . . 2.4 . .
-  - failed: . . . . . . . . . . . . . . . . . . 0 . .
+  - median: . . . . . . . . . . . . . . . . . 2.4 . . .
+  - failed: . . . . . . . . . . . . . . . . . 0 . . .
 - Cloudflare (other)
   - median: . . . . . . . . . . . . . . . . . . . . .
   - failed: . . . . . . . . . . . . . . . . . . . . .
@@ -78,16 +78,16 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 13 | 1.8 | 2.0 | 0 |
-| claude-review | 20 | 0.7 | 1.1 | 7 |
+| Global PR Status | 8 | 2.0 | 2.2 | 0 |
+| claude-review | 20 | 0.6 | 0.9 | 7 |
 
-Slowest steps of claude-review: Run Claude Code Review 0.5 (p90 0.9).
+Slowest steps of claude-review: Run Claude Code Review 0.4 (p90 0.8).
 
 ### Lint (pull_request, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 2 | 2.1 | 2.7 | 0 |
+| Global PR Status | 3 | 1.9 | 2.6 | 0 |
 | lint | 20 | 0.3 | 0.4 | 7 |
 
 Slowest steps of lint: Run pre-commit 0.1 (p90 0.1).
@@ -96,30 +96,30 @@ Slowest steps of lint: Run pre-commit 0.1 (p90 0.1).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Global PR Status | 9 | 1.9 | 2.3 | 0 |
-| test image (broker) | 16 | 1.5 | 1.8 | 6 |
-| test (shard 2) | 20 | 1.3 | 1.6 | 7 |
-| test (shard 1) | 20 | 1.3 | 1.5 | 6 |
-| test (shard 0) | 20 | 1.2 | 1.3 | 6 |
-| e2e | 20 | 0.7 | 0.9 | 6 |
-| ty | 20 | 0.2 | 0.2 | 6 |
+| Global PR Status | 10 | 1.9 | 2.3 | 0 |
+| test image (broker) | 19 | 1.6 | 1.8 | 6 |
+| test (shard 2) | 20 | 1.2 | 1.5 | 7 |
+| test (shard 0) | 20 | 1.2 | 1.4 | 7 |
+| test (shard 1) | 20 | 1.2 | 1.4 | 6 |
+| e2e | 20 | 0.8 | 0.9 | 6 |
+| ty | 20 | 0.2 | 0.2 | 7 |
 | changes | 20 | 0.1 | 0.1 | 6 |
-| test image (${{ matrix.image }}${{ (((matrix.arch == 'arm64') && ', arm64') || '') }}) | 4 | 0.0 | 0.0 | 0 |
+| test image (${{ matrix.image }}${{ (((matrix.arch == 'arm64') && ', arm64') || '') }}) | 1 | 0.0 | 0.0 | 0 |
 
-Slowest steps of test image (broker): Build image 0.5 (p90 0.7); Scan image 0.2 (p90 0.2); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.2); Start its services 0.1 (p90 0.1); Check config 0.1 (p90 0.1).
+Slowest steps of test image (broker): Build image 0.5 (p90 0.6); Scan image 0.2 (p90 0.3); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.2); Start its services 0.1 (p90 0.1); Check config 0.1 (p90 0.1).
 
-Slowest steps of test (shard 2): Run tests 1.1 (p90 1.2).
+Slowest steps of test (shard 2): Run tests 0.9 (p90 1.1).
 
 ### Cloudflare (push, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| plan (dev) | 20 | 0.3 | 0.3 | 7 |
-| plan (prod) | 20 | 0.3 | 0.3 | 7 |
+| plan (dev) | 20 | 0.3 | 0.3 | 6 |
+| plan (prod) | 20 | 0.3 | 0.3 | 6 |
 | validate | 20 | 0.1 | 0.2 | 6 |
 | apply | 20 | 0.0 | 0.0 | 0 |
 
-Slowest steps of plan (dev): Plan 0.1 (p90 0.1).
+Slowest steps of plan (dev): Plan 0.1 (p90 0.2).
 
 Slowest steps of plan (prod): Plan 0.1 (p90 0.1).
 
@@ -127,13 +127,13 @@ Slowest steps of plan (prod): Plan 0.1 (p90 0.1).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| Analyze (python) | 20 | 1.2 | 1.3 | 7 |
-| Analyze (javascript-typescript) | 20 | 1.0 | 1.1 | 8 |
-| Analyze (actions) | 20 | 0.7 | 0.8 | 6 |
+| Analyze (python) | 20 | 1.2 | 1.4 | 7 |
+| Analyze (javascript-typescript) | 20 | 1.0 | 1.1 | 6 |
+| Analyze (actions) | 20 | 0.6 | 0.8 | 6 |
 
 Slowest steps of Analyze (python): Run github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.9 (p90 1.0); Run github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.2 (p90 0.2).
 
-Slowest steps of Analyze (javascript-typescript): Run github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.6 (p90 0.8); Run github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.2 (p90 0.2).
+Slowest steps of Analyze (javascript-typescript): Run github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.7 (p90 0.8); Run github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.2 (p90 0.2).
 
 Slowest steps of Analyze (actions): Run github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.4 (p90 0.5); Run github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c 0.1 (p90 0.2).
 
@@ -149,44 +149,44 @@ Slowest steps of lint: Run pre-commit 0.1 (p90 0.1).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| test image (broker) | 20 | 1.6 | 2.0 | 8 |
-| test image (broker, arm64) | 20 | 1.4 | 2.0 | 4 |
-| test (shard 2) | 20 | 1.3 | 1.5 | 6 |
+| test image (broker) | 20 | 1.7 | 2.2 | 7 |
+| test image (broker, arm64) | 20 | 1.6 | 2.0 | 4 |
+| test (shard 0) | 20 | 1.3 | 1.4 | 7 |
+| test (shard 2) | 20 | 1.2 | 1.5 | 7 |
 | test (shard 1) | 20 | 1.2 | 1.4 | 7 |
-| test (shard 0) | 20 | 1.2 | 1.3 | 7 |
-| e2e | 20 | 0.7 | 0.8 | 7 |
-| ty | 20 | 0.2 | 0.2 | 8 |
-| changes | 20 | 0.1 | 0.1 | 6 |
+| e2e | 20 | 0.8 | 0.8 | 7 |
+| ty | 20 | 0.2 | 0.2 | 7 |
+| changes | 20 | 0.0 | 0.1 | 6 |
 
-Slowest steps of test image (broker): Build image 0.7 (p90 1.1); Scan image 0.2 (p90 0.2); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.2); Start its services 0.1 (p90 0.1); Check config 0.1 (p90 0.1).
+Slowest steps of test image (broker): Build image 0.8 (p90 1.0); Scan image 0.2 (p90 0.3); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.2); Start its services 0.1 (p90 0.1); Check config 0.1 (p90 0.1).
 
-Slowest steps of test image (broker, arm64): Build image 0.6 (p90 1.0); Scan image 0.2 (p90 0.3); Pending Debian upgrades 0.1 (p90 0.1); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.2); Start its services 0.1 (p90 0.1).
+Slowest steps of test image (broker, arm64): Build image 0.7 (p90 0.9); Scan image 0.3 (p90 0.4); Pending Debian upgrades 0.1 (p90 0.1); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.1); Start its services 0.1 (p90 0.1).
 
-Slowest steps of test (shard 2): Run tests 1.0 (p90 1.2).
+Slowest steps of test (shard 0): Run tests 0.9 (p90 1.1).
 
 ### Release (other, 20 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| deploy (dev) / deploy (dev, docker context) | 14 | 1.8 | 2.4 | 8 |
-| build countdown-server (amd64) | 20 | 1.1 | 1.3 | 2 |
-| build countdown-server (arm64) | 20 | 1.0 | 1.2 | 4 |
-| build countdown-server-sqlite-web (amd64) | 8 | 0.6 | 0.7 | 2 |
-| build countdown-server-fluent-bit (amd64) | 10 | 0.6 | 0.6 | 2 |
-| build countdown-server-caddy (arm64) | 10 | 0.5 | 1.0 | 4 |
-| build countdown-server-victoria-metrics (amd64) | 10 | 0.5 | 0.7 | 2 |
-| build countdown-server-fluent-bit (arm64) | 10 | 0.5 | 0.5 | 4 |
-| build countdown-server-victoria-metrics (arm64) | 10 | 0.5 | 0.5 | 4 |
-| image countdown-server-caddy | 10 | 0.2 | 0.2 | 8 |
-| image countdown-server | 20 | 0.2 | 0.3 | 6 |
-| image countdown-server-fluent-bit | 10 | 0.2 | 0.2 | 6 |
-| image countdown-server-sqlite-web | 8 | 0.2 | 0.2 | 6 |
-| deploy (dev, cluster) / bump | 15 | 0.2 | 0.2 | 7 |
-| image countdown-server-victoria-metrics | 10 | 0.1 | 0.2 | 6 |
+| deploy (dev) / deploy (dev, docker context) | 11 | 1.5 | 2.3 | 7 |
+| build countdown-server (amd64) | 20 | 1.1 | 1.2 | 2 |
+| build countdown-server (arm64) | 20 | 1.1 | 1.2 | 4 |
+| build countdown-server-sqlite-web (amd64) | 5 | 0.7 | 0.7 | 2 |
+| build countdown-server-fluent-bit (amd64) | 7 | 0.6 | 0.6 | 3 |
+| build countdown-server-caddy (arm64) | 7 | 0.5 | 0.6 | 4 |
+| build countdown-server-victoria-metrics (amd64) | 7 | 0.5 | 0.7 | 2 |
+| build countdown-server-fluent-bit (arm64) | 7 | 0.5 | 0.5 | 4 |
+| build countdown-server-victoria-metrics (arm64) | 7 | 0.5 | 0.5 | 4 |
+| image countdown-server-caddy | 7 | 0.2 | 0.2 | 8 |
+| image countdown-server-fluent-bit | 7 | 0.2 | 0.2 | 6 |
+| image countdown-server | 20 | 0.2 | 0.2 | 6 |
+| deploy (dev, cluster) / bump | 18 | 0.2 | 0.2 | 7 |
+| image countdown-server-sqlite-web | 5 | 0.1 | 0.2 | 6 |
+| image countdown-server-victoria-metrics | 7 | 0.1 | 0.2 | 6 |
 | github-release | 20 | 0.1 | 0.1 | 7 |
 | tag | 20 | 0.1 | 0.1 | 6 |
 
-Slowest steps of deploy (dev) / deploy (dev, docker context): Deploy through the host's Docker daemon 1.4 (p90 2.1); Fetch the secrets from OpenBao 0.1 (p90 0.1).
+Slowest steps of deploy (dev) / deploy (dev, docker context): Deploy through the host's Docker daemon 1.0 (p90 1.7); Fetch the secrets from OpenBao 0.1 (p90 0.1).
 
 Slowest steps of build countdown-server (amd64): Build and push by digest 0.6 (p90 0.8); Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 0.1 (p90 0.1); Pending Debian upgrades 0.1 (p90 0.1).
 
@@ -210,12 +210,12 @@ Slowest steps of plan (prod): Plan 0.1 (p90 0.1).
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| deploy (prod) / deploy (prod, docker context) | 12 | 1.1 | 1.8 | 6 |
-| deploy (prod) / bump | 8 | 0.2 | 0.2 | 8 |
+| deploy (prod) / deploy (prod, docker context) | 10 | 1.2 | 1.8 | 7 |
+| deploy (prod) / bump | 10 | 0.2 | 0.2 | 8 |
 | check | 20 | 0.1 | 0.1 | 6 |
 | approve production | 20 | 0.1 | 0.1 | 23 |
 
-Slowest steps of deploy (prod) / deploy (prod, docker context): Deploy through the host's Docker daemon 0.9 (p90 1.4); Fetch the secrets from OpenBao 0.1 (p90 0.1).
+Slowest steps of deploy (prod) / deploy (prod, docker context): Deploy through the host's Docker daemon 1.0 (p90 1.4); Fetch the secrets from OpenBao 0.1 (p90 0.1).
 
 ### CodeQL (other, 4 successful runs)
 
