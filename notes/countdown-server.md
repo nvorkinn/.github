@@ -14,8 +14,7 @@ and the broker image build only for what they change, main runs everything), `te
 Redis and Mosquitto via docker, Codecov), `image` (broker only since f717eadf/62f7c651, 2026-12-23/24: the infra images
 went to upstream; amd64 on PRs, + arm64 on push; buildx GHA cache, `cache-to` on push only; Trivy blocking, config
 checks, starts its services). PR critical path: the slowest shard (~80 s, longest job in 16/20 PR runs), then broker
-image (~60-90 s). pytest has no `testpaths`, so it also runs vendor/countdown-api/tests (Go build/vet since that repo's
-566c4b65, 2026-12-11), unlike ty and deptry, which exclude vendor. The broker image builds pmtiles from pinned Go source
+image (~60-90 s). `testpaths = ["tests"]` since #858, so vendor tests no longer run. The broker image builds pmtiles from pinned Go source
 (a0d8f813). `lint.yml` = pre-commit (Biome via npm ci). CodeQL on push and weekly only. Claude Code Review on PRs (skips
 Renovate). Cloudflare plans on PRs touching infra/cloudflare. Global PR Status in place (all-checks waits for Tests,
 Cloudflare, Lint, Claude Code Review, GHAS). Concurrency cancels superseded PR runs. Release uses registry cache,
@@ -35,10 +34,13 @@ stale data expires and shows as "Not available" on the screens dashboard). CI's 
 service on the image. Logs json-file 10m x3 -> Fluent Bit -> VictoriaLogs (1 week); no alert rules.
 
 Build tooling: one uv.lock (`default-groups = ["dev", "lint"]`, lint tools run from it via local pre-commit hooks;
-Biome from package-lock.json, runner's preinstalled Node). uv 0.13.13 and Python 3.15 pinned in `.tool-versions`
+Biome from package-lock.json, runner's preinstalled Node; image installs `--no-default-groups`). uv.lock moves by
+weekly Renovate lockFileMaintenance PRs (#761, #795, #818, #850). uv 0.13.13 and Python 3.15 pinned in `.tool-versions`
 (#701, #704, 2026-12-08), read by setup-uv in CI and the image builds. Renovate (shared preset, no group rules)
-replaced Dependabot 2026-12-04 (#658); `cloneSubmodules` since 0fecbd92. CI's Redis is read from docker-compose.yml.
-tflint hook exists only locally. setup-uv cache keyed on uv.lock alone (7d13e725, 2026-12-10). lupa is gone: tests run a
+replaced Dependabot 2026-12-04 (#658); `cloneSubmodules` since 0fecbd92. No compose file any more: the test job checks
+out nvor-labs/cluster and reads Mosquitto's tag from it (c465b286, 12-28), but Redis is a hand pin (tests.yml
+REDIS_IMAGE + Renovate customManager), as in countdown. terraform hooks (fmt, validate, tflint) run only locally (lint.yml
+SKIP); tflint unpinned. scripts/fetch_geodata.py is stdlib-only, so CI runs it with the runner's python3. setup-uv cache keyed on uv.lock alone (7d13e725, 2026-12-10). lupa is gone: tests run a
 Python stand-in for the enqueue script on fakeredis (6035764d, 2026-12-10), so a setup-uv miss now costs little (runs
 80-114 s, 80 MB entry). bump-countdown-api.yml's setup-uv saves a 0 MB entry under another key.
 
@@ -70,11 +72,11 @@ Python stand-in for the enqueue script on fakeredis (6035764d, 2026-12-10), so a
   prod clients in app.py retry the same way, a runtime-theme question). Push "+79%" = queue 17-60 s + broker layer
   rebuilds. Flakes: TTL test fixed 12-15 (3b0bb87a); one Docker Hub blob pull failure in 400 runs.
   Issue: tests-and-checks report of 2026-12-26.
-- **structure-and-build-tooling** (2026-12-06): Renovate has updated no Python dependency since replacing
-  Dependabot: pep621 detects none of the unconstrained deps, and the filelock security fix failed ("artifact update
-  failed"; `uv lock` needs the submodule, countdown has `cloneSubmodules: true`). Broker image ships the `lint` group
-  (`--no-dev` keeps default group `lint`; +34 MB compressed per arch since v3.77.0). tests.yml Redis 8.10 vs compose
-  8.12; tflint never in CI. Issue: structure-and-build-tooling report of 2026-12-06.
+- **structure-and-build-tooling** (2027-01-01): all four 12-06 findings fixed (lock maintenance PRs weekly,
+  cloneSubmodules, `--no-default-groups`, Redis matches cluster 8.12). Left: Redis pinned by hand while Mosquitto is read
+  from the cluster checkout; compose/Caddy-era leftovers (.gitignore env files, auth.py:230, config.py:175,
+  architecture.md:139); README's pre-commit command fails on a fresh copy without Terraform. Settings docs overlap is
+  small (2 variables). Issue: structure-and-build-tooling report of 2027-01-01.
 - **runtime-and-observability** (2026-12-07): no change needed. Every outbound call has a timeout, failures are logged
   and retried next cycle, start-up is checked in CI and by `up --wait`; Release 63/63 green in 21 days. Only nit: the
   `LOG_REQUEST_HEADERS` tracer logs query strings (one-time codes) and Remote-Email when on; off since 2026-10-13.

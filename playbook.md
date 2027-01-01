@@ -46,11 +46,12 @@ entries rather than adding.
 - **Renovate and uv.** The pep621 manager detected none of the dependencies without a version constraint (the
   Dependency Dashboards list only `python`), so with unconstrained `pyproject.toml` deps (countdown,
   countdown-server) uv.lock moved only for security fixes; preset v1.10.0 adds weekly pep621 `lockFileMaintenance`
-  (Mon 0-3 London), but countdown-api's Dashboard still showed it "awaiting schedule" on 12-10: check it opened a PR.
+  (Mon 0-3 London), it works where it runs (countdown-server: 4 uv.lock PRs merged 12-15..12-28); check it opened a PR.
   A uv source in a submodule needs `cloneSubmodules: true` or `uv lock` fails (countdown has it and got the filelock
   fix; countdown-server's failed). Check the Dashboard's detected pep621 entries and Repository Problems, not just PRs.
 - **Tool versions Renovate can see.** A version no manager reads stays put silently: use a regex `customManagers`
-  entry (countdown's REDIS_IMAGE; countdown-api's openapitools.json, cloud-stack's DNSCONTROL_VERSION had none). Linters on PyPI (zizmor, actionlint-py) go in a requirements
+  entry (countdown's REDIS_IMAGE, though an image the cluster runs is better read from a `nvor-labs/cluster` checkout,
+  as countdown-server's tests read Mosquitto's: one pin, no manager; countdown-api's openapitools.json, cloud-stack's DNSCONTROL_VERSION had none). Linters on PyPI (zizmor, actionlint-py) go in a requirements
   file Renovate reads natively (nvorkinn/.github `.github/lint-requirements.txt`); curl'd binaries pinned with a SHA-256
   (the-max-mix, github-dashboard's hadolint) would get a bump PR with a stale checksum, so they move by hand. Biome config points `$schema` at
   `./node_modules/@biomejs/biome/configuration_schema.json` (countdown-server), not a versioned URL, which needs
