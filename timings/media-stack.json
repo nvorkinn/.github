@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/media-stack",
- "collected_at": "2026-12-31T03:24:26Z",
+ "collected_at": "2027-01-01T03:26:23Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/ci.yml": {
@@ -10,6 +10,108 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 53060097053,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2027-01-01T00:09:46Z",
+       "duration_s": 21,
+       "head_sha": "a9b0522765c33e33c1ab36e34b7751b98226404d",
+       "jobs": [
+        {
+         "name": "Manifests",
+         "conclusion": "success",
+         "started_at": "2027-01-01T00:09:53Z",
+         "completed_at": "2027-01-01T00:10:07Z",
+         "duration_s": 14,
+         "queue_s": 6,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "kubeconform (what Kustomize builds against the Kubernetes schemas)",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 53057452128,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2026-12-31T23:45:58Z",
+       "duration_s": 11,
+       "head_sha": "9d5f6a6345cd0d764a21475ba5512b6f652266fe",
+       "jobs": [
+        {
+         "name": "Manifests",
+         "conclusion": "success",
+         "started_at": "2026-12-31T23:46:00Z",
+         "completed_at": "2026-12-31T23:46:08Z",
+         "duration_s": 8,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "kubeconform (what Kustomize builds against the Kubernetes schemas)",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 6,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 7,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 52340450934,
        "event": "pull_request",
@@ -69,6 +171,20 @@
        "failures": 0,
        "reruns": 0,
        "median_s": 20
+      },
+      "2026-12-31": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 11
+      },
+      "2027-01-01": {
+       "runs": 1,
+       "successes": 1,
+       "failures": 0,
+       "reruns": 0,
+       "median_s": 21
       }
      }
     }

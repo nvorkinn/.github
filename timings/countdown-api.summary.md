@@ -1,32 +1,32 @@
 # CI timings: nvor-labs/countdown-api
 
-Collected 2026-12-31T03:24:26Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2027-01-01T03:26:23Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
 | Workflow | Path | Category | Context | Runs | Failed | Median | p90 | Latest |
 |---|---|---|---|---|---|---|---|---|
-| CI | `.github/workflows/ci.yml` | ci | pull_request | 62 | 14 | 0.9 | 1.1 | -3% |
-| Regenerate | `.github/workflows/regenerate.yml` | ci | pull_request | 52 | 0 | 0.7 | 1.0 | +5% |
-| CI | `.github/workflows/ci.yml` | ci | push | 41 | 0 | 0.9 | 1.2 | +34% |
-| Pages | `.github/workflows/pages.yml` | release | push | 41 | 0 | 0.5 | 0.7 | -15% |
+| CI | `.github/workflows/ci.yml` | ci | pull_request | 51 | 14 | 0.9 | 1.1 | -3% |
+| Regenerate | `.github/workflows/regenerate.yml` | ci | pull_request | 43 | 0 | 0.7 | 1.0 | +5% |
+| CI | `.github/workflows/ci.yml` | ci | push | 32 | 0 | 0.9 | 1.2 | +34% |
+| Pages | `.github/workflows/pages.yml` | release | push | 32 | 0 | 0.5 | 0.7 | -15% |
 
-## Daily trend (oldest first, 2026-12-11 to 2026-12-31)
+## Daily trend (oldest first, 2026-12-12 to 2027-01-01)
 
 Successful-run median in minutes, then failures; `.` is a day without runs.
 
 - CI (pull_request)
-  - median: 0.7 0.8 0.8 1.2 0.8 . . . 0.9 . 0.9 1.0 . 0.9 0.8 . 1.1 0.8 1.1 0.9 1.2
-  - failed: 0 0 1 0 0 . . . 0 . 0 0 . 0 0 . 0 1 7 5 0
+  - median: 0.8 0.8 1.2 0.8 . . . 0.9 . 0.9 1.0 . 0.9 0.8 . 1.1 0.8 1.1 0.9 1.2 .
+  - failed: 0 1 0 0 . . . 0 . 0 0 . 0 0 . 0 1 7 5 0 .
 - Regenerate (pull_request)
-  - median: 0.6 0.8 0.5 . 0.6 . . . 0.7 . . 1.0 . 0.7 0.7 . 1.1 0.6 0.7 0.7 1.1
-  - failed: 0 0 0 . 0 . . . 0 . . 0 . 0 0 . 0 0 0 0 0
+  - median: 0.8 0.5 . 0.6 . . . 0.7 . . 1.0 . 0.7 0.7 . 1.1 0.6 0.7 0.7 1.1 .
+  - failed: 0 0 . 0 . . . 0 . . 0 . 0 0 . 0 0 0 0 0 .
 - CI (push)
-  - median: 0.7 0.5 0.9 . 0.8 . . . 0.9 . 1.2 0.9 . 0.8 0.9 . 1.2 0.9 0.9 0.9 1.3
-  - failed: 0 0 0 . 0 . . . 0 . 0 0 . 0 0 . 0 0 0 0 0
+  - median: 0.5 0.9 . 0.8 . . . 0.9 . 1.2 0.9 . 0.8 0.9 . 1.2 0.9 0.9 0.9 1.3 .
+  - failed: 0 0 . 0 . . . 0 . 0 0 . 0 0 . 0 0 0 0 0 .
 - Pages (push)
-  - median: 0.4 0.4 0.5 . 0.5 . . . 0.5 . 0.6 0.4 . 0.5 0.4 . 0.6 0.7 0.6 0.4 0.6
-  - failed: 0 0 0 . 0 . . . 0 . 0 0 . 0 0 . 0 0 0 0 0
+  - median: 0.4 0.5 . 0.5 . . . 0.5 . 0.6 0.4 . 0.5 0.4 . 0.6 0.7 0.6 0.4 0.6 .
+  - failed: 0 0 . 0 . . . 0 . 0 0 . 0 0 . 0 0 0 0 0 .
 
 ## Jobs (sampled runs with job detail)
 
