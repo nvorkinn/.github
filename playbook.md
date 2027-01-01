@@ -96,6 +96,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Finding flakes.** The timings file keeps only a run's latest attempt: Tests successes with `run_attempt > 1`, and
   single default-branch failures between successes, are the flake signal. `gh run view <id> --log-failed` names the
   test; `gh api repos/<r>/commits?path=<test>` shows whether it was fixed since.
+  A screenshot that fails again on main right after its diff was accepted, with the same pixel count, renders
+  nondeterministically: fix the input (clock, random), don't accept again (the-max-mix GeneralSettings QR: accepted 3
+  times, main red twice, fixed by freezing the clock, d31450c5).
 - **Failures that aren't the code.** Grep failed logs (`gh run view --log-failed`) for `curl: (` before calling a red
   run a flake or a real failure. GitHub release downloads have failed with non-standard codes (618), which plain
   `curl --retry` doesn't retry; `--retry-all-errors` does. Better still, cache pinned binaries on a key naming their
@@ -117,7 +120,7 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Gate jobs.** A job others `needs:` only to decide whether to skip costs a second runner wait on every run
   (~10 s p50 on hosted runners, minutes in a burst at the Free plan's 20-job limit). Count how often it skips
   (`actions/runs/<id>/jobs` conclusions) since the last change to the workflow it serves: the-max-mix's baseline-only
-  skipped 0 of 97 PR runs once screenshots were accepted by label.
+  skipped 0 of 97 PR runs once screenshots were accepted by label (removed by 2027-01-01).
 - **Regression flags.** The timings "Latest" column compares against a 14-day baseline, so a step deliberately added to a
   workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
 - **Bot pushes that never get checked.** A push made with `GITHUB_TOKEN` (actor `github-actions[bot]`) can leave

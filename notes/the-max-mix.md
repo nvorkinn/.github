@@ -27,9 +27,8 @@ CI (`.github/workflows/`):
   `image/` changes). All gated by the Global PR Status pattern (see playbook). A new PR commit cancels the previous
   Tests, Lint and Image runs. `e2e/README.md` holds the test map that decides unit vs visual vs e2e.
 - CodeQL runs weekly and on pushes to main, not on PRs (since 2026-12-01, #800).
-- `baseline-only.yml`: a gate job (`needs:`) before `tests`, `wizard` and both Lint jobs that skips them when a push
-  changes only screenshot baselines. Superseded in practice by `accept-screenshots.yml` (label, shared workflow,
-  commits baselines and copies checks without CI, 0eb016da 2026-12-12); `e2e/screenshots/` holds no files now.
+- Screenshot baselines sit beside the visual tests (`__screenshots__/`); a diff is accepted by the `accept-screenshots`
+  label (shared workflow, commits baselines and copies checks without CI, 0eb016da). The baseline-only gate job is gone.
 - `e2e-publish.yml`: publishes the e2e report and posts screenshot diffs to `gh-pages` after Tests, off the required path.
 - node_modules is cached keyed on `.nvmrc` and `package-lock.json`, shared by Tests, Lint and Stale words; Release
   only restores it. `.eslintcache` is saved by main pushes and restored by PRs, keyed on .nvmrc, lockfile and
@@ -113,11 +112,11 @@ CI (`.github/workflows/`):
 
 ## Recent findings
 
-- tests-and-checks, 2026-12-20: #921's Node-version key fix works (8/8 sampled jobs Node 24.24.0; misses now only
-  on key changes). PR push-to-Global-PR-Status p50 96 s (n=20), `tests` last; Lint "+188%" flag is two key-change
-  misses among the latest three. baseline-only skipped 12/234 PR runs since 12-08, all before label accept (12-12),
-  0/97 after, yet delays `tests` start (p50 18 s vs 7 s). Flakes: PersonSwitcher fixed 55d0b42b (unproven),
-  sonos-listener timeout once on main 12-19 (cause unknown). See the tests-and-checks issue.
+- tests-and-checks, 2027-01-01: baseline-only gate removed; PR push-to-Global-PR-Status p50 74 s (n=19, 12-30..01-01,
+  was 96 s). Path: `tests` (test:coverage 36-61 s); Lint takes over on Renovate lockfile PRs (cold ESLint 77 s, the
+  "+111%" flag); image/ PRs 188-295 s (bundle -> promoted check -> cards, each needs the last). Tests failures since
+  12-21: 9 expected screenshot diffs, 6 GeneralSettings QR clock flake (accepted 3x, main red twice, fixed d31450c5
+  12-23), 4 genuine, 1 kiosk-vnc 5 s timeout on main 12-28 (open, single). No change advised; closed issue.
 - releases-and-deployment, 2026-12-29: since 12-23, 9 betas and 7 promotions all green; #1057's race fix landed
   (#1081, 16b64d8e: tag POST right after the workflows check, promote.yml:95-105), not yet tested by an overlapping
   merge. Release/Promote "regressions" are upload time (Release upload median 38 s on 12-19/20 -> 58 s on 12-27..29,
