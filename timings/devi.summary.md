@@ -1,6 +1,6 @@
 # CI timings: nvor-labs/devi
 
-Collected 2027-01-02T03:23:04Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
+Collected 2027-01-02T05:13:37Z; default branch `main`. Durations in minutes, wall clock. Runs and failures count the last 21 days; median and p90 come from the sampled recent runs. "Latest" is the median of the last 3 successful runs against the 14-day baseline before them. Contexts: `pull_request` (also merge queue), `push` to the default branch, `other` (tags, schedules, dispatches, other branches, workflow_run).
 
 ## Workflows
 
@@ -13,7 +13,7 @@ Collected 2027-01-02T03:23:04Z; default branch `main`. Durations in minutes, wal
 | CI Android | `.github/workflows/ci-android.yml` | other | other | 20 | 4 | 4.7 | 5.9 | -54% |
 | Accept screenshots | `.github/workflows/accept-screenshots.yml` | ci | pull_request | 18 | 0 | 0.7 | 0.9 | -15% |
 | Dependency submission | `.github/workflows/dependency-submission.yml` | ci | push | 11 | 0 | 1.2 | 1.6 | -7% |
-| Release | `.github/workflows/release.yml` | release | other | 10 | 3 | 2.5 | 2.8 | too few runs |
+| Release | `.github/workflows/release.yml` | release | other | 11 | 3 | 2.6 | 2.9 | +15% |
 | CI iOS | `.github/workflows/ci-ios.yml` | other | other | 7 | 3 | 17.5 | 30.3 | too few runs |
 | CI end to end | `.github/workflows/ci-e2e.yml` | other | other | 6 | 0 | 6.4 | 45.6 | too few runs |
 | CI lint | `.github/workflows/ci-lint.yml` | other | other | 5 | 0 | 0.7 | 1.0 | too few runs |
@@ -50,8 +50,8 @@ Successful-run median in minutes, then failures; `.` is a day without runs.
   - median: . . . . . . . . . . . . . . . . 1.2 1.6 2.2 1.0 .
   - failed: . . . . . . . . . . . . . . . . 0 0 0 0 .
 - Release (other)
-  - median: . . . . . . . . . . . . . . . . 2.7 2.5 . 2.5 .
-  - failed: . . . . . . . . . . . . . . . . 0 0 . 3 .
+  - median: . . . . . . . . . . . . . . . . 2.7 2.5 . 2.5 3.4
+  - failed: . . . . . . . . . . . . . . . . 0 0 . 3 0
 - CI iOS (other)
   - median: . . . . . . . . . - . . . . . . . 30.3 4.7 . .
   - failed: . . . . . . . . . 0 . . . . . . . 3 0 . .
@@ -173,24 +173,24 @@ Slowest steps of accept-screenshots / accept: Copy the checks to the new commit 
 
 Slowest steps of submit: Resolve and submit the dependencies 0.8 (p90 1.0); Post Resolve and submit the dependencies 0.2 (p90 0.3).
 
-### Release (other, 7 successful runs)
+### Release (other, 8 successful runs)
 
 | Job | Runs | Median | p90 | Median queue (s) |
 |---|---|---|---|---|
-| image | 7 | 1.2 | 1.4 | 6 |
-| scan / scan (devi-server) | 2 | 1.2 | 1.3 | 2 |
+| scan / scan (devi-server) | 3 | 1.2 | 1.3 | 2 |
+| image | 8 | 1.2 | 1.5 | 6 |
 | scan | 1 | 1.0 | 1.0 | 6 |
 | scan / scan | 4 | 0.9 | 0.9 | 6 |
-| investigator-image | 2 | 0.8 | 0.8 | 2 |
-| scan / scan (devi-investigator) | 2 | 0.6 | 0.6 | 2 |
+| investigator-image | 3 | 0.8 | 0.9 | 2 |
+| scan / scan (devi-investigator) | 3 | 0.6 | 0.7 | 2 |
 | attest | 4 | 0.2 | 0.2 | 6 |
-| deploy / bump | 7 | 0.1 | 0.2 | 5 |
-| release | 7 | 0.0 | 0.1 | 5 |
-| tag | 7 | 0.0 | 0.1 | 6 |
+| deploy / bump | 8 | 0.1 | 0.2 | 5 |
+| tag | 8 | 0.0 | 0.1 | 6 |
+| release | 8 | 0.0 | 0.1 | 5 |
 
-Slowest steps of image: Build and push the image 0.8 (p90 0.9); Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb 0.2 (p90 0.2).
+Slowest steps of scan / scan (devi-server): Scan the image 1.0 (p90 1.0); Post Scan the image 0.2 (p90 0.2).
 
-Slowest steps of scan / scan (devi-server): Scan the image 0.8 (p90 1.0); Post Scan the image 0.2 (p90 0.2).
+Slowest steps of image: Build and push the image 0.9 (p90 1.1); Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb 0.2 (p90 0.3).
 
 Slowest steps of scan: Scan the image 0.6 (p90 0.6); Post Scan the image 0.2 (p90 0.2); Upload the findings 0.1 (p90 0.1).
 
