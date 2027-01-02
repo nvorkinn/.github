@@ -1,6 +1,6 @@
 {
  "repo": "nvor-labs/server-config",
- "collected_at": "2027-01-01T03:26:23Z",
+ "collected_at": "2027-01-02T03:23:04Z",
  "default_branch": "main",
  "workflows": {
   ".github/workflows/release.yml": {
@@ -1660,13 +1660,6 @@
       }
      ],
      "daily": {
-      "2026-12-12": {
-       "runs": 2,
-       "successes": 2,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 57
-      },
       "2026-12-13": {
        "runs": 1,
        "successes": 1,
@@ -1727,6 +1720,1106 @@
    "contexts": {
     "pull_request": {
      "recent": [
+      {
+       "id": 53099872797,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2027-01-01T06:20:53Z",
+       "duration_s": 151,
+       "head_sha": "644c5dc6890af03bec5461e84a1a65b688c35177",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2027-01-01T06:20:55Z",
+         "completed_at": "2027-01-01T06:23:23Z",
+         "duration_s": 148,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 67
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 44
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "converge (without Docker)",
+         "conclusion": "success",
+         "started_at": "2027-01-01T06:20:55Z",
+         "completed_at": "2027-01-01T06:23:17Z",
+         "duration_s": 142,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 14
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 64
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 25
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 18
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2027-01-01T06:20:58Z",
+         "completed_at": "2027-01-01T06:23:38Z",
+         "duration_s": 160,
+         "queue_s": 0,
+         "steps": []
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2027-01-01T06:21:07Z",
+         "completed_at": "2027-01-01T06:21:25Z",
+         "duration_s": 18,
+         "queue_s": 14,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run uv sync --locked",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 5,
+           "name": "Run uv run --frozen ansible-lint",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 9,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 53095171053,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2027-01-01T05:34:11Z",
+       "duration_s": 122,
+       "head_sha": "7ad3b7a4c32982a90e190dc23863c92e5ff84161",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:34:13Z",
+         "completed_at": "2027-01-01T05:36:13Z",
+         "duration_s": 120,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 34
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 45
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "converge (without Docker)",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:34:13Z",
+         "completed_at": "2027-01-01T05:35:46Z",
+         "duration_s": 93,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 15
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 27
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 28
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:34:13Z",
+         "completed_at": "2027-01-01T05:34:38Z",
+         "duration_s": 25,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 4,
+           "name": "Run uv sync --locked",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 5,
+           "name": "Run uv run --frozen ansible-lint",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 9,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:34:16Z",
+         "completed_at": "2027-01-01T05:36:23Z",
+         "duration_s": 127,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
+      {
+       "id": 53094424284,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2027-01-01T05:26:57Z",
+       "duration_s": 182,
+       "head_sha": "c9f52a77e7ac25f9f0398870b386d3816eadb1cf",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:27:00Z",
+         "completed_at": "2027-01-01T05:29:57Z",
+         "duration_s": 177,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 89
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 47
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 5
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "converge (without Docker)",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:27:00Z",
+         "completed_at": "2027-01-01T05:29:58Z",
+         "duration_s": 178,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 13
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 98
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 35
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 11
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:27:00Z",
+         "completed_at": "2027-01-01T05:29:48Z",
+         "duration_s": 168,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 134
+          },
+          {
+           "number": 4,
+           "name": "ansible-lint",
+           "conclusion": "success",
+           "duration_s": 30
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:27:02Z",
+         "completed_at": "2027-01-01T05:30:10Z",
+         "duration_s": 188,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
+      {
+       "id": 53093309068,
+       "event": "pull_request",
+       "conclusion": "success",
+       "run_attempt": 2,
+       "created_at": "2027-01-01T05:16:06Z",
+       "duration_s": 185,
+       "head_sha": "ea2d457a7403fd454affa12aa70ae15faa85cd39",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:22:45Z",
+         "completed_at": "2027-01-01T05:25:31Z",
+         "duration_s": 166,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 14
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 81
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 40
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "converge (without Docker)",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:22:45Z",
+         "completed_at": "2027-01-01T05:25:47Z",
+         "duration_s": 182,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 17
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 97
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 34
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 1
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:22:45Z",
+         "completed_at": "2027-01-01T05:23:08Z",
+         "duration_s": 23,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 4,
+           "name": "Run uv sync --locked",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 5,
+           "name": "Run uv run --frozen ansible-lint",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 9,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "Global PR Status",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:25:47Z",
+         "completed_at": "2027-01-01T05:25:47Z",
+         "duration_s": 0,
+         "queue_s": 0,
+         "steps": []
+        }
+       ]
+      },
       {
        "id": 53076877751,
        "event": "pull_request",
@@ -4375,140 +5468,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-21T02:48:55Z",
        "duration_s": 170,
-       "head_sha": "2cc8cf55ce88a03f6a939450b4cc8d71b1f78bcc",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-21T02:48:58Z",
-         "completed_at": "2026-12-21T02:51:44Z",
-         "duration_s": 166,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 79
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 61
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 12
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules, live restore and the log cap",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-21T02:48:58Z",
-         "completed_at": "2026-12-21T02:50:51Z",
-         "duration_s": 113,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 79
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 27
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-21T02:49:05Z",
-         "completed_at": "2026-12-21T02:51:59Z",
-         "duration_s": 174,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "2cc8cf55ce88a03f6a939450b4cc8d71b1f78bcc"
       },
       {
        "id": 50460412539,
@@ -4517,140 +5477,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T07:33:38Z",
        "duration_s": 61,
-       "head_sha": "e6d4a8434c06bd87e7c43da12be914415b03d3bc",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-19T07:33:40Z",
-         "completed_at": "2026-12-19T07:34:38Z",
-         "duration_s": 58,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 39
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules, live restore and the log cap",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T07:33:40Z",
-         "completed_at": "2026-12-19T07:34:00Z",
-         "duration_s": 20,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 13
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-19T07:33:48Z",
-         "completed_at": "2026-12-19T07:34:54Z",
-         "duration_s": 66,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "e6d4a8434c06bd87e7c43da12be914415b03d3bc"
       },
       {
        "id": 50460032972,
@@ -4659,140 +5486,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T07:29:38Z",
        "duration_s": 117,
-       "head_sha": "c74202d566d08d36ed6cc345fb45ea8ad3328980",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-19T07:29:41Z",
-         "completed_at": "2026-12-19T07:31:35Z",
-         "duration_s": 114,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 57
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 2
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 38
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T07:29:41Z",
-         "completed_at": "2026-12-19T07:31:00Z",
-         "duration_s": 79,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 57
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 16
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-19T07:29:49Z",
-         "completed_at": "2026-12-19T07:31:52Z",
-         "duration_s": 123,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "c74202d566d08d36ed6cc345fb45ea8ad3328980"
       },
       {
        "id": 50459851959,
@@ -4810,140 +5504,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T05:10:19Z",
        "duration_s": 119,
-       "head_sha": "40a948c18b8bdc877e58929cc85bac74887d2ffc",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-19T05:10:22Z",
-         "completed_at": "2026-12-19T05:12:17Z",
-         "duration_s": 115,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 54
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 43
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T05:10:22Z",
-         "completed_at": "2026-12-19T05:11:37Z",
-         "duration_s": 75,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 54
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "Global PR Status",
-         "conclusion": "success",
-         "started_at": "2026-12-19T05:10:27Z",
-         "completed_at": "2026-12-19T05:12:33Z",
-         "duration_s": 126,
-         "queue_s": 0,
-         "steps": []
-        }
-       ]
+       "head_sha": "40a948c18b8bdc877e58929cc85bac74887d2ffc"
       },
       {
        "id": 49651886696,
@@ -5043,52 +5604,9 @@
        "created_at": "2026-12-01T17:38:49Z",
        "duration_s": 97,
        "head_sha": "d757535e0c70174aefba4f1cbb45f1c619e7c235"
-      },
-      {
-       "id": 46705502202,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-01T17:38:27Z",
-       "duration_s": 67,
-       "head_sha": "9a410717ccffa1a7919d20295389c31802af568d"
-      },
-      {
-       "id": 46703270321,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-01T17:27:03Z",
-       "duration_s": 82,
-       "head_sha": "8dd3c4bd254deee9eb1d75aa6ea033cd57ad1e37"
-      },
-      {
-       "id": 46701655221,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-01T17:18:48Z",
-       "duration_s": 62,
-       "head_sha": "28d0682a1c99e002c88584d2443adb2b49cec5d2"
-      },
-      {
-       "id": 46693905097,
-       "event": "pull_request",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-12-01T16:39:51Z",
-       "duration_s": 84,
-       "head_sha": "4625ec6fdba336db482cef02dc62ada408e77701"
       }
      ],
      "daily": {
-      "2026-12-12": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 111
-      },
       "2026-12-13": {
        "runs": 2,
        "successes": 2,
@@ -5146,16 +5664,811 @@
        "median_s": 137
       },
       "2027-01-01": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 5,
+       "successes": 5,
        "failures": 0,
-       "reruns": 0,
+       "reruns": 1,
        "median_s": 170
       }
      }
     },
     "push": {
      "recent": [
+      {
+       "id": 53100284382,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2027-01-01T06:24:48Z",
+       "duration_s": 169,
+       "head_sha": "8b5bb7c6f1d710c136c044162bb2f0d983b97e09",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2027-01-01T06:24:50Z",
+         "completed_at": "2027-01-01T06:27:37Z",
+         "duration_s": 167,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 16
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 77
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 38
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2027-01-01T06:24:50Z",
+         "completed_at": "2027-01-01T06:25:10Z",
+         "duration_s": 20,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Run uv sync --locked",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 5,
+           "name": "Run uv run --frozen ansible-lint",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 9,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "converge (without Docker)",
+         "conclusion": "success",
+         "started_at": "2027-01-01T06:24:51Z",
+         "completed_at": "2027-01-01T06:27:14Z",
+         "duration_s": 143,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 72
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 33
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 53095416457,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2027-01-01T05:36:37Z",
+       "duration_s": 117,
+       "head_sha": "8356e9d8cf04f2a51022ccb04598d7bb5bd20765",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:36:39Z",
+         "completed_at": "2027-01-01T05:38:34Z",
+         "duration_s": 115,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 14
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 28
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 7
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 46
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 9
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "converge (without Docker)",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:36:39Z",
+         "completed_at": "2027-01-01T05:38:07Z",
+         "duration_s": 88,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 32
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 29
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:36:40Z",
+         "completed_at": "2027-01-01T05:37:05Z",
+         "duration_s": 25,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 3,
+           "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 4,
+           "name": "Run uv sync --locked",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 5,
+           "name": "Run uv run --frozen ansible-lint",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 9,
+           "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+           "conclusion": "success",
+           "duration_s": 3
+          },
+          {
+           "number": 10,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 53094760344,
+       "event": "push",
+       "conclusion": "success",
+       "run_attempt": 1,
+       "created_at": "2027-01-01T05:30:14Z",
+       "duration_s": 207,
+       "head_sha": "040ac69a19f642969b668901322155587439d1ed",
+       "jobs": [
+        {
+         "name": "converge",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:30:16Z",
+         "completed_at": "2027-01-01T05:33:41Z",
+         "duration_s": 205,
+         "queue_s": 1,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 14
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 123
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 40
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "success",
+           "duration_s": 4
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "converge (without Docker)",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:30:17Z",
+         "completed_at": "2027-01-01T05:33:01Z",
+         "duration_s": 164,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 15
+          },
+          {
+           "number": 4,
+           "name": "Work out the week, for the image's packages",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 5,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 90
+          },
+          {
+           "number": 6,
+           "name": "Start a fresh machine",
+           "conclusion": "success",
+           "duration_s": 6
+          },
+          {
+           "number": 7,
+           "name": "Apply the playbook",
+           "conclusion": "success",
+           "duration_s": 28
+          },
+          {
+           "number": 8,
+           "name": "Apply it again and check nothing changed",
+           "conclusion": "success",
+           "duration_s": 8
+          },
+          {
+           "number": 9,
+           "name": "Check the storage folders exist and belong to the admin user",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 10,
+           "name": "Check there is no Docker, and countdown has its data folder",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 11,
+           "name": "Check Docker took the build-cache rules, live restore and the log cap",
+           "conclusion": "skipped",
+           "duration_s": 0
+          },
+          {
+           "number": 20,
+           "name": "Post Build the test image",
+           "conclusion": "success",
+           "duration_s": 2
+          },
+          {
+           "number": 21,
+           "name": "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+           "conclusion": "success",
+           "duration_s": 10
+          },
+          {
+           "number": 22,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 23,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        },
+        {
+         "name": "lint",
+         "conclusion": "success",
+         "started_at": "2027-01-01T05:30:17Z",
+         "completed_at": "2027-01-01T05:32:19Z",
+         "duration_s": 122,
+         "queue_s": 2,
+         "steps": [
+          {
+           "number": 1,
+           "name": "Set up job",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 2,
+           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 1
+          },
+          {
+           "number": 3,
+           "name": "Build the test image",
+           "conclusion": "success",
+           "duration_s": 95
+          },
+          {
+           "number": 4,
+           "name": "ansible-lint",
+           "conclusion": "success",
+           "duration_s": 23
+          },
+          {
+           "number": 8,
+           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+           "conclusion": "success",
+           "duration_s": 0
+          },
+          {
+           "number": 9,
+           "name": "Complete job",
+           "conclusion": "success",
+           "duration_s": 0
+          }
+         ]
+        }
+       ]
+      },
       {
        "id": 53077304961,
        "event": "push",
@@ -7736,131 +9049,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-19T05:12:41Z",
        "duration_s": 63,
-       "head_sha": "0b09c27d72d24c3b3e41e1e7f2dc9f70e8692051",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-19T05:12:43Z",
-         "completed_at": "2026-12-19T05:13:43Z",
-         "duration_s": 60,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 41
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-19T05:12:43Z",
-         "completed_at": "2026-12-19T05:13:05Z",
-         "duration_s": 22,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 15
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "0b09c27d72d24c3b3e41e1e7f2dc9f70e8692051"
       },
       {
        "id": 49651968261,
@@ -7869,131 +9058,7 @@
        "run_attempt": 1,
        "created_at": "2026-12-15T21:29:17Z",
        "duration_s": 126,
-       "head_sha": "bb07cc2e5cb7f8980d8e68863efc597e0351b917",
-       "jobs": [
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-15T21:29:20Z",
-         "completed_at": "2026-12-15T21:31:22Z",
-         "duration_s": 122,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 45
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 5
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 53
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 11
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-15T21:29:20Z",
-         "completed_at": "2026-12-15T21:30:34Z",
-         "duration_s": 74,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 45
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 22
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "bb07cc2e5cb7f8980d8e68863efc597e0351b917"
       },
       {
        "id": 49119380012,
@@ -8002,131 +9067,7 @@
        "run_attempt": 2,
        "created_at": "2026-12-13T14:07:03Z",
        "duration_s": 67,
-       "head_sha": "374af8faaef3babddce3768081f1653f54b51568",
-       "jobs": [
-        {
-         "name": "lint",
-         "conclusion": "success",
-         "started_at": "2026-12-13T14:07:05Z",
-         "completed_at": "2026-12-13T14:07:27Z",
-         "duration_s": 22,
-         "queue_s": 0,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "ansible-lint",
-           "conclusion": "success",
-           "duration_s": 13
-          },
-          {
-           "number": 8,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        },
-        {
-         "name": "converge",
-         "conclusion": "success",
-         "started_at": "2026-12-13T15:28:35Z",
-         "completed_at": "2026-12-13T15:29:38Z",
-         "duration_s": 63,
-         "queue_s": 2,
-         "steps": [
-          {
-           "number": 1,
-           "name": "Set up job",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 2,
-           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 3,
-           "name": "Build the test image",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 4,
-           "name": "Start a fresh machine",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 5,
-           "name": "Apply the playbook",
-           "conclusion": "success",
-           "duration_s": 43
-          },
-          {
-           "number": 6,
-           "name": "Apply it again and check nothing changed",
-           "conclusion": "success",
-           "duration_s": 9
-          },
-          {
-           "number": 7,
-           "name": "Check the storage folders exist and belong to the admin user",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 8,
-           "name": "Check Docker took the build-cache rules and live restore",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 9,
-           "name": "Throw the machine away",
-           "conclusion": "success",
-           "duration_s": 0
-          },
-          {
-           "number": 18,
-           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-           "conclusion": "success",
-           "duration_s": 1
-          },
-          {
-           "number": 19,
-           "name": "Complete job",
-           "conclusion": "success",
-           "duration_s": 0
-          }
-         ]
-        }
-       ]
+       "head_sha": "374af8faaef3babddce3768081f1653f54b51568"
       },
       {
        "id": 49118310045,
@@ -8280,43 +9221,9 @@
        "created_at": "2026-11-19T00:30:06Z",
        "duration_s": 77,
        "head_sha": "20c89fc974520d9821057ac02782ec132d682289"
-      },
-      {
-       "id": 44423967761,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-18T23:49:22Z",
-       "duration_s": 78,
-       "head_sha": "b39b77d97028e0841a38b6bde46b9b4d8a10b040"
-      },
-      {
-       "id": 43947574578,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-16T20:13:46Z",
-       "duration_s": 81,
-       "head_sha": "24d130b34aae363ea12811342ebb6ecfb1fdc07d"
-      },
-      {
-       "id": 43938085347,
-       "event": "push",
-       "conclusion": "success",
-       "run_attempt": 1,
-       "created_at": "2026-11-16T19:19:12Z",
-       "duration_s": 80,
-       "head_sha": "8b36f82b9a6911cc4a3045164a0bf8d70416cd57"
       }
      ],
      "daily": {
-      "2026-12-12": {
-       "runs": 3,
-       "successes": 3,
-       "failures": 0,
-       "reruns": 0,
-       "median_s": 74
-      },
       "2026-12-13": {
        "runs": 2,
        "successes": 2,
@@ -8374,11 +9281,11 @@
        "median_s": 159
       },
       "2027-01-01": {
-       "runs": 1,
-       "successes": 1,
+       "runs": 4,
+       "successes": 4,
        "failures": 0,
        "reruns": 0,
-       "median_s": 191
+       "median_s": 180
       }
      }
     }
