@@ -28,10 +28,14 @@ no rebuild; rollback = promote an older tag (+ restore the `.bak` if a migration
 almost every release within minutes. k3s: 1 replica, `Recreate`, DB on hostPath `/opt/countdown-server/data`.
 Migrations forward-only; db.py refuses an unknown revision before backing up and keeps one `.bak` (by design, docstring).
 
-Runtime (moved to k3s 12-28; the compose details below are from before): compose ran the broker (1 gunicorn gthread worker, 32 threads; healthcheck = DB query) and six providers on
-the same image, all on `broker/providers/loop.py` (cycle errors logged, next tick retries; no healthcheck, by design:
-stale data expires and shows as "Not available" on the screens dashboard). CI's `check_image_starts.py` starts every
-service on the image. Logs json-file 10m x3 -> Fluent Bit -> VictoriaLogs (1 week); no alert rules.
+Runtime (k3s since 12-28; manifests in nvor-labs/cluster `countdown/`, prod overlay `prod/countdown/`): broker =
+1 gunicorn gthread worker, 32 threads (one worker: in-memory throttles), readiness probe only (`/api/status/health`, a
+DB count), memory request 256Mi, no limit; dev pinned to nikolai-server beside the home/* apps, prod on countdown-prod.
+No liveness probe anywhere in the cluster (estate-wide readiness-only). Live feeds hold a thread each, up to 600 s, at
+most 2 per device. bikes-map provider runs beside it; the 21 other providers run the countdown-providers image (limits
+256Mi via kustomization). Provider states (retained MQTT, 7 d expiry) carry ran_at/interval_s/next_run for Devi. Logs:
+JSON to stdout -> Fluent Bit DaemonSet -> VictoriaLogs; Telegraf reports container memory since 2027-01-01. No alert
+rules; Devi is the only push alerter.
 
 Build tooling: one uv.lock (`default-groups = ["dev", "lint"]`, lint tools run from it via local pre-commit hooks;
 Biome from package-lock.json, runner's preinstalled Node; image installs `--no-default-groups`). uv.lock moves by
@@ -58,7 +62,7 @@ Python stand-in for the enqueue script on fakeredis (6035764d, 2026-12-10), so a
 ## Rejected ideas
 
 - 2026-12-07 Push alerting / an uptime monitor for the broker: none in the estate (playbook); no incident here went
-  unnoticed for lack of one. Re-raise only with an outage found late.
+  unnoticed for lack of one. Re-raise only with an outage found late (still none, 2027-01-02).
 
 ## Recent findings
 
@@ -77,7 +81,8 @@ Python stand-in for the enqueue script on fakeredis (6035764d, 2026-12-10), so a
   from the cluster checkout; compose/Caddy-era leftovers (.gitignore env files, auth.py:230, config.py:175,
   architecture.md:139); README's pre-commit command fails on a fresh copy without Terraform. Settings docs overlap is
   small (2 variables). Issue: structure-and-build-tooling report of 2027-01-01.
-- **runtime-and-observability** (2026-12-07): no change needed. Every outbound call has a timeout, failures are logged
-  and retried next cycle, start-up is checked in CI and by `up --wait`; Release 63/63 green in 21 days. Only nit: the
-  `LOG_REQUEST_HEADERS` tracer logs query strings (one-time codes) and Remote-Email when on; off since 2026-10-13.
-  Issue: runtime-and-observability report of 2026-12-07 (closed).
+- **runtime-and-observability** (2027-01-02): no change needed after the k3s move. Every blocking wait in the broker
+  is bounded (Redis 1 s, SQLite 5 s, HTTP 4-28 s, Pocket ID lock 5 s), so a wedge a liveness probe would fix has no
+  path; no runtime incident since 12-07. Watch: 32 threads vs feeds (2 per device), memory once Telegraf has data.
+  Nits: `clients/mqtt.py` publisher thread unguarded, health docstring says Caddy. Issue: runtime-and-observability
+  report of 2027-01-02 (closed).

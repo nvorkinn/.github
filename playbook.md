@@ -282,6 +282,10 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **Files that change together.** For each data file, count merged PRs that also touch the README
   (`gh pr list --state merged --json number,files`): a README listing entries of a data file gets edited with it
   (cloud-stack: 6/8 roles.json PRs). State the rule in the README and leave the list to the file.
+- **Liveness probes on k3s.** nvor-labs/cluster sets none (0 `livenessProbe`, 16 files with readiness, 2027-01-02):
+  a failed readiness probe takes the pod out of its Service but never restarts it. Argue for one only where a wedge
+  has a path: list the blocking waits (client timeouts, lock acquires, streams) first. Gunicorn's `timeout` doesn't
+  cover it for gthread workers: it watches the worker's heartbeat, not a request thread (gunicorn docs).
 - **Host cron jobs with expiring output.** A cron job that logs only to a host file is unobserved; if its target expires
   objects (cloud-stack's backup bucket: 30 d), a silent stop deletes the last good copy within that window. Ask what
   would fail if it stopped, and check from a scheduled workflow (GitHub emails the owner): the artifact's age, and for
