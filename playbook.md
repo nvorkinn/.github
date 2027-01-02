@@ -125,14 +125,20 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   workflow shows as a regression for two weeks. Check `gh api repos/<r>/commits?path=<workflow>` before chasing it.
 - **Bot pushes that never get checked.** A push made with `GITHUB_TOKEN` (actor `github-actions[bot]`) can leave
   runs with no jobs ("likely failed because of a workflow file issue") that fail only when the PR closes; they count
-  as PR failures but aren't. `gh api 'repos/<r>/actions/runs?actor=github-actions%5Bbot%5D'` lists them
-  (countdown-api's Regenerate: 3 of 3 pushed commits never ran CI).
+  as PR failures but aren't. `gh api 'repos/<r>/actions/runs?actor=github-actions%5Bbot%5D'` lists them. Pushing
+  with a PAT fixes it (countdown-api 063e7ff). Where a workflow regenerates and pushes, the commit before its push
+  fails the up-to-date check by design: split PR failures by commit author before calling the rate high (countdown-api:
+  13 of 17 in 21 days).
 - **When the test step dominates.** On a fresh copy, `pytest --durations=0` summed per test function (strip the
   `[param]`) finds parametrized tests whose per-case cost grows with the case count (countdown-api: 145 cases each
   re-checking all 145 schemas, 95% of pytest). Fix that before reaching for xdist. Also look for tests that aren't
   the repo's: without `testpaths`, pytest recurses into a submodule and reruns its suite (countdown-server ran
   countdown-api's, Go builds included, ~22 s per shard on a cold Go cache; countdown unverified, its log isn't `-v`). And for
   "dependency down" tests: redis-py 8's default retry makes each call to a closed port take 3.8 s (0 s with `retry=None`).
+- **Generated code that fails its own lint.** A generator that wraps strings for an indent the formatter then changes
+  overflows the line limit: openapi-codegen wraps a `Field(` description for its own nesting, and `ruff format` adds
+  a level when the annotation line is too long (countdown-api E501, 121-122 cols, twice in 21 days). Grep failed lint
+  on bot "Regenerate" commits.
 - **Hidden first errors.** `cmd > /dev/null 2>&1 || fallback` logs only the fallback's error. Don't classify such a
   failure from that message; say the cause is unknown.
 - **Judging a fix for a rare failure.** Runs since the fix times the old failure rate gives the failures you'd expect

@@ -7,10 +7,11 @@ Memory for the estate reviewer, not documentation. Keep it short; replace stale 
 The Redis store contract (`store.yaml`, `lua/`) for countdown, countdown-server, the-max-mix and countdown-esp32,
 which vendor it as a submodule; every push to main dispatches a bump to each (`dispatch-submodule-bumps.yml`).
 `generate.py` writes the committed `src/countdown_api` (pydantic models, TS types and client) and `cpp/countdown_api`
-(openapi-generator, Java). Public repo, so runner minutes are free. Uses Global PR Status (all-checks lists Create
-Global PR Status, CI, Regenerate). CI is one job `build` (~45 s): generated-code check, tsc, node tests, Biome, Ruff,
+(openapi-generator, Java) and `go/countdownapi` (oapi-codegen, Go). Public repo, so runner minutes are free. Uses Global PR Status (all-checks lists Create
+Global PR Status, CI, Regenerate). CI is one job `build` (~40-60 s): generated-code check, go mod tidy, tsc, node tests, Biome, Ruff,
 pytest (one C++ compile in `test_cpp.py`), wheel build and import. Regenerate (PR, path-filtered on contract inputs)
-pushes regenerated code to the PR branch. No releases or tags: a push to main is the release. It runs Pages (one
+pushes regenerated code to the PR branch with `COUNTDOWN_API_BUMP_TOKEN` so CI runs on it. Most contract PRs come from
+Claude agents, which push store.yaml without regenerating. No releases or tags: a push to main is the release. It runs Pages (one
 job, ~22 s, publishes the Scalar reference, read only via README) and Dispatch submodule bumps (fine-grained PAT
 `COUNTDOWN_API_BUMP_TOKEN`, ~8 s) to the 4 consumers, whose bump PRs need a hand merge. Rollback = revert on main.
 Nothing runs from this repo: its runtime is the TS client `client.ts` (fetch, used by the-max-mix web), the enqueue
@@ -21,9 +22,14 @@ Lua script (run in countdown's/countdown-server's Redis) and the key TTLs, which
 - 2026-11-23 C++ generation added to CI (797852f5): Java + openapi-generator + C++ tests; doubled the check from
   ~25-30 s to ~45-60 s together with the schema test below. Deliberate.
 
+- Generated Python is linted with Ruff ALL like the rest (pyproject.toml comment); don't propose excluding it.
+
 - 2026-12-07 nvorkinn/.github bumped to v1.10.0 by hand (#161) to save Renovate a PR.
 
 ## Rejected ideas
+
+- 2027-01-02 (reviewer, not raised) Agents running generate.py before pushing, or CI skipping the check on
+  contract PRs: saves ~50 s per contract push nobody waits on; needs Java+Go in agent sandboxes or diverging CI logic.
 
 - 2026-12-09 pytest-xdist for the contract tests: locally 36 -> 23 s, against 36 -> 2 s from removing the quadratic
   schema check; not worth a dependency after that fix.
@@ -49,8 +55,9 @@ Lua script (run in countdown's/countdown-server's Redis) and the key TTLs, which
   contract changes went unpublished 10 min-17 h. Dispatch 57/58 ok (1 run stuck queued since 12-07, harmless).
   Issue: releases-and-deployment report of 2026-12-10.
 
-- **tests-and-checks** (2026-12-09): `test_each_schema_is_json_schema_2020_12` re-checks the whole `$defs` per def
-  (145 x 0.24 s, 95% of pytest locally; quadratic in def count). Regenerate's 3 pushes (since 11-10) never got CI:
-  runs by github-actions[bot] with no jobs, failed at merge (REGENERATE_TOKEN apparently unset). Of the 25 PR failures
-  in 21 days, 22 were real (lint 12, tests 6, generated code before Regenerate's push 4), 3 the jobless bot
-  runs; no flakes. Issue: tests-and-checks report of 2026-12-09.
+- **tests-and-checks** (2027-01-02): CI PR 17/55 failed in 21 days, 0 flakes: 13 generated-code check on agent
+  commits before Regenerate's push (expected; Regenerate now pushes with the PAT, 063e7ff, and its commits get CI),
+  2 Ruff E501 on Regenerate's own commits (openapi-codegen wraps a description for one indent, `ruff format` adds a
+  level when the annotation line is too long), 2 real. Contract push to green via Regenerate 1.5-2.3 min. "Latest
+  +34%" = Go cache misses on Renovate go.sum PRs (check step 23 s vs 4-9 s). Quadratic schema test fixed.
+  Issue: tests-and-checks report of 2027-01-02.
