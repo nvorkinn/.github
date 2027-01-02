@@ -74,7 +74,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 - **CLAUDE.md holds agent-only notes; commands live in the README.** the-max-mix and countdown-server open with
   "Notes for coding agents" and point at READMEs. devi's CLAUDE.md repeats the README's module and command lists:
   9 of the 10 PRs that touched it also edited the README (12-20..23). Check co-edits before keeping two copies.
-- **After a repo transfer, check Renovate still runs.** server-config and the-max-mix (moved to nvor-labs 12-13) had
+- **After a repo transfer, check Renovate and cross-repo calls still run.** Hard-coded `owner/repo` targets 403 with a
+  fine-grained PAT (countdown-api's dispatch to nvorkinn/the-max-mix failed 7 pushes, ~45 h without a bump, until
+  822b19c0). server-config and the-max-mix (moved to nvor-labs 12-13) had
   no Renovate PR or Dashboard edit after 12-13 ~00:50, while the other nvor-labs repos got Monday's PRs (the-max-mix
   resumed 12-18, #1002). Compare the
   Dashboard's last edit (GraphQL `userContentEdits`) with siblings'; the Dashboard's Mend link names the old owner.
@@ -164,7 +166,7 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
   under the work dir, and a short script in a separate dir that loads it by path. It takes about a minute and is more
   reliable than the reader or memory.
 - **Workflows the timings miss.** The timings file can leave out a release-path workflow (countdown-api's Dispatch
-  submodule bumps, 58 runs in 21 days); list `gh api repos/<r>/actions/workflows` and `gh run list -w` the rest.
+  submodule bumps); list `gh api repos/<r>/actions/workflows` and `gh run list -w` the rest.
 - **Are release files used?** `gh api repos/<r>/releases --jq '.[].assets[]|[.name,.download_count]'`, and grep the
   consumers' lockfiles for the source: openapi-codegen's wheels fell from 1094 downloads to 1-3 once countdown-api took
   the git tag instead (Dependabot couldn't fetch release files).

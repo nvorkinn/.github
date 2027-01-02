@@ -12,8 +12,9 @@ Global PR Status, CI, Regenerate). CI is one job `build` (~40-60 s): generated-c
 pytest (one C++ compile in `test_cpp.py`), wheel build and import. Regenerate (PR, path-filtered on contract inputs)
 pushes regenerated code to the PR branch with `COUNTDOWN_API_BUMP_TOKEN` so CI runs on it. Most contract PRs come from
 Claude agents, which push store.yaml without regenerating. No releases or tags: a push to main is the release. It runs Pages (one
-job, ~22 s, publishes the Scalar reference, read only via README) and Dispatch submodule bumps (fine-grained PAT
-`COUNTDOWN_API_BUMP_TOKEN`, ~8 s) to the 4 consumers, whose bump PRs need a hand merge. Rollback = revert on main.
+job, ~22 s, publishes the Scalar reference, read only via README; `deploy-pages` retried once after 15 s since
+c2cffa20) and Dispatch submodule bumps (fine-grained PAT `COUNTDOWN_API_BUMP_TOKEN`, ~12 s) to the 4 consumers,
+whose bump PRs open ~30 s later and Nikolai merges by enabling auto-merge (median 2-5 min). Rollback = revert on main.
 Nothing runs from this repo: its runtime is the TS client `client.ts` (fetch, used by the-max-mix web), the enqueue
 Lua script (run in countdown's/countdown-server's Redis) and the key TTLs, which bound every per-entity data key.
 
@@ -50,10 +51,10 @@ Lua script (run in countdown's/countdown-server's Redis) and the key TTLs, which
   unpinned in CI ("Falling back to latest"), no `.tool-versions` unlike countdown/-server. Issue:
   structure-and-build-tooling report of 2026-12-10.
 
-- **releases-and-deployment** (2026-12-10): Pages failed 6/61 pushes in 21 days, all in `deploy-pages` on GitHub's
-  side (5x "No artifacts named github-pages" ~0.5 s after a good upload, 1x "Deployment failed"); none re-run, so 4
-  contract changes went unpublished 10 min-17 h. Dispatch 57/58 ok (1 run stuck queued since 12-07, harmless).
-  Issue: releases-and-deployment report of 2026-12-10.
+- **releases-and-deployment** (2027-01-02): no change needed. Pages 34/34 in 21 days; the retry fired 4 times,
+  all recovered. Dispatch 7/34 failed 12-13..12-15, all 403 on nvorkinn/the-max-mix after its transfer (the-max-mix
+  ~45 h without a bump), fixed by 822b19c0. No reverts since 12-12. Issue: releases-and-deployment report of
+  2027-01-02 (closed).
 
 - **tests-and-checks** (2027-01-02): CI PR 17/55 failed in 21 days, 0 flakes: 13 generated-code check on agent
   commits before Regenerate's push (expected; Regenerate now pushes with the PAT, 063e7ff, and its commits get CI),
