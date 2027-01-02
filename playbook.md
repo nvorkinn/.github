@@ -61,6 +61,9 @@ hook's `rev` never moves: the uv repos run ruff as a local `uv run --frozen` hoo
 (openapi-codegen's remote hook sat at 0.17.0 against 0.17.6). Versions copied into READMEs drift the same way
 (countdown's providers README ran Redis 8.10 against CI's 8.12): leave them out of docs. Go: Renovate moved the
 `golang:` image but not go.mod's `go` directive (countdown #453), so the two pins split until a hand fix.
+- **Renovate rules waiting on another package.** A `enabled: false` rule whose reason is "until X allows it" goes
+  permanent when X is deprecated: read the Dashboard's Deprecations section and `npm view <pkg> deprecated`
+  (countdown-api's typescript-major rule, openapi-typescript frozen at peer ^5.x, 2026-12-30).
 - **Unused dev dependencies.** deptry checks `[project]` deps only, not `[dependency-groups]`; grep for imports,
   fixtures (`mocker`) and CLI use (countdown: pytest-mock and pyinstrument, 12-30).
   `config:recommended` updates existing digests but never adds one: an image added tag-only (e.g. when the registry

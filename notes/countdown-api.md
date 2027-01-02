@@ -29,6 +29,9 @@ Lua script (run in countdown's/countdown-server's Redis) and the key TTLs, which
 
 ## Rejected ideas
 
+- 2027-01-02 (reviewer, not raised) Replacing openapi-typescript now: no measured cost yet; re-raise if the TS 5 check
+  breaks, a the-max-mix bump PR needs a type fix, or an advisory hits it. npm `overrides` for its peer: one-off hack.
+
 - 2027-01-02 (reviewer, not raised) Agents running generate.py before pushing, or CI skipping the check on
   contract PRs: saves ~50 s per contract push nobody waits on; needs Java+Go in agent sandboxes or diverging CI logic.
 
@@ -45,11 +48,11 @@ Lua script (run in countdown's/countdown-server's Redis) and the key TTLs, which
   the-max-mix callers don't), no retries, no logging; :104 JSON.parse throws on a malformed JSON error body. No
   incident PRs. Issue: runtime-and-observability report of 2026-12-10 (closed).
 
-- **structure-and-build-tooling** (2026-12-10): README setup works on a fresh copy (545 passed; Node 24 locally vs
-  CI 26). biome.json's versioned `$schema` needed hand PR #148 after a Biome bump (countdown-server uses the
-  node_modules path); openapitools.json's generator (7.27.0; 7.28.0 out 11-26) is read by no Renovate manager; uv
-  unpinned in CI ("Falling back to latest"), no `.tool-versions` unlike countdown/-server. Issue:
-  structure-and-build-tooling report of 2026-12-10.
+- **structure-and-build-tooling** (2027-01-02): 12-10 items all fixed (#178-#180). openapi-typescript 7.13.0
+  deprecated on npm (maintenance mode, peer typescript ^5.x), so the typescript-major rule is permanent; CI checks with
+  TS 5.9.3, the-max-mix with ~6.0.3, gap cost 0 in 26 bump PRs since 12-12. Node 26/Java 25 literals in ci+regenerate
+  are Renovate-detected and bumped together. README omits `node --test`. Issue: structure-and-build-tooling report of
+  2027-01-02.
 
 - **releases-and-deployment** (2027-01-02): no change needed. Pages 34/34 in 21 days; the retry fired 4 times,
   all recovered. Dispatch 7/34 failed 12-13..12-15, all 403 on nvorkinn/the-max-mix after its transfer (the-max-mix
